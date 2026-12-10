@@ -44,8 +44,7 @@ fun TypeContext.messageOfClass(descriptor: SerialDescriptor): FieldEncoding.Mess
                         fields,
                         fieldNumber,
                         output,
-                        encodeZeroValue,
-                        encodeZeroValues
+                        encodeZeroValue
                     )
                 },
                 decoder = { MessageDecoder(serializersModule, fields, it) }

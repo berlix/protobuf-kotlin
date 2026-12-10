@@ -14,6 +14,7 @@ import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.serializer
 import pro.felixo.protobuf.serialization.IntegerType
 import pro.felixo.protobuf.serialization.ProtoIntegerType
+import pro.felixo.protobuf.serialization.ProtoListItem
 import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.EmptyClass
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
@@ -505,6 +506,27 @@ class BasicsIntegrationTest : StringSpec({
                 38: {}
                 40: {}
             """
+            )
+        }
+
+        "encodes negative byte and short as zero-extended in unsigned fields" {
+            givenSchema(SignedValuesInUnsignedFields.serializer().descriptor)
+            verifySchema(
+                """
+            message SignedValuesInUnsignedFields {
+                uint32 byte = 1;
+                uint32 short = 2;
+                repeated uint32 shorts = 3;
+            }
+            """
+            )
+            verifyConversion(
+                SignedValuesInUnsignedFields(-1, -1, listOf(-1)),
+                "1: 255 2: 65535 3: { 65535 }"
+            )
+            verifyConversion(
+                SignedValuesInUnsignedFields(Byte.MIN_VALUE, Short.MIN_VALUE, listOf(Short.MIN_VALUE)),
+                "1: 128 2: 32768 3: { 32768 }"
             )
         }
 
@@ -1019,6 +1041,16 @@ class BasicsIntegrationTest : StringSpec({
             return result
         }
     }
+
+    @Serializable
+    data class SignedValuesInUnsignedFields(
+        @ProtoIntegerType(IntegerType.Unsigned)
+        val byte: Byte,
+        @ProtoIntegerType(IntegerType.Unsigned)
+        val short: Short,
+        @ProtoListItem(integerType = IntegerType.Unsigned)
+        val shorts: List<Short>
+    )
 
     @Serializable
     data class UnsignedInts(

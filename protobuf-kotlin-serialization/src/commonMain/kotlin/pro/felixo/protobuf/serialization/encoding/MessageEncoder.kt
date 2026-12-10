@@ -19,8 +19,7 @@ class MessageEncoder(
     private val fieldByElementIndex: List<Field>,
     private val fieldNumber: FieldNumber?,
     private val output: WireBuffer,
-    private val encodeZeroValue: Boolean,
-    private val encodeZeroValues: Boolean
+    private val encodeZeroValue: Boolean
 ) : HybridEncoder() {
     private val buffer = if (fieldNumber != null) WireBuffer() else output
 
@@ -51,63 +50,32 @@ class MessageEncoder(
     override fun encodeInlineElement(descriptor: SerialDescriptor, index: Int): Encoder =
         fieldByElementIndex[index].encoder(buffer).encodeInline(descriptor.getElementDescriptor(index))
 
-    override fun encodeBooleanElement(descriptor: SerialDescriptor, index: Int, value: Boolean) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Bool
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
+    // Scalars are encoded by the field's own encoder, so that they are encoded the same way as everywhere else (e.g. in
+    // lists and map entries).
+    override fun encodeBooleanElement(descriptor: SerialDescriptor, index: Int, value: Boolean) =
+        fieldByElementIndex[index].encoder(buffer).encodeBoolean(value)
 
-    override fun encodeByteElement(descriptor: SerialDescriptor, index: Int, value: Byte) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Integer32
-        writeField(field, type.encode(value.toInt(), encodeZeroValues))
-    }
+    override fun encodeByteElement(descriptor: SerialDescriptor, index: Int, value: Byte) =
+        fieldByElementIndex[index].encoder(buffer).encodeByte(value)
 
-    override fun encodeCharElement(descriptor: SerialDescriptor, index: Int, value: Char) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Integer32
-        writeField(field, type.encode(value.code, encodeZeroValues))
-    }
+    override fun encodeCharElement(descriptor: SerialDescriptor, index: Int, value: Char) =
+        fieldByElementIndex[index].encoder(buffer).encodeChar(value)
 
-    override fun encodeDoubleElement(descriptor: SerialDescriptor, index: Int, value: Double) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Double
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
+    override fun encodeDoubleElement(descriptor: SerialDescriptor, index: Int, value: Double) =
+        fieldByElementIndex[index].encoder(buffer).encodeDouble(value)
 
-    override fun encodeFloatElement(descriptor: SerialDescriptor, index: Int, value: Float) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Float
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
+    override fun encodeFloatElement(descriptor: SerialDescriptor, index: Int, value: Float) =
+        fieldByElementIndex[index].encoder(buffer).encodeFloat(value)
 
-    override fun encodeIntElement(descriptor: SerialDescriptor, index: Int, value: Int) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Integer32
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
+    override fun encodeIntElement(descriptor: SerialDescriptor, index: Int, value: Int) =
+        fieldByElementIndex[index].encoder(buffer).encodeInt(value)
 
-    override fun encodeLongElement(descriptor: SerialDescriptor, index: Int, value: Long) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Integer64
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
+    override fun encodeLongElement(descriptor: SerialDescriptor, index: Int, value: Long) =
+        fieldByElementIndex[index].encoder(buffer).encodeLong(value)
 
-    override fun encodeShortElement(descriptor: SerialDescriptor, index: Int, value: Short) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.Integer32
-        writeField(field, type.encode(value.toInt(), encodeZeroValues))
-    }
+    override fun encodeShortElement(descriptor: SerialDescriptor, index: Int, value: Short) =
+        fieldByElementIndex[index].encoder(buffer).encodeShort(value)
 
-    override fun encodeStringElement(descriptor: SerialDescriptor, index: Int, value: String) {
-        val field = fieldByElementIndex[index]
-        val type = field.encoding as FieldEncoding.String
-        writeField(field, type.encode(value, encodeZeroValues))
-    }
-
-    private fun writeField(field: Field, value: WireValue?) {
-        value?.let {
-            buffer.encodeField(Tag.of(field.number, field.encoding.wireType), it)
-        }
-    }
+    override fun encodeStringElement(descriptor: SerialDescriptor, index: Int, value: String) =
+        fieldByElementIndex[index].encoder(buffer).encodeString(value)
 }

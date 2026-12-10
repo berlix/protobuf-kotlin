@@ -19,8 +19,7 @@ fun TypeContext.messageOfObject(descriptor: SerialDescriptor): FieldEncoding.Mes
                     emptyList(),
                     isStandalone,
                     output,
-                    encodeZeroValue,
-                    encodeZeroValues
+                    encodeZeroValue
                 )
             },
             decoder = { MessageDecoder(serializersModule, emptyList(), it) }
