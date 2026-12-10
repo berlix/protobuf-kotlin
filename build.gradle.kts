@@ -3,13 +3,19 @@ import java.time.Instant
 import java.time.ZoneId
 
 plugins {
-    kotlin("multiplatform") version "2.0.20" apply false
+    kotlin("multiplatform") version "2.5.0" apply false
+    kotlin("plugin.serialization") version "2.5.0" apply false
+    id("com.google.devtools.ksp") version "2.3.15" apply false
+    id("io.kotest") version "6.2.7" apply false
     id("maven-publish")
     signing
-    id("io.gitlab.arturbosch.detekt") version "1.23.7"
-    id("com.palantir.git-version") version "3.1.0"
-    id("io.kotest.multiplatform") version "5.9.1"
-    id("org.jetbrains.dokka") version "1.9.20"
+    id("io.gitlab.arturbosch.detekt") version "1.23.8"
+    id("com.palantir.git-version") version "5.2.0"
+    id("org.jetbrains.dokka") version "2.3.1"
+}
+
+dependencies {
+    subprojects.forEach { dokka(project(it.path)) }
 }
 
 buildscript {
@@ -19,7 +25,8 @@ buildscript {
     }
 }
 
-val versionDetails: groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails> by extra
+@Suppress("UNCHECKED_CAST")
+val versionDetails = extra["versionDetails"] as groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails>
 
 fun version(): String = versionDetails().run {
     if (commitDistance == 0 && isCleanTag && lastTag.matches(Regex("""\d+\.\d+\.\d+""")))
@@ -42,7 +49,6 @@ allprojects {
     version = version()
 
     apply(plugin = "io.gitlab.arturbosch.detekt")
-    apply(plugin = "io.kotest.multiplatform")
 
     detekt {
         source.setFrom(
@@ -79,7 +85,7 @@ subprojects {
             val javadocJar = tasks.register("javadocJar$name", Jar::class) {
                 archiveClassifier.set("javadoc")
                 archiveBaseName.set("javadoc-${this@withType.name}")
-                from(tasks.dokkaHtml)
+                from(tasks.named("dokkaGeneratePublicationHtml"))
             }
 
             artifact(javadocJar.get())

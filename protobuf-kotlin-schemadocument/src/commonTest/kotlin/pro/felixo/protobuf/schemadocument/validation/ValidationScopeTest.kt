@@ -3,7 +3,7 @@ package pro.felixo.protobuf.schemadocument.validation
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
-import assertk.assertions.isSameAs
+import assertk.assertions.isSameInstanceAs
 import io.kotest.core.spec.style.StringSpec
 import pro.felixo.protobuf.schemadocument.SchemaElement
 
@@ -23,7 +23,7 @@ class ValidationScopeTest : StringSpec({
         rootValidationScope(rootElement) {
             scope = this
         }
-        assertThat(scope.element).isSameAs(rootElement)
+        assertThat(scope.element).isSameInstanceAs(rootElement)
         assertThat(scope.parent).isNull()
         assertThat(scope.toString()).isEqualTo("root rootName")
     }
@@ -35,8 +35,8 @@ class ValidationScopeTest : StringSpec({
                 scope = this@validationScope
             }
         }
-        assertThat(scope.element).isSameAs(nestedElement)
-        assertThat(scope.parent?.element).isSameAs(rootElement)
+        assertThat(scope.element).isSameInstanceAs(nestedElement)
+        assertThat(scope.parent?.element).isSameInstanceAs(rootElement)
         assertThat(scope.toString()).isEqualTo("root rootName -> nested nestedName")
     }
 })

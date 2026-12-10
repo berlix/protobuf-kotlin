@@ -3,7 +3,7 @@ package pro.felixo.protobuf.wire
 import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import assertk.assertions.isSameAs
+import assertk.assertions.isSameInstanceAs
 import io.kotest.core.spec.style.StringSpec
 
 class WireTypeTest : StringSpec({
@@ -17,7 +17,7 @@ class WireTypeTest : StringSpec({
             WireType.Fixed32 to 5
         ).forEach { (type, value) ->
             assertThat(type.value).isEqualTo(value)
-            assertThat(WireType.of(value)).isSameAs(type)
+            assertThat(WireType.of(value)).isSameInstanceAs(type)
         }
     }
 

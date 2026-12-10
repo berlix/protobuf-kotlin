@@ -3,6 +3,7 @@ package pro.felixo.protobuf.serialization.testutil
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.SealedSerializationApi
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.SerialKind
 import kotlinx.serialization.descriptors.StructureKind
@@ -16,7 +17,7 @@ fun schemaOf(proto3: String) = SchemaDocumentReader().readSchema(
     assertThat(validate(it)).isEqualTo(ValidationResult.OK)
 }
 
-@OptIn(ExperimentalSerializationApi::class)
+@OptIn(ExperimentalSerializationApi::class, SealedSerializationApi::class)
 data class ListDescriptor(override val serialName: String, val elementDescriptor: SerialDescriptor) : SerialDescriptor {
     override val kind: SerialKind get() = StructureKind.LIST
     override val elementsCount: Int = 1
