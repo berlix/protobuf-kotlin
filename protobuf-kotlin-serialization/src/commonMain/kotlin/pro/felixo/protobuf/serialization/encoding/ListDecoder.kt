@@ -54,6 +54,7 @@ class ListDecoder(
                 else -> {
                     currentElement = input[currentInputIndex]
                     currentInputIndex++
+                    currentElementIndex
                 }
             }
 

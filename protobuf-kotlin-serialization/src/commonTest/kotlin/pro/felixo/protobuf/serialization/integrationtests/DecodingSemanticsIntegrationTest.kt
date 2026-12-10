@@ -56,6 +56,13 @@ class DecodingSemanticsIntegrationTest : StringSpec({
                 "1: { -256 -2147483648 -123456789 1 }"
             )
         }
+
+        "decodes mixed packed and unpacked values of repeated field in order" {
+            givenSchema(ClassWithListOfInt.serializer().descriptor)
+            verifyDecode(ClassWithListOfInt(listOf(1, 2, 3)), "1: { 1 2 } 1: 3")
+            verifyDecode(ClassWithListOfInt(listOf(1, 2, 3, 4)), "1: 1 1: { 2 3 } 1: 4")
+            verifyDecode(ClassWithListOfInt(listOf(1, 2, 3, 4, 5)), "1: { 1 } 1: {} 1: 2 1: 3 1: { 4 5 }")
+        }
     }
 }) {
     @Serializable
