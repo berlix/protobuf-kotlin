@@ -7,6 +7,7 @@ import assertk.assertions.isEqualTo
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.StringSpec
 import kotlinx.serialization.Serializable
+import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
 import pro.felixo.protobuf.serialization.testutil.SimpleClass
 
@@ -108,43 +109,43 @@ class DecodingSemanticsIntegrationTest : StringSpec({
     }
 }) {
     @Serializable
-    data class ClassWithString(val string: String)
+    data class ClassWithString(@ProtoNumber(1) val string: String)
 
     @Serializable
-    data class ClassWithNullableString(val string: String?)
+    data class ClassWithNullableString(@ProtoNumber(1) val string: String?)
 
     @Serializable
-    data class ClassWithNestedString(val nested: ClassWithString)
+    data class ClassWithNestedString(@ProtoNumber(1) val nested: ClassWithString)
 
     @Serializable
-    data class Pair(val a: Int, val b: Int)
+    data class Pair(@ProtoNumber(1) val a: Int, @ProtoNumber(2) val b: Int)
 
     @Serializable
-    data class ClassWithNestedPair(val pair: Pair)
+    data class ClassWithNestedPair(@ProtoNumber(1) val pair: Pair)
 
     @Serializable
-    data class ClassWithListOfInt(val list: List<Int>)
+    data class ClassWithListOfInt(@ProtoNumber(1) val list: List<Int>)
 
     @Serializable
-    class ClassWithBytes(val bytes: ByteArray) {
+    class ClassWithBytes(@ProtoNumber(1) val bytes: ByteArray) {
         override fun equals(other: Any?) = other is ClassWithBytes && bytes.contentEquals(other.bytes)
         override fun hashCode() = bytes.contentHashCode()
         override fun toString() = "ClassWithBytes(${bytes.contentToString()})"
     }
 
     @Serializable
-    class ClassWithUIntArray(val array: UIntArray)
+    class ClassWithUIntArray(@ProtoNumber(1) val array: UIntArray)
 
     @Serializable
-    class ClassWithULongArray(val array: ULongArray)
+    class ClassWithULongArray(@ProtoNumber(1) val array: ULongArray)
 
     @Serializable
-    class ClassWithUShortArray(val array: UShortArray)
+    class ClassWithUShortArray(@ProtoNumber(1) val array: UShortArray)
 
     @Serializable
     @kotlin.jvm.JvmInline
     value class UIntWrapper(val value: UInt)
 
     @Serializable
-    data class ClassWithMapOfValueClass(val map: Map<Int, UIntWrapper>)
+    data class ClassWithMapOfValueClass(@ProtoNumber(1) val map: Map<Int, UIntWrapper>)
 }

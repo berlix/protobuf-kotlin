@@ -11,18 +11,20 @@ class EmptyClass {
 }
 
 @Serializable
-data class SimpleClass(val value: Int)
+data class SimpleClass(@ProtoNumber(1) val value: Int)
 
 @Serializable
 enum class EnumClass {
     @ProtoDefaultEnumValue
     A,
+    @ProtoNumber(1)
     B,
+    @ProtoNumber(2)
     C
 }
 
 @Serializable
-data class ClassWithNullableEnumClassMember(val enum: EnumClass?)
+data class ClassWithNullableEnumClassMember(@ProtoNumber(1) val enum: EnumClass?)
 
 @Serializable
 sealed class SealedTopClass
@@ -30,12 +32,14 @@ sealed class SealedTopClass
 @Serializable
 @ProtoNumber(2)
 data class SealedLevel2LeafClassA(
+    @ProtoNumber(1)
     val int: Int
 ) : SealedTopClass()
 
 @Serializable
 @ProtoNumber(3)
 data class SealedLevel2LeafClassB(
+    @ProtoNumber(1)
     val intermediate: SealedLevel2Class
 ) : SealedTopClass()
 
@@ -45,5 +49,6 @@ sealed class SealedLevel2Class: SealedTopClass()
 @Serializable
 @ProtoNumber(4)
 data class SealedLevel3LeafClass(
+    @ProtoNumber(1)
     val top: SealedTopClass
 ) : SealedLevel2Class()

@@ -393,11 +393,13 @@ class InlineIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithListOfValueClass(
+        @ProtoNumber(1)
         val list: List<IntValueClass>
     )
 
     @Serializable
     data class ClassWithListOfNullableValueClass(
+        @ProtoNumber(1)
         val list: List<IntValueClass?>
     )
 

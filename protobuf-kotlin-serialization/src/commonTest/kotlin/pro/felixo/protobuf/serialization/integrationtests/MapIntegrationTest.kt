@@ -2,15 +2,16 @@ package pro.felixo.protobuf.serialization.integrationtests
 
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.StringSpec
+import kotlin.reflect.typeOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.serializer
 import pro.felixo.protobuf.serialization.IntegerType
 import pro.felixo.protobuf.serialization.ProtoMapEntry
+import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.ClassWithNullableEnumClassMember
 import pro.felixo.protobuf.serialization.testutil.EnumClass
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
 import pro.felixo.protobuf.serialization.testutil.SimpleClass
-import kotlin.reflect.typeOf
 
 class MapIntegrationTest : StringSpec({
     isolationMode = IsolationMode.InstancePerTest
@@ -207,16 +208,19 @@ class MapIntegrationTest : StringSpec({
 }) {
     @Serializable
     data class ClassWithMapOfScalars(
+        @ProtoNumber(1)
         val map: Map<String, Int>
     )
 
     @Serializable
     data class ClassWithNullableMap(
+        @ProtoNumber(1)
         val map: Map<String, Int>?
     )
 
     @Serializable
     data class ClassWithNestedMaps(
+        @ProtoNumber(1)
         val map: Map<Map<String, Int>, Map<String, Int>>
     )
 
@@ -231,11 +235,13 @@ class MapIntegrationTest : StringSpec({
             valueNumber = 4,
             valueIntegerType = IntegerType.Signed
         )
+        @ProtoNumber(1)
         val map: Map<Int, Int>
     )
 
     @Serializable
     data class ClassWithMapOfReferences(
+        @ProtoNumber(1)
         val map: Map<ClassWithNullableEnumClassMember, SimpleClass>
     )
 }

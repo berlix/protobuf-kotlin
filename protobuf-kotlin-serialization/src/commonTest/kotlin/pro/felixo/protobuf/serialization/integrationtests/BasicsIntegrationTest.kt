@@ -875,78 +875,118 @@ class BasicsIntegrationTest : StringSpec({
 }) {
     object NameConflictA {
         @Serializable
-        data class Conflicting(val x: Int)
+        data class Conflicting(@ProtoNumber(1) val x: Int)
     }
 
     object NameConflictB {
         @Serializable
-        data class Conflicting(val x: Int, val y: Int)
+        data class Conflicting(@ProtoNumber(1) val x: Int, @ProtoNumber(2) val y: Int)
     }
 
     @Serializable
     data class Scalars(
+        @ProtoNumber(1)
         val boolean: Boolean,
+        @ProtoNumber(2)
         val booleanNullable: Boolean?,
+        @ProtoNumber(3)
         val byte: Byte,
+        @ProtoNumber(4)
         val byteNullable: Byte?,
+        @ProtoNumber(5)
         val short: Short,
+        @ProtoNumber(6)
         val shortNullable: Short?,
 
+        @ProtoNumber(7)
         val int32: Int,
+        @ProtoNumber(8)
         val int32Nullable: Int?,
         @ProtoIntegerType(IntegerType.Default)
+        @ProtoNumber(9)
         val defaultInt32: Int,
         @ProtoIntegerType(IntegerType.Default)
+        @ProtoNumber(10)
         val defaultInt32Nullable: Int?,
         @ProtoIntegerType(IntegerType.Signed)
+        @ProtoNumber(11)
         val sint32: Int,
         @ProtoIntegerType(IntegerType.Signed)
+        @ProtoNumber(12)
         val sint32Nullable: Int?,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(13)
         val uint32: Int,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(14)
         val uint32Nullable: Int?,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(15)
         val fixedInt32: Int,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(16)
         val fixedInt32Nullable: Int?,
         @ProtoIntegerType(IntegerType.SignedFixed)
+        @ProtoNumber(17)
         val signedFixedInt32: Int,
         @ProtoIntegerType(IntegerType.SignedFixed)
+        @ProtoNumber(18)
         val signedFixedInt32Nullable: Int?,
 
+        @ProtoNumber(19)
         val int64: Long,
+        @ProtoNumber(20)
         val int64Nullable: Long?,
         @ProtoIntegerType(IntegerType.Default)
+        @ProtoNumber(21)
         val defaultInt64: Long,
         @ProtoIntegerType(IntegerType.Default)
+        @ProtoNumber(22)
         val defaultInt64Nullable: Long?,
         @ProtoIntegerType(IntegerType.Signed)
+        @ProtoNumber(23)
         val sint64: Long,
         @ProtoIntegerType(IntegerType.Signed)
+        @ProtoNumber(24)
         val sint64Nullable: Long?,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(25)
         val uint64: Long,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(26)
         val uint64Nullable: Long?,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(27)
         val fixedInt64: Long,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(28)
         val fixedInt64Nullable: Long?,
         @ProtoIntegerType(IntegerType.SignedFixed)
+        @ProtoNumber(29)
         val signedFixedInt64: Long,
         @ProtoIntegerType(IntegerType.SignedFixed)
+        @ProtoNumber(30)
         val signedFixedInt64Nullable: Long?,
 
+        @ProtoNumber(31)
         val float: Float,
+        @ProtoNumber(32)
         val floatNullable: Float?,
+        @ProtoNumber(33)
         val double: Double,
+        @ProtoNumber(34)
         val doubleNullable: Double?,
+        @ProtoNumber(35)
         val char: Char,
+        @ProtoNumber(36)
         val charNullable: Char?,
+        @ProtoNumber(37)
         val string: String,
+        @ProtoNumber(38)
         val stringNullable: String?,
+        @ProtoNumber(39)
         val bytes: ByteArray,
+        @ProtoNumber(40)
         val bytesNullable: ByteArray?,
     ) {
         @Suppress("CyclomaticComplexMethod")
@@ -1058,46 +1098,62 @@ class BasicsIntegrationTest : StringSpec({
     @Serializable
     data class SignedValuesInUnsignedFields(
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(1)
         val byte: Byte,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(2)
         val short: Short,
         @ProtoListItem(integerType = IntegerType.Unsigned)
+        @ProtoNumber(3)
         val shorts: List<Short>
     )
 
     @Serializable
     data class UnsignedInts(
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(1)
         val ubyte: UByte,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(2)
         val ubyteNullable: UByte?,
 
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(3)
         val ushort: UShort,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(4)
         val ushortNullable: UShort?,
 
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(5)
         val uint32: UInt,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(6)
         val uint32Nullable: UInt?,
 
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(7)
         val fixedUint32: UInt,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(8)
         val fixedUint32Nullable: UInt?,
 
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(9)
         val uint64: ULong,
         @ProtoIntegerType(IntegerType.Unsigned)
+        @ProtoNumber(10)
         val uint64Nullable: ULong?,
 
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(11)
         val fixedUint64: ULong,
         @ProtoIntegerType(IntegerType.Fixed)
+        @ProtoNumber(12)
         val fixedUint64Nullable: ULong?,
 
         @ProtoIntegerType(IntegerType.Default)
+        @ProtoNumber(13)
         val int32: UInt,
     )
 
@@ -1105,19 +1161,23 @@ class BasicsIntegrationTest : StringSpec({
     data class ClassWithCustomFieldNumbers(
         @ProtoNumber(5)
         val int: Int,
+        @ProtoNumber(1)
         val string: String,
         @ProtoNumber(8)
         val bool: Boolean,
+        @ProtoNumber(2)
         val long: Long?
     )
 
     @Serializable
     data class ClassAWithReference(
+        @ProtoNumber(1)
         val ref: EmptyClass
     )
 
     @Serializable
     data class ClassBWithReference(
+        @ProtoNumber(1)
         val ref: EmptyClass
     )
 
@@ -1128,16 +1188,19 @@ class BasicsIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithSelfReference(
+        @ProtoNumber(1)
         val ref: ClassWithSelfReference?
     )
 
     @Serializable
     data class ClassAWithCycle(
+        @ProtoNumber(1)
         val b: ClassBWithCycle?
     )
 
     @Serializable
     data class ClassBWithCycle(
+        @ProtoNumber(1)
         val a: ClassAWithCycle?
     )
 
@@ -1150,6 +1213,7 @@ class BasicsIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithPropertyWithCustomSerialName(
+        @ProtoNumber(1)
         @SerialName("customName")
         val int: Int
     )
@@ -1157,12 +1221,14 @@ class BasicsIntegrationTest : StringSpec({
     @Serializable
     data class ClassWithPropertyWithCustomSerializer(
         @Serializable(StringIntSerializer::class)
+        @ProtoNumber(1)
         val int: Int
     )
 
     @Serializable
     data class ClassWithPropertyWithCustomByteArraySerializer(
         @Serializable(BooleanAsByteArraySerializer::class)
+        @ProtoNumber(1)
         val boolBytes: Boolean
     )
 

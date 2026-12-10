@@ -224,12 +224,14 @@ class PolymorphicIntegrationTest : StringSpec({
     @Serializable
     @ProtoNumber(2)
     data class NonSealedLevel2LeafClassA(
+        @ProtoNumber(1)
         val int: Int
     ) : NonSealedInterface
 
     @Serializable
     @ProtoNumber(3)
     data class NonSealedLevel2LeafClassB(
+        @ProtoNumber(1)
         val intermediate: NonSealedLevel2Class
     ) : NonSealedInterface
 
@@ -239,6 +241,7 @@ class PolymorphicIntegrationTest : StringSpec({
     @Serializable
     @ProtoNumber(4)
     data class NonSealedLevel3LeafClass(
+        @ProtoNumber(1)
         val top: NonSealedInterface
     ) : NonSealedLevel2Class()
 
@@ -247,7 +250,7 @@ class PolymorphicIntegrationTest : StringSpec({
 
     @Serializable
     @ProtoNumber(1)
-    data class ConcreteClass(val int: Int) : DiverseInterface
+    data class ConcreteClass(@ProtoNumber(1) val int: Int) : DiverseInterface
 
     @Serializable
     @ProtoNumber(2)
@@ -257,6 +260,7 @@ class PolymorphicIntegrationTest : StringSpec({
     @ProtoNumber(3)
     enum class ConcreteEnumClass : DiverseInterface {
         @ProtoDefaultEnumValue A,
+        @ProtoNumber(1)
         B
     }
 }

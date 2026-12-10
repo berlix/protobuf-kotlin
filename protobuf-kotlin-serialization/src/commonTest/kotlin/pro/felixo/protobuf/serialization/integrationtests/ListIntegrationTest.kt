@@ -2,10 +2,12 @@ package pro.felixo.protobuf.serialization.integrationtests
 
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.StringSpec
+import kotlin.reflect.typeOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.serializer
 import pro.felixo.protobuf.serialization.IntegerType
 import pro.felixo.protobuf.serialization.ProtoListItem
+import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.EmptyClass
 import pro.felixo.protobuf.serialization.testutil.EnumClass
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
@@ -13,7 +15,6 @@ import pro.felixo.protobuf.serialization.testutil.SealedLevel2LeafClassA
 import pro.felixo.protobuf.serialization.testutil.SealedLevel3LeafClass
 import pro.felixo.protobuf.serialization.testutil.SealedTopClass
 import pro.felixo.protobuf.serialization.testutil.SimpleClass
-import kotlin.reflect.typeOf
 
 class ListIntegrationTest : StringSpec({
     isolationMode = IsolationMode.InstancePerTest
@@ -570,37 +571,44 @@ class ListIntegrationTest : StringSpec({
 }) {
     @Serializable
     data class ClassWithListOfInt(
+        @ProtoNumber(1)
         val list: List<Int>
     )
 
     @Serializable
     data class ClassWithListOfIntWithCustomSettings(
         @ProtoListItem(integerType = IntegerType.SignedFixed)
+        @ProtoNumber(1)
         val list: List<Int>
     )
 
     @Serializable
     data class ClassWithListOfUInt(
+        @ProtoNumber(1)
         val list: List<UInt>
     )
 
     @Serializable
     data class ClassWithListOfFloat(
+        @ProtoNumber(1)
         val list: List<Float>
     )
 
     @Serializable
     data class ClassWithListOfDouble(
+        @ProtoNumber(1)
         val list: List<Double>
     )
 
     @Serializable
     data class ClassWithListOfString(
+        @ProtoNumber(1)
         val list: List<String>
     )
 
     @Serializable
     data class ClassWithListOfBytes(
+        @ProtoNumber(1)
         val list: List<ByteArray>
     ) {
         override fun equals(other: Any?): Boolean {
@@ -615,6 +623,7 @@ class ListIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithListOfNullableBytes(
+        @ProtoNumber(1)
         val list: List<ByteArray?>
     ) {
         override fun equals(other: Any?): Boolean {
@@ -629,16 +638,19 @@ class ListIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithListOfEnum(
+        @ProtoNumber(1)
         val list: List<EnumClass>
     )
 
     @Serializable
     data class ClassWithNullableList(
+        @ProtoNumber(1)
         val list: List<Int>?
     )
 
     @Serializable
     data class ClassWithListOfNullableScalar(
+        @ProtoNumber(1)
         val list: List<Int?>
     )
 
@@ -650,16 +662,19 @@ class ListIntegrationTest : StringSpec({
             fieldName = "customValue",
             fieldNumber = 5
         )
+        @ProtoNumber(1)
         val list: List<Int?>
     )
 
     @Serializable
     data class ClassWithListOfNullableMessage(
+        @ProtoNumber(1)
         val list: List<SimpleClass?>
     )
 
     @Serializable
     data class ClassWithNestedLists(
+        @ProtoNumber(1)
         val list: List<List<List<ByteArray>>>
     ) {
         override fun equals(other: Any?): Boolean =
@@ -674,16 +689,19 @@ class ListIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithListOfEmptyClass(
+        @ProtoNumber(1)
         val list: List<EmptyClass>
     )
 
     @Serializable
     data class ClassWithListOfSimpleClass(
+        @ProtoNumber(1)
         val list: List<SimpleClass>
     )
 
     @Serializable
     data class ClassWithListOfSealedClass(
+        @ProtoNumber(1)
         val list: List<SealedTopClass>
     )
 

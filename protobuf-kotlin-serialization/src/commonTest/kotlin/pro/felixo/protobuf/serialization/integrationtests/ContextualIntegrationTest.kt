@@ -11,6 +11,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.modules.SerializersModule
+import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
 
 class ContextualIntegrationTest : StringSpec({
@@ -72,6 +73,7 @@ class ContextualIntegrationTest : StringSpec({
 
     @Serializable
     data class ClassWithContextualProperty(
+        @ProtoNumber(1)
         @Contextual
         val int: ClassWithContextualSerializer
     )
@@ -79,6 +81,7 @@ class ContextualIntegrationTest : StringSpec({
     @Serializable
     data class ClassWithContextualAndSerializableProperty(
         @Contextual
+        @ProtoNumber(1)
         val int: SerializableClassWithContextualSerializer
     )
 

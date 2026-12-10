@@ -180,26 +180,33 @@ class EnumIntegrationTest : StringSpec({
     }
 }) {
     @Serializable
-    data class ClassWithEnumClassMember(val enum: EnumClass)
+    data class ClassWithEnumClassMember(@ProtoNumber(1) val enum: EnumClass)
 
     @Serializable
     enum class EnumClassWithCustomNumbers {
         @ProtoNumber(5)
         A,
+        @ProtoNumber(1)
         B,
         @ProtoDefaultEnumValue
         C,
+        @ProtoNumber(2)
         D
     }
 
     @Serializable
-    enum class EnumWithoutDefault { A, B }
+    enum class EnumWithoutDefault {
+        @ProtoNumber(1)
+        A,
+        @ProtoNumber(2)
+        B
+    }
 
     @Serializable
-    data class ClassWithEnumWithoutDefaultMember(val enum: EnumWithoutDefault)
+    data class ClassWithEnumWithoutDefaultMember(@ProtoNumber(1) val enum: EnumWithoutDefault)
 
     @Serializable
-    data class ClassWithNullableEnumWithoutDefaultMember(val enum: EnumWithoutDefault?)
+    data class ClassWithNullableEnumWithoutDefaultMember(@ProtoNumber(1) val enum: EnumWithoutDefault?)
 
     @Serializable
     enum class EnumWithMultipleDefaults {
@@ -210,10 +217,10 @@ class EnumIntegrationTest : StringSpec({
     }
 
     @Serializable
-    data class ClassWithEnumWithMultipleDefaultsMember(val enum: EnumWithMultipleDefaults)
+    data class ClassWithEnumWithMultipleDefaultsMember(@ProtoNumber(1) val enum: EnumWithMultipleDefaults)
 
     @Serializable
-    data class ClassWithEnumClassWithCustomNumbersMember(val enum: EnumClassWithCustomNumbers)
+    data class ClassWithEnumClassWithCustomNumbersMember(@ProtoNumber(1) val enum: EnumClassWithCustomNumbers)
 
     @Serializable
     @SerialName("CustomName")
@@ -223,7 +230,7 @@ class EnumIntegrationTest : StringSpec({
     }
 
     @Serializable
-    data class ClassWithEnumClassWithCustomSerialNameMember(val enum: EnumClassWithCustomSerialName)
+    data class ClassWithEnumClassWithCustomSerialNameMember(@ProtoNumber(1) val enum: EnumClassWithCustomSerialName)
 
     @Serializable
     enum class EnumClassWithValueWithCustomSerialName {
@@ -233,5 +240,8 @@ class EnumIntegrationTest : StringSpec({
     }
 
     @Serializable
-    data class ClassWithEnumClassWithValueWithCustomSerialNameMember(val enum: EnumClassWithValueWithCustomSerialName)
+    data class ClassWithEnumClassWithValueWithCustomSerialNameMember(
+        @ProtoNumber(1)
+        val enum: EnumClassWithValueWithCustomSerialName
+    )
 }
