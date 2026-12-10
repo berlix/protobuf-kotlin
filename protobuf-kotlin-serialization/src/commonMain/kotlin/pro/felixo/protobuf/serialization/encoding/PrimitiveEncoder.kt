@@ -88,6 +88,6 @@ class PrimitiveEncoder(
 
     private fun writeTag() {
         if (fieldNumber != null)
-            output.writeVarInt(Tag.of(fieldNumber, encoding.wireType).value)
+            output.writeTag(Tag.of(fieldNumber, encoding.wireType))
     }
 }

@@ -96,7 +96,7 @@ class SyntheticEncoder(
         fieldCompositeEncoder.endStructure(descriptor).also { writeBuffer() }
 
     private fun writeBuffer() {
-        output.writeVarInt(Tag.of(fieldNumber, WireType.Len).value)
+        output.writeTag(Tag.of(fieldNumber, WireType.Len))
         output.encodeValue(WireValue.Len(buffer))
     }
 }

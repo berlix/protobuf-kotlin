@@ -5,6 +5,7 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isTrue
 import io.kotest.core.spec.style.StringSpec
+import pro.felixo.protobuf.FieldNumber
 
 class WireBufferTest : StringSpec({
     fun bytes(vararg values: Int) = ByteArray(values.size) { values[it].toByte() }
@@ -85,6 +86,30 @@ class WireBufferTest : StringSpec({
         assertThat(encode(150L)).isEqualTo("96 01")
         assertThat(encode(-1L)).isEqualTo("ff ff ff ff ff ff ff ff ff 01")
         assertThat(encode(Long.MIN_VALUE)).isEqualTo("80 80 80 80 80 80 80 80 80 01")
+    }
+
+    "writes negative int varints sign-extended to 10 bytes" {
+        fun encode(value: Int) = WireBuffer().apply { writeVarInt(value) }.hex()
+        assertThat(encode(-1)).isEqualTo("ff ff ff ff ff ff ff ff ff 01")
+        assertThat(encode(Int.MIN_VALUE)).isEqualTo("80 80 80 80 f8 ff ff ff ff 01")
+    }
+
+    "writes tags as unsigned varints" {
+        fun encode(tag: Tag) = WireBuffer().apply { writeTag(tag) }.hex()
+        assertThat(encode(Tag.of(1, WireType.VarInt.value))).isEqualTo("08")
+        assertThat(encode(Tag.of(16, WireType.Len.value))).isEqualTo("82 01")
+        // field numbers >= 2^28 result in negative tag values, which must still be written as 5 bytes
+        assertThat(encode(Tag.of(FieldNumber.MAX, WireType.VarInt.value))).isEqualTo("f8 ff ff ff 0f")
+        assertThat(encode(Tag.of(FieldNumber.MAX, WireType.Fixed32.value))).isEqualTo("fd ff ff ff 0f")
+    }
+
+    "encodes and decodes field with maximum field number" {
+        val buffer = WireBuffer()
+        buffer.encodeField(Tag.of(FieldNumber.MAX, WireType.VarInt.value), WireValue.VarInt(7))
+        assertThat(buffer.length).isEqualTo(6)
+        var decoded: Pair<Int, Long>? = null
+        buffer.decodeMessage { number, value -> decoded = number.value to (value as WireValue.VarInt).value }
+        assertThat(decoded).isEqualTo(FieldNumber.MAX to 7L)
     }
 
     "round-trips varints" {

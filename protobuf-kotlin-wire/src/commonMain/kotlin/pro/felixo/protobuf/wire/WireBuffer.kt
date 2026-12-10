@@ -129,20 +129,20 @@ class WireBuffer(
     }
 
     /**
-     * Writes [value] as a varint, treating it as an unsigned 32-bit number, i.e. negative values take up 5 bytes. To
-     * write a negative int32 value as protobuf does (sign-extended to 10 bytes), use `writeVarInt(value.toLong())`.
+     * Writes [value] as a varint the way protobuf writes int32 values: negative values are sign-extended to 64 bits and
+     * therefore take up 10 bytes. To write an unsigned 32-bit value, use `writeVarInt(value.toUInt().toLong())`.
+     *
+     * [extraBytes] pads the varint with that many additional bytes (non-minimal encoding).
      */
-    fun writeVarInt(value: Int, extraBytes: Int = 0) {
-        val varIntLength = (31 - value.countLeadingZeroBits()) / 7 + extraBytes
-        ensureCapacity(varIntLength + 1)
-        var current: Int = value
-        for (i in 0 until varIntLength) {
-            bytes[end + i] = ((current and 0x7F) or 0x80).toByte()
-            current = current ushr 7
-        }
-        bytes[end + varIntLength] = current.toByte()
-        end += varIntLength + 1
-    }
+    fun writeVarInt(value: Int, extraBytes: Int = 0) = writeVarInt(value.toLong(), extraBytes)
+
+    /**
+     * Writes [tag] as an unsigned 32-bit varint, as tags are always non-negative on the wire, even if [Tag.value] is
+     * negative (which is the case for field numbers >= 2^28).
+     *
+     * [extraBytes] pads the varint with that many additional bytes (non-minimal encoding).
+     */
+    fun writeTag(tag: Tag, extraBytes: Int = 0) = writeVarInt(tag.value.toUInt().toLong(), extraBytes)
 
     fun writeVarInt(value: Long, extraBytes: Int = 0) {
         val varIntLength = (63 - value.countLeadingZeroBits()) / 7 + extraBytes

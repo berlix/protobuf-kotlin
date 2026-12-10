@@ -530,6 +530,11 @@ class BasicsIntegrationTest : StringSpec({
             )
         }
 
+        "encodes field with maximum field number" {
+            givenSchema(ClassWithMaxFieldNumber.serializer().descriptor)
+            verifyConversion(ClassWithMaxFieldNumber(5, "x"), """536870911: 5 536870910: {"x"}""")
+        }
+
         "creates message with unsigned ints" {
             givenSchema(UnsignedInts.serializer().descriptor, encodeZeroValues = true)
             verifySchema(
@@ -1041,6 +1046,14 @@ class BasicsIntegrationTest : StringSpec({
             return result
         }
     }
+
+    @Serializable
+    data class ClassWithMaxFieldNumber(
+        @ProtoNumber(536_870_911)
+        val int: Int,
+        @ProtoNumber(536_870_910)
+        val string: String
+    )
 
     @Serializable
     data class SignedValuesInUnsignedFields(

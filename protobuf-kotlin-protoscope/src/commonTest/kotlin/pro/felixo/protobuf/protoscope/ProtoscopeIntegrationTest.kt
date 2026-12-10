@@ -56,6 +56,12 @@ class ProtoscopeIntegrationTest : StringSpec({
         assertFailure { converter.convert("\"\\q\"") }
     }
 
+    "converts tag with maximum field number as 5 bytes" { verify("536870911: 1", "F8 FF FF FF 0F 01") }
+
+    "converts long-form tag with maximum field number" {
+        verify("long-form:1 536870911:VARINT 1", "F8 FF FF FF 8F 00 01")
+    }
+
     "converts negative varint as 10 bytes" { verify("-2", "FE FF FF FF FF FF FF FF FF 01") }
 
     "converts negative fixed32" { verify("-2i32", "FE FF FF FF") }

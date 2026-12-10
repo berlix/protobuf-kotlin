@@ -36,7 +36,7 @@ else when (wireType) {
 }
 
 fun WireBuffer.encodeField(tag: Tag, value: WireValue) {
-    writeVarInt(tag.value)
+    writeTag(tag)
     encodeValue(value)
 }
 

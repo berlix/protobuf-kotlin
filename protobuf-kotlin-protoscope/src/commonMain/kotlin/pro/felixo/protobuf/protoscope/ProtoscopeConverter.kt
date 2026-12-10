@@ -80,8 +80,8 @@ class ProtoscopeConverter(private val tokenizer: ProtoscopeTokenizer = Protoscop
                 }
                 is Token.Tag -> {
                     var inferredType: Int? = null
-                    out.writeVarInt(
-                        Tag.of(token.number, token.type ?: inferType(tokens).also { inferredType = it }).value,
+                    out.writeTag(
+                        Tag.of(token.number, token.type ?: inferType(tokens).also { inferredType = it }),
                         popExtraBytes()
                     )
                     if (inferredType == WireType.SGroup.value) {
@@ -89,8 +89,8 @@ class ProtoscopeConverter(private val tokenizer: ProtoscopeTokenizer = Protoscop
                             "Expected open group brace after inferred SGroup tag."
                         }
                         out.writeAndConsume(convertBlock(tokens, expectCloseBrace = true))
-                        out.writeVarInt(
-                            Tag.of(token.number, WireType.EGroup.value).value,
+                        out.writeTag(
+                            Tag.of(token.number, WireType.EGroup.value),
                             popExtraBytes()
                         )
                     }
