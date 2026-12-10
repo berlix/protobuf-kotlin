@@ -1,14 +1,182 @@
 package pro.felixo.protobuf.wire
 
+import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import io.kotest.core.spec.style.StringSpec
 
 class WireBufferTest : StringSpec({
+    fun bytes(vararg values: Int) = ByteArray(values.size) { values[it].toByte() }
+
+    fun WireBuffer.hex() = getBytes().joinToString(" ") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+
     "creates zero-length buffer by default" {
         val buffer = WireBuffer()
         assertThat(buffer.length).isEqualTo(0)
         assertThat(buffer.remaining).isEqualTo(0)
         assertThat(buffer.getBytes().size).isEqualTo(0)
+    }
+
+    "wraps given bytes" {
+        val buffer = WireBuffer(bytes(1, 2, 3))
+        assertThat(buffer.length).isEqualTo(3)
+        assertThat(buffer.remaining).isEqualTo(3)
+        assertThat(buffer.getBytes()).isEqualTo(bytes(1, 2, 3))
+    }
+
+    "writes fixed32 in little-endian order, including negative numbers" {
+        fun encode(value: Int) = WireBuffer().apply { writeFixed32(value) }.hex()
+        assertThat(encode(0)).isEqualTo("00 00 00 00")
+        assertThat(encode(1)).isEqualTo("01 00 00 00")
+        assertThat(encode(0x12345678)).isEqualTo("78 56 34 12")
+        assertThat(encode(-1)).isEqualTo("ff ff ff ff")
+        assertThat(encode(-2)).isEqualTo("fe ff ff ff")
+        assertThat(encode(Int.MIN_VALUE)).isEqualTo("00 00 00 80")
+        assertThat(encode(Int.MAX_VALUE)).isEqualTo("ff ff ff 7f")
+    }
+
+    "writes fixed64 in little-endian order, including negative numbers" {
+        fun encode(value: Long) = WireBuffer().apply { writeFixed64(value) }.hex()
+        assertThat(encode(0)).isEqualTo("00 00 00 00 00 00 00 00")
+        assertThat(encode(0x0123456789ABCDEFL)).isEqualTo("ef cd ab 89 67 45 23 01")
+        assertThat(encode(-1)).isEqualTo("ff ff ff ff ff ff ff ff")
+        assertThat(encode(-2)).isEqualTo("fe ff ff ff ff ff ff ff")
+        assertThat(encode(Long.MIN_VALUE)).isEqualTo("00 00 00 00 00 00 00 80")
+        assertThat(encode(Long.MAX_VALUE)).isEqualTo("ff ff ff ff ff ff ff 7f")
+    }
+
+    "round-trips fixed32 and fixed64" {
+        val ints = listOf(0, 1, -1, 255, -256, 0x7F, 0x80, Int.MIN_VALUE, Int.MAX_VALUE, 0x12345678)
+        val longs = listOf(0L, 1L, -1L, -256L, Long.MIN_VALUE, Long.MAX_VALUE, 0x0123456789ABCDEFL)
+        val buffer = WireBuffer()
+        ints.forEach { buffer.writeFixed32(it) }
+        longs.forEach { buffer.writeFixed64(it) }
+        ints.forEach { assertThat(buffer.readFixed32()).isEqualTo(it) }
+        longs.forEach { assertThat(buffer.readFixed64()).isEqualTo(it) }
+        assertThat(buffer.remaining).isEqualTo(0)
+    }
+
+    "writes varints" {
+        fun encode(value: Long) = WireBuffer().apply { writeVarInt(value) }.hex()
+        fun encode(value: Int) = WireBuffer().apply { writeVarInt(value) }.hex()
+        assertThat(encode(0)).isEqualTo("00")
+        assertThat(encode(1)).isEqualTo("01")
+        assertThat(encode(127)).isEqualTo("7f")
+        assertThat(encode(128)).isEqualTo("80 01")
+        assertThat(encode(150)).isEqualTo("96 01")
+        assertThat(encode(Int.MAX_VALUE)).isEqualTo("ff ff ff ff 07")
+        assertThat(encode(0L)).isEqualTo("00")
+        assertThat(encode(150L)).isEqualTo("96 01")
+        assertThat(encode(-1L)).isEqualTo("ff ff ff ff ff ff ff ff ff 01")
+        assertThat(encode(Long.MIN_VALUE)).isEqualTo("80 80 80 80 80 80 80 80 80 01")
+    }
+
+    "round-trips varints" {
+        val ints = listOf(0, 1, -1, 127, 128, -128, -256, 300, Int.MIN_VALUE, Int.MAX_VALUE, -123456789)
+        val longs = listOf(0L, 1L, -1L, -256L, 1L shl 35, Long.MIN_VALUE, Long.MAX_VALUE, -1234567890123L)
+        val buffer = WireBuffer()
+        ints.forEach { buffer.writeVarInt(it) }
+        longs.forEach { buffer.writeVarInt(it) }
+        ints.forEach { assertThat(buffer.readVarIntAsInt()).isEqualTo(it) }
+        longs.forEach { assertThat(buffer.readVarIntAsLong()).isEqualTo(it) }
+        assertThat(buffer.remaining).isEqualTo(0)
+    }
+
+    "reads 10-byte sign-extended varint as int" {
+        // Negative int32 values are encoded as 10-byte varints by protobuf (sign-extended to 64 bits).
+        val values = listOf(-1, -2, -128, -256, -123456789, Int.MIN_VALUE)
+        val buffer = WireBuffer()
+        values.forEach { buffer.writeVarInt(it.toLong()) }
+        values.forEach { assertThat(buffer.readVarIntAsInt()).isEqualTo(it) }
+        assertThat(buffer.remaining).isEqualTo(0)
+    }
+
+    "reads varint as int by truncating to lower 32 bits" {
+        val buffer = WireBuffer()
+        buffer.writeVarInt(0x1_0000_0005L)
+        assertThat(buffer.readVarIntAsInt()).isEqualTo(5)
+    }
+
+    "rejects varint longer than 10 bytes" {
+        val malformed = bytes(0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01)
+        assertFailure { WireBuffer(malformed).readVarIntAsLong() }
+        assertFailure { WireBuffer(malformed).readVarIntAsInt() }
+    }
+
+    "grows when writing beyond initial capacity" {
+        val buffer = WireBuffer()
+        val data = ByteArray(1000) { it.toByte() }
+        data.forEach { buffer.writeByte(it) }
+        buffer.write(data)
+        assertThat(buffer.length).isEqualTo(2000)
+        assertThat(buffer.getBytes()).isEqualTo(data + data)
+    }
+
+    "keeps read position when growing" {
+        val buffer = WireBuffer()
+        buffer.writeFixed32(42)
+        assertThat(buffer.readFixed32()).isEqualTo(42)
+        repeat(100) { buffer.writeFixed32(it) }
+        repeat(100) { assertThat(buffer.readFixed32()).isEqualTo(it) }
+        assertThat(buffer.remaining).isEqualTo(0)
+    }
+
+    "encodes and decodes message fields" {
+        val buffer = WireBuffer()
+        buffer.encodeField(Tag.of(1, WireType.VarInt.value), WireValue.VarInt(-5))
+        buffer.encodeField(Tag.of(2, WireType.Fixed64.value), WireValue.Fixed64(-6))
+        buffer.encodeField(Tag.of(3, WireType.Len.value), WireValue.Len(WireBuffer(bytes(1, 2, 3))))
+        buffer.encodeField(Tag.of(4, WireType.Fixed32.value), WireValue.Fixed32(-7))
+
+        val decoded = mutableListOf<Pair<Int, Any>>()
+        buffer.decodeMessage { number, value ->
+            decoded += number.value to when (value) {
+                is WireValue.VarInt -> value.value
+                is WireValue.Fixed64 -> value.value
+                is WireValue.Fixed32 -> value.value
+                is WireValue.Len -> value.value.readBytes().toList()
+            }
+        }
+        assertThat(decoded).isEqualTo(
+            listOf(1 to -5L, 2 to -6L, 3 to listOf<Byte>(1, 2, 3), 4 to -7)
+        )
+    }
+
+    "decodes values of each wire type" {
+        val buffer = WireBuffer()
+        buffer.encodeValue(WireValue.VarInt(300))
+        buffer.encodeValue(WireValue.Fixed32(1))
+        buffer.encodeValue(WireValue.Fixed64(2))
+        buffer.encodeValue(WireValue.Len(WireBuffer(bytes(9))))
+        assertThat((buffer.decodeValue(WireType.VarInt) as WireValue.VarInt).value).isEqualTo(300L)
+        assertThat((buffer.decodeValue(WireType.Fixed32) as WireValue.Fixed32).value).isEqualTo(1)
+        assertThat((buffer.decodeValue(WireType.Fixed64) as WireValue.Fixed64).value).isEqualTo(2L)
+        assertThat((buffer.decodeValue(WireType.Len) as WireValue.Len).value.readBytes()).isEqualTo(bytes(9))
+        assertThat(buffer.decodeValue(WireType.VarInt) == null).isTrue()
+        assertFailure { WireBuffer(bytes(0)).decodeValue(WireType.SGroup) }
+    }
+
+    "zig-zag encodes and decodes sint32" {
+        assertThat(0.encodeSInt32()).isEqualTo(0)
+        assertThat((-1).encodeSInt32()).isEqualTo(1)
+        assertThat(1.encodeSInt32()).isEqualTo(2)
+        assertThat((-2).encodeSInt32()).isEqualTo(3)
+        assertThat(Int.MAX_VALUE.encodeSInt32()).isEqualTo(-2)
+        assertThat(Int.MIN_VALUE.encodeSInt32()).isEqualTo(-1)
+        listOf(0, 1, -1, 1234, -1234, Int.MAX_VALUE, Int.MIN_VALUE).forEach {
+            assertThat(it.encodeSInt32().decodeSInt32()).isEqualTo(it)
+        }
+    }
+
+    "zig-zag encodes and decodes sint64" {
+        assertThat(0L.encodeSInt64()).isEqualTo(0L)
+        assertThat((-1L).encodeSInt64()).isEqualTo(1L)
+        assertThat(1L.encodeSInt64()).isEqualTo(2L)
+        assertThat(Long.MAX_VALUE.encodeSInt64()).isEqualTo(-2L)
+        assertThat(Long.MIN_VALUE.encodeSInt64()).isEqualTo(-1L)
+        listOf(0L, 1L, -1L, 1234L, -1234L, Long.MAX_VALUE, Long.MIN_VALUE).forEach {
+            assertThat(it.encodeSInt64().decodeSInt64()).isEqualTo(it)
+        }
     }
 })

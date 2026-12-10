@@ -21,19 +21,10 @@ class WireBuffer(
         private set
 
     /**
-     * Returns the raw varint: does not perform zigzag decoding.
+     * Returns the raw varint: does not perform zigzag decoding. If the varint is longer than 32 bits (which is the
+     * case for negative int32 values, which protobuf sign-extends to 64 bits), only the lower 32 bits are returned.
      */
-    fun readVarIntAsInt(): Int {
-        var result = 0
-        var shift = 0
-        while (true) {
-            val byte = readByte()
-            result = result or ((byte.toInt() and 0x7F) shl shift)
-            if (byte >= 0)
-                return result
-            shift += 7
-        }
-    }
+    fun readVarIntAsInt(): Int = readVarIntAsLong().toInt()
 
     /**
      * Returns the raw varint: does not perform zigzag decoding.
@@ -41,13 +32,14 @@ class WireBuffer(
     fun readVarIntAsLong(): Long {
         var result = 0L
         var shift = 0
-        while (true) {
+        while (shift < 64) {
             val byte = readByte()
             result = result or ((byte.toLong() and 0x7F) shl shift)
             if (byte >= 0)
                 return result
             shift += 7
         }
+        throw IllegalArgumentException("Malformed varint: longer than $MAX_VARINT_BYTES bytes")
     }
 
     fun readFixed32(): Int =
@@ -148,5 +140,6 @@ class WireBuffer(
 
     companion object {
         private const val DEFAULT_INITIAL_BUFFER_SIZE = 32
+        private const val MAX_VARINT_BYTES = 10
     }
 }
