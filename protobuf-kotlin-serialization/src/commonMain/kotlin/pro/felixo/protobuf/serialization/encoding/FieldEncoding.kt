@@ -55,8 +55,8 @@ internal sealed class FieldEncoding {
             is WireValue.Fixed64 -> onValue(kotlin.Double.fromBits(wire.value))
             is WireValue.Len ->
                 while (wire.value.remaining > 0) onValue(kotlin.Double.fromBits(wire.value.readFixed64()))
-            is WireValue.Fixed32 -> error("Cannot decode double from fixed32")
-            is WireValue.VarInt -> error("Cannot decode double from varint")
+            is WireValue.Fixed32 -> decodingError("Cannot decode double from fixed32")
+            is WireValue.VarInt -> decodingError("Cannot decode double from varint")
         }
 
         override fun encode(value: kotlin.Double, encodeZeroValue: Boolean) =
@@ -71,8 +71,8 @@ internal sealed class FieldEncoding {
             is WireValue.Fixed32 -> onValue(kotlin.Float.fromBits(wire.value))
             is WireValue.Len ->
                 while (wire.value.remaining > 0) onValue(kotlin.Float.fromBits(wire.value.readFixed32()))
-            is WireValue.Fixed64 -> error("Cannot decode float from fixed64")
-            is WireValue.VarInt -> error("Cannot decode double from varint")
+            is WireValue.Fixed64 -> decodingError("Cannot decode float from fixed64")
+            is WireValue.VarInt -> decodingError("Cannot decode float from varint")
         }
 
         override fun encode(value: kotlin.Float, encodeZeroValue: Boolean) = fixed32(value.toBits(), encodeZeroValue)
@@ -84,8 +84,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Int) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value.toInt())
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsInt())
-            is WireValue.Fixed32 -> error("Cannot decode int32 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode int32 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode int32 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode int32 from fixed64")
         }
 
         override fun encode(value: Int, mask: Int, encodeZeroValue: Boolean): WireValue? =
@@ -100,8 +100,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Long) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsLong())
-            is WireValue.Fixed32 -> error("Cannot decode int64 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode int64 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode int64 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode int64 from fixed64")
         }
 
         override fun encode(value: Long, encodeZeroValue: Boolean): WireValue? = varInt(value, encodeZeroValue)
@@ -113,8 +113,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Int) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value.toInt())
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsInt())
-            is WireValue.Fixed32 -> error("Cannot decode int32 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode int32 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode uint32 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode uint32 from fixed64")
         }
 
         override fun encode(value: Int, mask: Int, encodeZeroValue: Boolean): WireValue? =
@@ -130,8 +130,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Long) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsLong())
-            is WireValue.Fixed32 -> error("Cannot decode int64 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode int64 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode uint64 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode uint64 from fixed64")
         }
 
         override fun encode(value: Long, encodeZeroValue: Boolean): WireValue? = varInt(value, encodeZeroValue)
@@ -143,8 +143,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Int) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value.toInt().decodeSInt32())
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsInt().decodeSInt32())
-            is WireValue.Fixed32 -> error("Cannot decode sint32 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode sint32 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode sint32 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode sint32 from fixed64")
         }
 
         override fun encode(value: Int, mask: Int, encodeZeroValue: Boolean): WireValue? =
@@ -160,8 +160,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Long) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value.decodeSInt64())
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsLong().decodeSInt64())
-            is WireValue.Fixed32 -> error("Cannot decode sint64 from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode sint64 from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode sint64 from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode sint64 from fixed64")
         }
 
         override fun encode(value: Long, encodeZeroValue: Boolean): WireValue? =
@@ -174,8 +174,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Int) -> Unit) = when (wire) {
             is WireValue.Fixed32 -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readFixed32())
-            is WireValue.Fixed64 -> error("Cannot decode fixed32 from fixed64")
-            is WireValue.VarInt -> error("Cannot decode fixed32 from varint")
+            is WireValue.Fixed64 -> decodingError("Cannot decode fixed32 from fixed64")
+            is WireValue.VarInt -> decodingError("Cannot decode fixed32 from varint")
         }
 
         override fun encode(value: Int, mask: Int, encodeZeroValue: Boolean): WireValue? =
@@ -190,8 +190,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Long) -> Unit) = when (wire) {
             is WireValue.Fixed64 -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readFixed64())
-            is WireValue.Fixed32 -> error("Cannot decode fixed64 from fixed32")
-            is WireValue.VarInt -> error("Cannot decode fixed32 from varint")
+            is WireValue.Fixed32 -> decodingError("Cannot decode fixed64 from fixed32")
+            is WireValue.VarInt -> decodingError("Cannot decode fixed64 from varint")
         }
 
         override fun encode(value: Long, encodeZeroValue: Boolean): WireValue? = fixed64(value, encodeZeroValue)
@@ -203,8 +203,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Int) -> Unit) = when (wire) {
             is WireValue.Fixed32 -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readFixed32())
-            is WireValue.Fixed64 -> error("Cannot decode fixed32 from fixed64")
-            is WireValue.VarInt -> error("Cannot decode fixed32 from varint")
+            is WireValue.Fixed64 -> decodingError("Cannot decode sfixed32 from fixed64")
+            is WireValue.VarInt -> decodingError("Cannot decode sfixed32 from varint")
         }
 
         override fun encode(value: Int, mask: Int, encodeZeroValue: Boolean): WireValue? =
@@ -219,8 +219,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Long) -> Unit) = when (wire) {
             is WireValue.Fixed64 -> onValue(wire.value)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readFixed64())
-            is WireValue.Fixed32 -> error("Cannot decode fixed64 from fixed32")
-            is WireValue.VarInt -> error("Cannot decode fixed32 from varint")
+            is WireValue.Fixed32 -> decodingError("Cannot decode sfixed64 from fixed32")
+            is WireValue.VarInt -> decodingError("Cannot decode sfixed64 from varint")
         }
 
         override fun encode(value: Long, encodeZeroValue: Boolean): WireValue? = fixed64(value, encodeZeroValue)
@@ -233,8 +233,8 @@ internal sealed class FieldEncoding {
         override fun decode(wire: WireValue, onValue: (Boolean) -> Unit) = when (wire) {
             is WireValue.VarInt -> onValue(wire.value != 0L)
             is WireValue.Len -> while (wire.value.remaining > 0) onValue(wire.value.readVarIntAsInt() != 0)
-            is WireValue.Fixed32 -> error("Cannot decode bool from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode bool from fixed64")
+            is WireValue.Fixed32 -> decodingError("Cannot decode bool from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode bool from fixed64")
         }
 
         override fun encode(value: Boolean, encodeZeroValue: Boolean): WireValue? =
@@ -247,9 +247,9 @@ internal sealed class FieldEncoding {
 
         override fun decode(wire: WireValue, onValue: (kotlin.String) -> Unit) = when (wire) {
             is WireValue.Len -> onValue(wire.value.readBytes().decodeToString())
-            is WireValue.VarInt -> error("Cannot decode string from varint")
-            is WireValue.Fixed32 -> error("Cannot decode string from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode string from fixed64")
+            is WireValue.VarInt -> decodingError("Cannot decode string from varint")
+            is WireValue.Fixed32 -> decodingError("Cannot decode string from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode string from fixed64")
         }
 
         override fun encode(value: kotlin.String, encodeZeroValue: Boolean): WireValue? = len(value, encodeZeroValue)
@@ -261,9 +261,9 @@ internal sealed class FieldEncoding {
 
         override fun decode(wire: WireValue, onValue: (ByteArray) -> Unit) = when (wire) {
             is WireValue.Len -> onValue(wire.value.readBytes())
-            is WireValue.VarInt -> error("Cannot decode string from varint")
-            is WireValue.Fixed32 -> error("Cannot decode string from fixed32")
-            is WireValue.Fixed64 -> error("Cannot decode string from fixed64")
+            is WireValue.VarInt -> decodingError("Cannot decode bytes from varint")
+            is WireValue.Fixed32 -> decodingError("Cannot decode bytes from fixed32")
+            is WireValue.Fixed64 -> decodingError("Cannot decode bytes from fixed64")
         }
 
         override fun encode(value: ByteArray, encodeZeroValue: Boolean): WireValue? = len(value, encodeZeroValue)

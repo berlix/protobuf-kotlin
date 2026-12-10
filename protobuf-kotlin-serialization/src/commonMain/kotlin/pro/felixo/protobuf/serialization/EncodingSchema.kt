@@ -2,6 +2,7 @@ package pro.felixo.protobuf.serialization
 
 import kotlinx.serialization.BinaryFormat
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.SerializationStrategy
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
@@ -22,6 +23,9 @@ import pro.felixo.protobuf.wire.WireValue
 /**
  * A [BinaryFormat] for encoding and decoding protobuf messages. Applications should obtain instances of this class
  * using the [encodingSchema] function.
+ *
+ * Encoding and decoding throw a [SerializationException] if the type is not part of the schema, and decoding throws
+ * one if the input is malformed or does not match the schema.
  */
 public class EncodingSchema internal constructor(
     override val serializersModule: SerializersModule,
@@ -31,7 +35,8 @@ public class EncodingSchema internal constructor(
     override fun <T> encodeToByteArray(serializer: SerializationStrategy<T>, value: T): ByteArray {
         val output = WireBuffer()
         val simpleTypeName = simpleTypeName(serializer.descriptor)
-        val message = types[simpleTypeName] as? Message ?: error("Not a message type: $simpleTypeName")
+        val message = types[simpleTypeName] as? Message
+            ?: throw SerializationException("Not a message type: $simpleTypeName")
         val encoder = message.encoder(output, null, true)
         serializer.serialize(encoder, value)
         return output.getBytes()
@@ -39,7 +44,8 @@ public class EncodingSchema internal constructor(
 
     override fun <T> decodeFromByteArray(deserializer: DeserializationStrategy<T>, bytes: ByteArray): T {
         val simpleTypeName = simpleTypeName(deserializer.descriptor)
-        val message = types[simpleTypeName] as? Message ?: error("Not a message type: $simpleTypeName")
+        val message = types[simpleTypeName] as? Message
+            ?: throw SerializationException("Not a message type: $simpleTypeName")
         val decoder = message.decoder(listOf(WireValue.Len(WireBuffer(bytes))))
         return deserializer.deserialize(decoder)
     }

@@ -10,7 +10,6 @@ import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
-import pro.felixo.protobuf.wire.decodeMessage
 
 internal class MessageDecoder(
     override val serializersModule: SerializersModule,
@@ -21,7 +20,7 @@ internal class MessageDecoder(
 
     init {
         wireValues.forEach {
-            (it as WireValue.Len).value.decodeMessage { fieldNumber, wireValue ->
+            it.decodeEmbeddedMessage { fieldNumber, wireValue ->
                 values.getOrPut(fieldNumber) { mutableListOf() }.add(wireValue)
             }
         }

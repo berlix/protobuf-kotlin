@@ -41,10 +41,9 @@ internal class ListDecoder(
         if (currentInputIndex >= input.size)
             CompositeDecoder.DECODE_DONE
         else
-            when (input[currentInputIndex]) {
+            when (val value = input[currentInputIndex]) {
                 is WireValue.Len -> {
-                    val len = input[currentInputIndex] as WireValue.Len
-                    currentElement = len.value.decodeValue(elementType.wireType)
+                    currentElement = readingWireData { value.value.decodeValue(elementType.wireType) }
                     if (currentElement == null) {
                         currentInputIndex++
                         decodeElementIndexPackable()
@@ -52,7 +51,7 @@ internal class ListDecoder(
                         currentElementIndex
                 }
                 else -> {
-                    currentElement = input[currentInputIndex]
+                    currentElement = value
                     currentInputIndex++
                     currentElementIndex
                 }

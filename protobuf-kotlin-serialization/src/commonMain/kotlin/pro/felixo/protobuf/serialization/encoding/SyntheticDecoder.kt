@@ -7,7 +7,6 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
-import pro.felixo.protobuf.wire.decodeMessage
 
 internal class SyntheticDecoder(
     override val serializersModule: SerializersModule,
@@ -18,7 +17,7 @@ internal class SyntheticDecoder(
 
     init {
         wireValues.forEach {
-            (it as WireValue.Len).value.decodeMessage { fieldNumber, wireValue ->
+            it.decodeEmbeddedMessage { fieldNumber, wireValue ->
                 if (fieldNumber == field.number)
                     values.add(wireValue)
             }

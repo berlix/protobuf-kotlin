@@ -9,7 +9,6 @@ import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
-import pro.felixo.protobuf.wire.decodeMessage
 
 internal class PolymorphicDecoder(
     override val serializersModule: SerializersModule,
@@ -23,7 +22,7 @@ internal class PolymorphicDecoder(
     init {
         var fieldNumber: FieldNumber? = null
         wireValues.forEach {
-            (it as WireValue.Len).value.decodeMessage { number, wireValue ->
+            it.decodeEmbeddedMessage { number, wireValue ->
                 if (number != fieldNumber) {
                     values.clear()
                     fieldNumber = number
@@ -32,10 +31,10 @@ internal class PolymorphicDecoder(
             }
         }
         if (fieldNumber == null)
-            error("No values found in message for PolymorphicDecoder")
+            decodingError("Missing value of polymorphic type")
 
-        val descriptorFieldPair =
-            fieldByDescriptor[fieldNumber] ?: error("Invalid field number for polymorphic type: $fieldNumber")
+        val descriptorFieldPair = fieldByDescriptor[fieldNumber]
+            ?: decodingError("Unknown field number for polymorphic type: $fieldNumber")
         descriptor = descriptorFieldPair.first
         field = descriptorFieldPair.second
     }
