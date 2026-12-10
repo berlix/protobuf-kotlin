@@ -826,8 +826,36 @@ class BasicsIntegrationTest : StringSpec({
             givenSchema(serializer(typeOf<ByteArray?>()).descriptor)
             verifySchemaGenerationFails()
         }
+
+        "fails on name conflict between classes with different number of properties" {
+            givenSchema(
+                listOf(
+                    NameConflictA.Conflicting.serializer().descriptor,
+                    NameConflictB.Conflicting.serializer().descriptor
+                )
+            )
+            verifySchemaGenerationFails()
+
+            givenSchema(
+                listOf(
+                    NameConflictB.Conflicting.serializer().descriptor,
+                    NameConflictA.Conflicting.serializer().descriptor
+                )
+            )
+            verifySchemaGenerationFails()
+        }
     }
 }) {
+    object NameConflictA {
+        @Serializable
+        data class Conflicting(val x: Int)
+    }
+
+    object NameConflictB {
+        @Serializable
+        data class Conflicting(val x: Int, val y: Int)
+    }
+
     @Serializable
     data class Scalars(
         val boolean: Boolean,

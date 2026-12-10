@@ -16,6 +16,7 @@ import pro.felixo.protobuf.wire.WireValue
 fun SerialDescriptor.isCompatibleWith(other: SerialDescriptor): Boolean =
     other === this || (
         kind == other.kind &&
+            elementsCount == other.elementsCount &&
             (0 until elementsCount).all {
                 getElementName(it) == other.getElementName(it) &&
                 getElementDescriptor(it) == other.getElementDescriptor(it) &&
