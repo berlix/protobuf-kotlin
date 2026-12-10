@@ -32,10 +32,10 @@ internal class MessageDecoder(
     }
 
     override fun decodeByteElement(descriptor: SerialDescriptor, index: Int): Byte =
-        decodeIntElement(descriptor, index).toByte()
+        decodeIntElement(descriptor, index).toByteOrFail()
 
     override fun decodeCharElement(descriptor: SerialDescriptor, index: Int): Char =
-        decodeIntElement(descriptor, index).toChar()
+        decodeIntElement(descriptor, index).toCharOrFail()
 
     override fun decodeDoubleElement(descriptor: SerialDescriptor, index: Int): Double {
         val field = fieldByElementIndex[index]
@@ -105,7 +105,7 @@ internal class MessageDecoder(
     }
 
     override fun decodeShortElement(descriptor: SerialDescriptor, index: Int): Short =
-        decodeIntElement(descriptor, index).toShort()
+        decodeIntElement(descriptor, index).toShortOrFail()
 
     override fun decodeStringElement(descriptor: SerialDescriptor, index: Int): String {
         val field = fieldByElementIndex[index]

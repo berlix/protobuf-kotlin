@@ -35,12 +35,12 @@ internal class PrimitiveDecoder(
 
     override fun decodeByte(): Byte {
         require(type != null && type is FieldEncoding.Integer32) { "Cannot decode Byte from type $type" }
-        return decodeLast(values, type)?.toByte() ?: 0
+        return decodeLast(values, type)?.toByteOrFail() ?: 0
     }
 
     override fun decodeChar(): Char {
         require(type != null && type is FieldEncoding.Integer32) { "Cannot decode Char from type $type" }
-        return decodeLast(values, type)?.toChar() ?: '\u0000'
+        return decodeLast(values, type)?.toCharOrFail() ?: '\u0000'
     }
 
     override fun decodeDouble(): Double {
@@ -65,7 +65,7 @@ internal class PrimitiveDecoder(
 
     override fun decodeShort(): Short {
         require(type != null && type is FieldEncoding.Integer32) { "Cannot decode Short from type $type" }
-        return decodeLast(values, type)?.toShort() ?: 0
+        return decodeLast(values, type)?.toShortOrFail() ?: 0
     }
 
     override fun decodeString(): String {

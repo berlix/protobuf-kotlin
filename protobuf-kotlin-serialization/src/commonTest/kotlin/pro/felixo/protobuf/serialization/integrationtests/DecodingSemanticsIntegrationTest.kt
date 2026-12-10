@@ -2,11 +2,15 @@
 
 package pro.felixo.protobuf.serialization.integrationtests
 
+import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isInstanceOf
+import assertk.assertions.messageContains
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.StringSpec
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.testutil.IntegrationTestUtil
 import pro.felixo.protobuf.serialization.testutil.SimpleClass
@@ -18,6 +22,41 @@ import pro.felixo.protobuf.serialization.testutil.SimpleClass
 class DecodingSemanticsIntegrationTest : StringSpec({
     isolationMode = IsolationMode.InstancePerTest
     with (IntegrationTestUtil()) {
+        "decodes values of narrow integer types that fit into their bit width as signed or unsigned" {
+            givenSchema(ClassWithNarrowIntegers.serializer().descriptor)
+            verifyDecode(ClassWithNarrowIntegers(byte = Byte.MIN_VALUE), "1: -128")
+            verifyDecode(ClassWithNarrowIntegers(byte = Byte.MAX_VALUE), "1: 127")
+            verifyDecode(ClassWithNarrowIntegers(byte = -1), "1: 255")
+            verifyDecode(ClassWithNarrowIntegers(short = Short.MIN_VALUE), "2: -32768")
+            verifyDecode(ClassWithNarrowIntegers(short = -1), "2: 65535")
+            verifyDecode(ClassWithNarrowIntegers(char = Char.MAX_VALUE), "3: 65535")
+            verifyDecode(ClassWithNarrowIntegers(ubyte = UByte.MAX_VALUE), "4: 255")
+            verifyDecode(ClassWithNarrowIntegers(shorts = listOf(Short.MIN_VALUE, -1)), "5: {-32768 65535}")
+            verifyDecode(ClassWithNarrowIntegers(chars = listOf(Char.MIN_VALUE, Char.MAX_VALUE)), "6: {0 65535}")
+        }
+
+        "fails to decode values of narrow integer types that do not fit into their bit width" {
+            givenSchema(ClassWithNarrowIntegers.serializer().descriptor)
+            listOf(
+                "1: 256" to "Byte: 256",
+                "1: -129" to "Byte: -129",
+                "2: 65536" to "Short: 65536",
+                "2: -32769" to "Short: -32769",
+                "3: -1" to "Char: -1",
+                "3: 65536" to "Char: 65536",
+                "4: 256" to "Byte: 256",
+                "5: {1 65536}" to "Short: 65536",
+                "6: {-1}" to "Char: -1"
+            ).forEach { (protoscope, message) ->
+                assertFailure {
+                    schema.decodeFromByteArray(
+                        ClassWithNarrowIntegers.serializer(),
+                        protoscopeConverter.convert(protoscope)
+                    )
+                }.isInstanceOf<SerializationException>().messageContains("Value out of range for $message")
+            }
+        }
+
         "uses last value of string field that appears multiple times" {
             givenSchema(ClassWithString.serializer().descriptor)
             verifyDecode(ClassWithString("cd"), """1: {"ab"} 1: {"cd"}""")
@@ -149,3 +188,13 @@ class DecodingSemanticsIntegrationTest : StringSpec({
     @Serializable
     data class ClassWithMapOfValueClass(@ProtoNumber(1) val map: Map<Int, UIntWrapper>)
 }
+
+@Serializable
+data class ClassWithNarrowIntegers(
+    @ProtoNumber(1) val byte: Byte = 0,
+    @ProtoNumber(2) val short: Short = 0,
+    @ProtoNumber(3) val char: Char = Char.MIN_VALUE,
+    @ProtoNumber(4) val ubyte: UByte = 0u,
+    @ProtoNumber(5) val shorts: List<Short> = emptyList(),
+    @ProtoNumber(6) val chars: List<Char> = emptyList()
+)

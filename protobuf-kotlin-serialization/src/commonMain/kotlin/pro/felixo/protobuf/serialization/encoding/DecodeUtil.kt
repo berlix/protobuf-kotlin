@@ -47,3 +47,22 @@ internal val WireValue.wireTypeName: String get() = when (this) {
     is WireValue.Fixed64 -> "fixed64"
     is WireValue.Len -> "length-delimited value"
 }
+
+/*
+ * Conversions of decoded 32-bit integers to narrower Kotlin types. Values are accepted if they fit into the type's bit
+ * width, interpreted as either signed or unsigned, as the decoder cannot tell whether a signed (e.g. Byte) or unsigned
+ * (e.g. UByte) Kotlin type is being decoded. Other values cannot have been encoded from the type, so they are rejected
+ * instead of being silently truncated.
+ */
+
+internal fun Int.toByteOrFail(): Byte =
+    if (this in Byte.MIN_VALUE..UByte.MAX_VALUE.toInt()) toByte()
+    else decodingError("Value out of range for Byte: $this")
+
+internal fun Int.toShortOrFail(): Short =
+    if (this in Short.MIN_VALUE..UShort.MAX_VALUE.toInt()) toShort()
+    else decodingError("Value out of range for Short: $this")
+
+internal fun Int.toCharOrFail(): Char =
+    if (this in Char.MIN_VALUE.code..Char.MAX_VALUE.code) toChar()
+    else decodingError("Value out of range for Char: $this")
