@@ -16,11 +16,11 @@ public enum class WireType(
     Fixed32(5),
 
     /**
-     * Deprecated in protobuf spec and generally ignored by this library.
+     * Deprecated in protobuf spec. Groups are skipped by [decodeMessage].
      */
     SGroup(3),
     /**
-     * Deprecated in protobuf spec and generally ignored by this library.
+     * Deprecated in protobuf spec. Groups are skipped by [decodeMessage].
      */
     EGroup(4);
 

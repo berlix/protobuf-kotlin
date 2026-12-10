@@ -268,6 +268,44 @@ class WireBufferTest : StringSpec({
         )
     }
 
+    "skips groups, including nested groups and their contents, when decoding messages" {
+        val buffer = WireBuffer()
+        buffer.encodeField(Tag.of(1, WireType.VarInt.value), WireValue.VarInt(1))
+        buffer.writeTag(Tag.of(2, WireType.SGroup.value))
+        buffer.encodeField(Tag.of(3, WireType.VarInt.value), WireValue.VarInt(3))
+        buffer.writeTag(Tag.of(4, WireType.SGroup.value))
+        buffer.encodeField(Tag.of(5, WireType.Len.value), WireValue.Len(WireBuffer(bytes(5))))
+        buffer.writeTag(Tag.of(4, WireType.EGroup.value))
+        buffer.encodeField(Tag.of(6, WireType.Fixed32.value), WireValue.Fixed32(6))
+        buffer.writeTag(Tag.of(2, WireType.EGroup.value))
+        buffer.encodeField(Tag.of(7, WireType.Fixed64.value), WireValue.Fixed64(7))
+
+        val decoded = mutableListOf<Int>()
+        buffer.decodeMessage { number, _ -> decoded += number.value }
+        assertThat(decoded).isEqualTo(listOf(1, 7))
+    }
+
+    "fails to decode message with unterminated group" {
+        val buffer = WireBuffer()
+        buffer.writeTag(Tag.of(2, WireType.SGroup.value))
+        buffer.encodeField(Tag.of(3, WireType.VarInt.value), WireValue.VarInt(3))
+        assertFailure { buffer.decodeMessage { _, _ -> } }
+    }
+
+    "fails to decode message with group end tag that does not match start tag" {
+        val buffer = WireBuffer()
+        buffer.writeTag(Tag.of(2, WireType.SGroup.value))
+        buffer.writeTag(Tag.of(3, WireType.EGroup.value))
+        assertFailure { buffer.decodeMessage { _, _ -> } }
+    }
+
+    "fails to decode message with group end tag without start tag" {
+        val buffer = WireBuffer()
+        buffer.encodeField(Tag.of(1, WireType.VarInt.value), WireValue.VarInt(1))
+        buffer.writeTag(Tag.of(2, WireType.EGroup.value))
+        assertFailure { buffer.decodeMessage { _, _ -> } }
+    }
+
     "decodes values of each wire type" {
         val buffer = WireBuffer()
         buffer.encodeValue(WireValue.VarInt(300))
