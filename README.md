@@ -286,6 +286,11 @@ The public API of each module is recorded in its `api/` directory, and `./gradle
 change to the public API is intended, update the recorded API using `./gradlew updateKotlinAbi` and include the
 updated files in your pull request.
 
+Releases are published to Maven Central by pushing a tag of the form `<major>.<minor>.<patch>` (e.g. `0.6.0`); the
+version is derived from the tag. The release workflow needs the repository secrets `MAVEN_CENTRAL_USERNAME` and
+`MAVEN_CENTRAL_PASSWORD` (a Central Portal user token) as well as `OSSRH_GPG_KEY` and `OSSRH_GPG_PASSWORD` (the
+ASCII-armored signing key and its passphrase).
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

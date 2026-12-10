@@ -1,3 +1,7 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.MavenPublishBaseExtension
+import com.vanniktech.maven.publish.SourcesJar
 import java.time.format.DateTimeFormatter
 import java.time.Instant
 import java.time.ZoneId
@@ -7,8 +11,7 @@ plugins {
     kotlin("plugin.serialization") version "2.5.0" apply false
     id("com.google.devtools.ksp") version "2.3.15" apply false
     id("io.kotest") version "6.2.7" apply false
-    id("maven-publish")
-    signing
+    id("com.vanniktech.maven.publish") version "0.37.0" apply false
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("com.palantir.git-version") version "5.2.0"
     id("org.jetbrains.dokka") version "2.3.1"
@@ -66,57 +69,44 @@ allprojects {
 
 subprojects {
     apply(plugin = "org.jetbrains.dokka")
-    apply<SigningPlugin>()
-    apply<MavenPublishPlugin>()
+    apply(plugin = "com.vanniktech.maven.publish")
 
-    publishing {
-        repositories {
-            maven {
-                name = "OSSRH"
-                url = uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-                credentials {
-                    username = System.getenv("OSSRH_USERNAME")
-                    password = System.getenv("OSSRH_TOKEN")
-                }
-            }
+    // Credentials and signing key are read from Gradle properties, e.g. set as environment variables:
+    // ORG_GRADLE_PROJECT_mavenCentralUsername, ORG_GRADLE_PROJECT_mavenCentralPassword (Central Portal user token),
+    // ORG_GRADLE_PROJECT_signingInMemoryKey, ORG_GRADLE_PROJECT_signingInMemoryKeyPassword (ASCII-armored PGP key).
+    extensions.configure<MavenPublishBaseExtension> {
+        plugins.withId("org.jetbrains.kotlin.multiplatform") {
+            configure(
+                KotlinMultiplatform(
+                    javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+                    sourcesJar = SourcesJar.Sources(),
+                )
+            )
         }
+        publishToMavenCentral()
+        if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
 
-        publications.withType<MavenPublication> {
-            val javadocJar = tasks.register("javadocJar$name", Jar::class) {
-                archiveClassifier.set("javadoc")
-                archiveBaseName.set("javadoc-${this@withType.name}")
-                from(tasks.named("dokkaGeneratePublicationHtml"))
-            }
-
-            artifact(javadocJar.get())
-
-            pom {
-                name = this@subprojects.name
-                description = "Protocol Buffers 3 support for Kotlin Multiplatform"
-                url = "https://github.com/berlix/protobuf-kotlin"
-                licenses {
-                    license {
-                        name = "MIT License"
-                        url = "https://opensource.org/license/mit/"
-                    }
-                }
-                developers {
-                    developer {
-                        id = "berlix"
-                        name = "Felix Engelhardt"
-                        email = "pub@felix-engelhardt.de"
-                    }
-                }
-                scm {
-                    connection = "scm:git:git://github.com/berlix/protobuf-kotlin.git"
-                    developerConnection = "scm:git:git@github.com:berlix/protobuf-kotlin.git"
-                    url = "https://github.com/berlix/protobuf-kotlin"
+        pom {
+            name.set(this@subprojects.name)
+            description.set("Protocol Buffers 3 support for Kotlin Multiplatform")
+            url.set("https://github.com/berlix/protobuf-kotlin")
+            licenses {
+                license {
+                    name.set("MIT License")
+                    url.set("https://opensource.org/license/mit/")
                 }
             }
-
-            signing {
-                useInMemoryPgpKeys(System.getenv("OSSRH_GPG_KEY"), System.getenv("OSSRH_GPG_PASSWORD"))
-                sign(this@withType)
+            developers {
+                developer {
+                    id.set("berlix")
+                    name.set("Felix Engelhardt")
+                    email.set("pub@felix-engelhardt.de")
+                }
+            }
+            scm {
+                connection.set("scm:git:git://github.com/berlix/protobuf-kotlin.git")
+                developerConnection.set("scm:git:git@github.com:berlix/protobuf-kotlin.git")
+                url.set("https://github.com/berlix/protobuf-kotlin")
             }
         }
     }
