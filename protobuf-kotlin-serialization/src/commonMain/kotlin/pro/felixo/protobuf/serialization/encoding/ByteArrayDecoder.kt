@@ -6,7 +6,6 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.modules.SerializersModule
-import pro.felixo.protobuf.serialization.util.castItems
 import pro.felixo.protobuf.wire.WireValue
 
 class ByteArrayDecoder(
@@ -14,8 +13,8 @@ class ByteArrayDecoder(
     values: List<WireValue>
 ) : HybridDecoder() {
 
-    private val bytes: ByteArray? =
-        if (values.isNotEmpty()) concatLenValues(values.castItems()).value.readBytes() else null
+    // As per the protobuf spec, if a bytes field occurs multiple times, the last value wins.
+    private val bytes: ByteArray? = decodeLast(values, FieldEncoding.Bytes)
 
     private var position = -1
 

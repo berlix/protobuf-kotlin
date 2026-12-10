@@ -9,7 +9,6 @@ import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.serialization.Field
-import pro.felixo.protobuf.serialization.util.castItems
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.decodeMessage
 
@@ -112,11 +111,7 @@ class MessageDecoder(
     override fun decodeStringElement(descriptor: SerialDescriptor, index: Int): String {
         val field = fieldByElementIndex[index]
         check(field.encoding is FieldEncoding.String)
-        val wireValues = values[field.number]?.castItems<WireValue.Len>()
-        var ret = ""
-        if (wireValues != null)
-            FieldEncoding.String.decode(concatLenValues(wireValues)) { ret = it }
-        return ret
+        return decodeLast(values[field.number], FieldEncoding.String) ?: ""
     }
 
     override fun endStructure(descriptor: SerialDescriptor) {

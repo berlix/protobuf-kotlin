@@ -5,7 +5,6 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.modules.SerializersModule
-import pro.felixo.protobuf.serialization.util.castItems
 import pro.felixo.protobuf.wire.WireValue
 
 @OptIn(ExperimentalSerializationApi::class)
@@ -71,9 +70,6 @@ class PrimitiveDecoder(
 
     override fun decodeString(): String {
         require(type != null && type is FieldEncoding.String) { "Cannot decode String from type $type" }
-        val wireValues = values.castItems<WireValue.Len>()
-        var ret = ""
-        FieldEncoding.String.decode(concatLenValues(wireValues)) { ret = it }
-        return ret
+        return decodeLast(values, type) ?: ""
     }
 }
