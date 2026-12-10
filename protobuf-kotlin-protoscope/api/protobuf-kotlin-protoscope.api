@@ -1,0 +1,4 @@
+public final class pro/felixo/protobuf/protoscope/ProtoscopeConverter {
+	public final fun convert (Ljava/lang/String;)[B
+}
+

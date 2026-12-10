@@ -1,0 +1,82 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pro.felixo:protobuf-kotlin-serialization>
+open annotation class pro.felixo.protobuf.serialization/ProtoDefaultEnumValue : kotlin/Annotation { // pro.felixo.protobuf.serialization/ProtoDefaultEnumValue|null[0]
+    constructor <init>() // pro.felixo.protobuf.serialization/ProtoDefaultEnumValue.<init>|<init>(){}[0]
+}
+
+open annotation class pro.felixo.protobuf.serialization/ProtoIntegerType : kotlin/Annotation { // pro.felixo.protobuf.serialization/ProtoIntegerType|null[0]
+    constructor <init>(pro.felixo.protobuf.serialization/IntegerType) // pro.felixo.protobuf.serialization/ProtoIntegerType.<init>|<init>(pro.felixo.protobuf.serialization.IntegerType){}[0]
+
+    final val type // pro.felixo.protobuf.serialization/ProtoIntegerType.type|{}type[0]
+        final fun <get-type>(): pro.felixo.protobuf.serialization/IntegerType // pro.felixo.protobuf.serialization/ProtoIntegerType.type.<get-type>|<get-type>(){}[0]
+}
+
+open annotation class pro.felixo.protobuf.serialization/ProtoListItem : kotlin/Annotation { // pro.felixo.protobuf.serialization/ProtoListItem|null[0]
+    constructor <init>(pro.felixo.protobuf.serialization/IntegerType = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Int = ...) // pro.felixo.protobuf.serialization/ProtoListItem.<init>|<init>(pro.felixo.protobuf.serialization.IntegerType;kotlin.String;kotlin.String;kotlin.Int){}[0]
+
+    final val fieldName // pro.felixo.protobuf.serialization/ProtoListItem.fieldName|{}fieldName[0]
+        final fun <get-fieldName>(): kotlin/String // pro.felixo.protobuf.serialization/ProtoListItem.fieldName.<get-fieldName>|<get-fieldName>(){}[0]
+    final val fieldNumber // pro.felixo.protobuf.serialization/ProtoListItem.fieldNumber|{}fieldNumber[0]
+        final fun <get-fieldNumber>(): kotlin/Int // pro.felixo.protobuf.serialization/ProtoListItem.fieldNumber.<get-fieldNumber>|<get-fieldNumber>(){}[0]
+    final val integerType // pro.felixo.protobuf.serialization/ProtoListItem.integerType|{}integerType[0]
+        final fun <get-integerType>(): pro.felixo.protobuf.serialization/IntegerType // pro.felixo.protobuf.serialization/ProtoListItem.integerType.<get-integerType>|<get-integerType>(){}[0]
+    final val messageName // pro.felixo.protobuf.serialization/ProtoListItem.messageName|{}messageName[0]
+        final fun <get-messageName>(): kotlin/String // pro.felixo.protobuf.serialization/ProtoListItem.messageName.<get-messageName>|<get-messageName>(){}[0]
+}
+
+open annotation class pro.felixo.protobuf.serialization/ProtoMapEntry : kotlin/Annotation { // pro.felixo.protobuf.serialization/ProtoMapEntry|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/Int = ..., pro.felixo.protobuf.serialization/IntegerType = ..., kotlin/String = ..., kotlin/Int = ..., pro.felixo.protobuf.serialization/IntegerType = ...) // pro.felixo.protobuf.serialization/ProtoMapEntry.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int;pro.felixo.protobuf.serialization.IntegerType;kotlin.String;kotlin.Int;pro.felixo.protobuf.serialization.IntegerType){}[0]
+
+    final val keyIntegerType // pro.felixo.protobuf.serialization/ProtoMapEntry.keyIntegerType|{}keyIntegerType[0]
+        final fun <get-keyIntegerType>(): pro.felixo.protobuf.serialization/IntegerType // pro.felixo.protobuf.serialization/ProtoMapEntry.keyIntegerType.<get-keyIntegerType>|<get-keyIntegerType>(){}[0]
+    final val keyName // pro.felixo.protobuf.serialization/ProtoMapEntry.keyName|{}keyName[0]
+        final fun <get-keyName>(): kotlin/String // pro.felixo.protobuf.serialization/ProtoMapEntry.keyName.<get-keyName>|<get-keyName>(){}[0]
+    final val keyNumber // pro.felixo.protobuf.serialization/ProtoMapEntry.keyNumber|{}keyNumber[0]
+        final fun <get-keyNumber>(): kotlin/Int // pro.felixo.protobuf.serialization/ProtoMapEntry.keyNumber.<get-keyNumber>|<get-keyNumber>(){}[0]
+    final val messageName // pro.felixo.protobuf.serialization/ProtoMapEntry.messageName|{}messageName[0]
+        final fun <get-messageName>(): kotlin/String // pro.felixo.protobuf.serialization/ProtoMapEntry.messageName.<get-messageName>|<get-messageName>(){}[0]
+    final val valueIntegerType // pro.felixo.protobuf.serialization/ProtoMapEntry.valueIntegerType|{}valueIntegerType[0]
+        final fun <get-valueIntegerType>(): pro.felixo.protobuf.serialization/IntegerType // pro.felixo.protobuf.serialization/ProtoMapEntry.valueIntegerType.<get-valueIntegerType>|<get-valueIntegerType>(){}[0]
+    final val valueName // pro.felixo.protobuf.serialization/ProtoMapEntry.valueName|{}valueName[0]
+        final fun <get-valueName>(): kotlin/String // pro.felixo.protobuf.serialization/ProtoMapEntry.valueName.<get-valueName>|<get-valueName>(){}[0]
+    final val valueNumber // pro.felixo.protobuf.serialization/ProtoMapEntry.valueNumber|{}valueNumber[0]
+        final fun <get-valueNumber>(): kotlin/Int // pro.felixo.protobuf.serialization/ProtoMapEntry.valueNumber.<get-valueNumber>|<get-valueNumber>(){}[0]
+}
+
+open annotation class pro.felixo.protobuf.serialization/ProtoNumber : kotlin/Annotation { // pro.felixo.protobuf.serialization/ProtoNumber|null[0]
+    constructor <init>(kotlin/Int) // pro.felixo.protobuf.serialization/ProtoNumber.<init>|<init>(kotlin.Int){}[0]
+
+    final val number // pro.felixo.protobuf.serialization/ProtoNumber.number|{}number[0]
+        final fun <get-number>(): kotlin/Int // pro.felixo.protobuf.serialization/ProtoNumber.number.<get-number>|<get-number>(){}[0]
+}
+
+final enum class pro.felixo.protobuf.serialization/IntegerType : kotlin/Enum<pro.felixo.protobuf.serialization/IntegerType> { // pro.felixo.protobuf.serialization/IntegerType|null[0]
+    enum entry Default // pro.felixo.protobuf.serialization/IntegerType.Default|null[0]
+    enum entry Fixed // pro.felixo.protobuf.serialization/IntegerType.Fixed|null[0]
+    enum entry Signed // pro.felixo.protobuf.serialization/IntegerType.Signed|null[0]
+    enum entry SignedFixed // pro.felixo.protobuf.serialization/IntegerType.SignedFixed|null[0]
+    enum entry Unsigned // pro.felixo.protobuf.serialization/IntegerType.Unsigned|null[0]
+
+    final val entries // pro.felixo.protobuf.serialization/IntegerType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<pro.felixo.protobuf.serialization/IntegerType> // pro.felixo.protobuf.serialization/IntegerType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): pro.felixo.protobuf.serialization/IntegerType // pro.felixo.protobuf.serialization/IntegerType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<pro.felixo.protobuf.serialization/IntegerType> // pro.felixo.protobuf.serialization/IntegerType.values|values#static(){}[0]
+}
+
+final class pro.felixo.protobuf.serialization/EncodingSchema : kotlinx.serialization/BinaryFormat { // pro.felixo.protobuf.serialization/EncodingSchema|null[0]
+    final val serializersModule // pro.felixo.protobuf.serialization/EncodingSchema.serializersModule|{}serializersModule[0]
+        final fun <get-serializersModule>(): kotlinx.serialization.modules/SerializersModule // pro.felixo.protobuf.serialization/EncodingSchema.serializersModule.<get-serializersModule>|<get-serializersModule>(){}[0]
+
+    final fun <#A1: kotlin/Any?> decodeFromByteArray(kotlinx.serialization/DeserializationStrategy<#A1>, kotlin/ByteArray): #A1 // pro.felixo.protobuf.serialization/EncodingSchema.decodeFromByteArray|decodeFromByteArray(kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.ByteArray){0§<kotlin.Any?>}[0]
+    final fun <#A1: kotlin/Any?> encodeToByteArray(kotlinx.serialization/SerializationStrategy<#A1>, #A1): kotlin/ByteArray // pro.felixo.protobuf.serialization/EncodingSchema.encodeToByteArray|encodeToByteArray(kotlinx.serialization.SerializationStrategy<0:0>;0:0){0§<kotlin.Any?>}[0]
+}
+
+final fun (pro.felixo.protobuf.serialization/EncodingSchema).pro.felixo.protobuf.serialization/toSchemaDocument(): pro.felixo.protobuf.schemadocument/SchemaDocument // pro.felixo.protobuf.serialization/toSchemaDocument|toSchemaDocument@pro.felixo.protobuf.serialization.EncodingSchema(){}[0]
+final fun pro.felixo.protobuf.serialization.generation/encodingSchema(kotlin.collections/List<kotlinx.serialization.descriptors/SerialDescriptor> = ..., kotlin.collections/List<kotlin.reflect/KType> = ..., kotlinx.serialization.modules/SerializersModule = ..., kotlin/Boolean = ...): pro.felixo.protobuf.serialization/EncodingSchema // pro.felixo.protobuf.serialization.generation/encodingSchema|encodingSchema(kotlin.collections.List<kotlinx.serialization.descriptors.SerialDescriptor>;kotlin.collections.List<kotlin.reflect.KType>;kotlinx.serialization.modules.SerializersModule;kotlin.Boolean){}[0]

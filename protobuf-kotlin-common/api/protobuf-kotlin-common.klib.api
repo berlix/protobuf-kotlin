@@ -1,0 +1,71 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pro.felixo:protobuf-kotlin-common>
+final enum class pro.felixo.protobuf/FieldRule : kotlin/Enum<pro.felixo.protobuf/FieldRule> { // pro.felixo.protobuf/FieldRule|null[0]
+    enum entry Optional // pro.felixo.protobuf/FieldRule.Optional|null[0]
+    enum entry Repeated // pro.felixo.protobuf/FieldRule.Repeated|null[0]
+    enum entry Singular // pro.felixo.protobuf/FieldRule.Singular|null[0]
+
+    final val entries // pro.felixo.protobuf/FieldRule.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<pro.felixo.protobuf/FieldRule> // pro.felixo.protobuf/FieldRule.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): pro.felixo.protobuf/FieldRule // pro.felixo.protobuf/FieldRule.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<pro.felixo.protobuf/FieldRule> // pro.felixo.protobuf/FieldRule.values|values#static(){}[0]
+}
+
+final class pro.felixo.protobuf/EnumValue : kotlin/Comparable<pro.felixo.protobuf/EnumValue> { // pro.felixo.protobuf/EnumValue|null[0]
+    constructor <init>(pro.felixo.protobuf/Identifier, kotlin/Int) // pro.felixo.protobuf/EnumValue.<init>|<init>(pro.felixo.protobuf.Identifier;kotlin.Int){}[0]
+
+    final val name // pro.felixo.protobuf/EnumValue.name|{}name[0]
+        final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf/EnumValue.name.<get-name>|<get-name>(){}[0]
+    final val number // pro.felixo.protobuf/EnumValue.number|{}number[0]
+        final fun <get-number>(): kotlin/Int // pro.felixo.protobuf/EnumValue.number.<get-number>|<get-number>(){}[0]
+
+    final fun compareTo(pro.felixo.protobuf/EnumValue): kotlin/Int // pro.felixo.protobuf/EnumValue.compareTo|compareTo(pro.felixo.protobuf.EnumValue){}[0]
+    final fun component1(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf/EnumValue.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // pro.felixo.protobuf/EnumValue.component2|component2(){}[0]
+    final fun copy(pro.felixo.protobuf/Identifier = ..., kotlin/Int = ...): pro.felixo.protobuf/EnumValue // pro.felixo.protobuf/EnumValue.copy|copy(pro.felixo.protobuf.Identifier;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf/EnumValue.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf/EnumValue.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf/EnumValue.toString|toString(){}[0]
+}
+
+final value class pro.felixo.protobuf/FieldNumber : kotlin/Comparable<pro.felixo.protobuf/FieldNumber> { // pro.felixo.protobuf/FieldNumber|null[0]
+    constructor <init>(kotlin/Int) // pro.felixo.protobuf/FieldNumber.<init>|<init>(kotlin.Int){}[0]
+
+    final val value // pro.felixo.protobuf/FieldNumber.value|{}value[0]
+        final fun <get-value>(): kotlin/Int // pro.felixo.protobuf/FieldNumber.value.<get-value>|<get-value>(){}[0]
+
+    final fun compareTo(pro.felixo.protobuf/FieldNumber): kotlin/Int // pro.felixo.protobuf/FieldNumber.compareTo|compareTo(pro.felixo.protobuf.FieldNumber){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf/FieldNumber.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf/FieldNumber.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf/FieldNumber.toString|toString(){}[0]
+
+    final object Companion { // pro.felixo.protobuf/FieldNumber.Companion|null[0]
+        final const val MAX // pro.felixo.protobuf/FieldNumber.Companion.MAX|{}MAX[0]
+            final fun <get-MAX>(): kotlin/Int // pro.felixo.protobuf/FieldNumber.Companion.MAX.<get-MAX>|<get-MAX>(){}[0]
+        final const val MIN // pro.felixo.protobuf/FieldNumber.Companion.MIN|{}MIN[0]
+            final fun <get-MIN>(): kotlin/Int // pro.felixo.protobuf/FieldNumber.Companion.MIN.<get-MIN>|<get-MIN>(){}[0]
+        final const val RESERVED_RANGE_END // pro.felixo.protobuf/FieldNumber.Companion.RESERVED_RANGE_END|{}RESERVED_RANGE_END[0]
+            final fun <get-RESERVED_RANGE_END>(): kotlin/Int // pro.felixo.protobuf/FieldNumber.Companion.RESERVED_RANGE_END.<get-RESERVED_RANGE_END>|<get-RESERVED_RANGE_END>(){}[0]
+        final const val RESERVED_RANGE_START // pro.felixo.protobuf/FieldNumber.Companion.RESERVED_RANGE_START|{}RESERVED_RANGE_START[0]
+            final fun <get-RESERVED_RANGE_START>(): kotlin/Int // pro.felixo.protobuf/FieldNumber.Companion.RESERVED_RANGE_START.<get-RESERVED_RANGE_START>|<get-RESERVED_RANGE_START>(){}[0]
+    }
+}
+
+final value class pro.felixo.protobuf/Identifier : kotlin/Comparable<pro.felixo.protobuf/Identifier> { // pro.felixo.protobuf/Identifier|null[0]
+    constructor <init>(kotlin/String) // pro.felixo.protobuf/Identifier.<init>|<init>(kotlin.String){}[0]
+
+    final val value // pro.felixo.protobuf/Identifier.value|{}value[0]
+        final fun <get-value>(): kotlin/String // pro.felixo.protobuf/Identifier.value.<get-value>|<get-value>(){}[0]
+
+    final fun compareTo(pro.felixo.protobuf/Identifier): kotlin/Int // pro.felixo.protobuf/Identifier.compareTo|compareTo(pro.felixo.protobuf.Identifier){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf/Identifier.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf/Identifier.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf/Identifier.toString|toString(){}[0]
+}

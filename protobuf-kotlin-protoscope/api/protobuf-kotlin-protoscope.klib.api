@@ -1,0 +1,13 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pro.felixo:protobuf-kotlin-protoscope>
+final class pro.felixo.protobuf.protoscope/ProtoscopeConverter { // pro.felixo.protobuf.protoscope/ProtoscopeConverter|null[0]
+    constructor <init>() // pro.felixo.protobuf.protoscope/ProtoscopeConverter.<init>|<init>(){}[0]
+
+    final fun convert(kotlin/String): kotlin/ByteArray // pro.felixo.protobuf.protoscope/ProtoscopeConverter.convert|convert(kotlin.String){}[0]
+}

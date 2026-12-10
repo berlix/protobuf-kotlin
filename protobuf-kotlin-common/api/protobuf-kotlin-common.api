@@ -1,0 +1,66 @@
+public final class pro/felixo/protobuf/EnumValue : java/lang/Comparable {
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lpro/felixo/protobuf/EnumValue;)I
+	public final fun component1-BAfpDiQ ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy-TAX-nrU (Ljava/lang/String;I)Lpro/felixo/protobuf/EnumValue;
+	public static synthetic fun copy-TAX-nrU$default (Lpro/felixo/protobuf/EnumValue;Ljava/lang/String;IILjava/lang/Object;)Lpro/felixo/protobuf/EnumValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName-BAfpDiQ ()Ljava/lang/String;
+	public final fun getNumber ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pro/felixo/protobuf/FieldNumber : java/lang/Comparable {
+	public static final field Companion Lpro/felixo/protobuf/FieldNumber$Companion;
+	public static final field MAX I
+	public static final field MIN I
+	public static final field RESERVED_RANGE_END I
+	public static final field RESERVED_RANGE_START I
+	public static final synthetic fun box-impl (I)Lpro/felixo/protobuf/FieldNumber;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-4E-w3Ik (I)I
+	public static fun compareTo-4E-w3Ik (II)I
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class pro/felixo/protobuf/FieldNumber$Companion {
+}
+
+public final class pro/felixo/protobuf/FieldRule : java/lang/Enum {
+	public static final field Optional Lpro/felixo/protobuf/FieldRule;
+	public static final field Repeated Lpro/felixo/protobuf/FieldRule;
+	public static final field Singular Lpro/felixo/protobuf/FieldRule;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lpro/felixo/protobuf/FieldRule;
+	public static fun values ()[Lpro/felixo/protobuf/FieldRule;
+}
+
+public final class pro/felixo/protobuf/Identifier : java/lang/Comparable {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lpro/felixo/protobuf/Identifier;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-ka_4rUE (Ljava/lang/String;)I
+	public static fun compareTo-ka_4rUE (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+

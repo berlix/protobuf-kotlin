@@ -282,6 +282,10 @@ Major features that are not included and may or may not be implemented in the fu
 All contributions, whether issues raised or pull requests submitted, are appreciated. If you report a bug, please
 consider including a unit test that demonstrates it, even if you aren't providing a fix.
 
+The public API of each module is recorded in its `api/` directory, and `./gradlew check` fails if it changes. If a
+change to the public API is intended, update the recorded API using `./gradlew updateKotlinAbi` and include the
+updated files in your pull request.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

@@ -1,0 +1,89 @@
+public final class pro/felixo/protobuf/serialization/EncodingSchema : kotlinx/serialization/BinaryFormat {
+	public fun decodeFromByteArray (Lkotlinx/serialization/DeserializationStrategy;[B)Ljava/lang/Object;
+	public fun encodeToByteArray (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)[B
+	public fun getSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
+}
+
+public final class pro/felixo/protobuf/serialization/IntegerType : java/lang/Enum {
+	public static final field Default Lpro/felixo/protobuf/serialization/IntegerType;
+	public static final field Fixed Lpro/felixo/protobuf/serialization/IntegerType;
+	public static final field Signed Lpro/felixo/protobuf/serialization/IntegerType;
+	public static final field SignedFixed Lpro/felixo/protobuf/serialization/IntegerType;
+	public static final field Unsigned Lpro/felixo/protobuf/serialization/IntegerType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lpro/felixo/protobuf/serialization/IntegerType;
+	public static fun values ()[Lpro/felixo/protobuf/serialization/IntegerType;
+}
+
+public abstract interface annotation class pro/felixo/protobuf/serialization/ProtoDefaultEnumValue : java/lang/annotation/Annotation {
+}
+
+public final synthetic class pro/felixo/protobuf/serialization/ProtoDefaultEnumValue$Impl : pro/felixo/protobuf/serialization/ProtoDefaultEnumValue {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class pro/felixo/protobuf/serialization/ProtoIntegerType : java/lang/annotation/Annotation {
+	public abstract fun type ()Lpro/felixo/protobuf/serialization/IntegerType;
+}
+
+public final synthetic class pro/felixo/protobuf/serialization/ProtoIntegerType$Impl : pro/felixo/protobuf/serialization/ProtoIntegerType {
+	public fun <init> (Lpro/felixo/protobuf/serialization/IntegerType;)V
+	public final synthetic fun type ()Lpro/felixo/protobuf/serialization/IntegerType;
+}
+
+public abstract interface annotation class pro/felixo/protobuf/serialization/ProtoListItem : java/lang/annotation/Annotation {
+	public abstract fun fieldName ()Ljava/lang/String;
+	public abstract fun fieldNumber ()I
+	public abstract fun integerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public abstract fun messageName ()Ljava/lang/String;
+}
+
+public final synthetic class pro/felixo/protobuf/serialization/ProtoListItem$Impl : pro/felixo/protobuf/serialization/ProtoListItem {
+	public fun <init> (Lpro/felixo/protobuf/serialization/IntegerType;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Lpro/felixo/protobuf/serialization/IntegerType;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final synthetic fun fieldName ()Ljava/lang/String;
+	public final synthetic fun fieldNumber ()I
+	public final synthetic fun integerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public final synthetic fun messageName ()Ljava/lang/String;
+}
+
+public abstract interface annotation class pro/felixo/protobuf/serialization/ProtoMapEntry : java/lang/annotation/Annotation {
+	public abstract fun keyIntegerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public abstract fun keyName ()Ljava/lang/String;
+	public abstract fun keyNumber ()I
+	public abstract fun messageName ()Ljava/lang/String;
+	public abstract fun valueIntegerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public abstract fun valueName ()Ljava/lang/String;
+	public abstract fun valueNumber ()I
+}
+
+public final synthetic class pro/felixo/protobuf/serialization/ProtoMapEntry$Impl : pro/felixo/protobuf/serialization/ProtoMapEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILpro/felixo/protobuf/serialization/IntegerType;Ljava/lang/String;ILpro/felixo/protobuf/serialization/IntegerType;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILpro/felixo/protobuf/serialization/IntegerType;Ljava/lang/String;ILpro/felixo/protobuf/serialization/IntegerType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final synthetic fun keyIntegerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public final synthetic fun keyName ()Ljava/lang/String;
+	public final synthetic fun keyNumber ()I
+	public final synthetic fun messageName ()Ljava/lang/String;
+	public final synthetic fun valueIntegerType ()Lpro/felixo/protobuf/serialization/IntegerType;
+	public final synthetic fun valueName ()Ljava/lang/String;
+	public final synthetic fun valueNumber ()I
+}
+
+public abstract interface annotation class pro/felixo/protobuf/serialization/ProtoNumber : java/lang/annotation/Annotation {
+	public abstract fun number ()I
+}
+
+public final synthetic class pro/felixo/protobuf/serialization/ProtoNumber$Impl : pro/felixo/protobuf/serialization/ProtoNumber {
+	public fun <init> (I)V
+	public final synthetic fun number ()I
+}
+
+public final class pro/felixo/protobuf/serialization/ToSchemaDocumentKt {
+	public static final fun toSchemaDocument (Lpro/felixo/protobuf/serialization/EncodingSchema;)Lpro/felixo/protobuf/schemadocument/SchemaDocument;
+}
+
+public final class pro/felixo/protobuf/serialization/generation/GenerationKt {
+	public static final fun encodingSchema (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;Z)Lpro/felixo/protobuf/serialization/EncodingSchema;
+	public static synthetic fun encodingSchema$default (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;ZILjava/lang/Object;)Lpro/felixo/protobuf/serialization/EncodingSchema;
+}
+

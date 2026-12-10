@@ -1,0 +1,130 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pro.felixo:protobuf-kotlin-wire>
+final enum class pro.felixo.protobuf.wire/WireType : kotlin/Enum<pro.felixo.protobuf.wire/WireType> { // pro.felixo.protobuf.wire/WireType|null[0]
+    enum entry EGroup // pro.felixo.protobuf.wire/WireType.EGroup|null[0]
+    enum entry Fixed32 // pro.felixo.protobuf.wire/WireType.Fixed32|null[0]
+    enum entry Fixed64 // pro.felixo.protobuf.wire/WireType.Fixed64|null[0]
+    enum entry Len // pro.felixo.protobuf.wire/WireType.Len|null[0]
+    enum entry SGroup // pro.felixo.protobuf.wire/WireType.SGroup|null[0]
+    enum entry VarInt // pro.felixo.protobuf.wire/WireType.VarInt|null[0]
+
+    final val entries // pro.felixo.protobuf.wire/WireType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<pro.felixo.protobuf.wire/WireType> // pro.felixo.protobuf.wire/WireType.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // pro.felixo.protobuf.wire/WireType.value|{}value[0]
+        final fun <get-value>(): kotlin/Int // pro.felixo.protobuf.wire/WireType.value.<get-value>|<get-value>(){}[0]
+
+    final fun valueOf(kotlin/String): pro.felixo.protobuf.wire/WireType // pro.felixo.protobuf.wire/WireType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<pro.felixo.protobuf.wire/WireType> // pro.felixo.protobuf.wire/WireType.values|values#static(){}[0]
+
+    final object Companion { // pro.felixo.protobuf.wire/WireType.Companion|null[0]
+        final fun of(kotlin/Int): pro.felixo.protobuf.wire/WireType // pro.felixo.protobuf.wire/WireType.Companion.of|of(kotlin.Int){}[0]
+    }
+}
+
+sealed interface pro.felixo.protobuf.wire/WireValue { // pro.felixo.protobuf.wire/WireValue|null[0]
+    final value class Fixed32 : pro.felixo.protobuf.wire/WireValue { // pro.felixo.protobuf.wire/WireValue.Fixed32|null[0]
+        constructor <init>(kotlin/Int) // pro.felixo.protobuf.wire/WireValue.Fixed32.<init>|<init>(kotlin.Int){}[0]
+
+        final val value // pro.felixo.protobuf.wire/WireValue.Fixed32.value|{}value[0]
+            final fun <get-value>(): kotlin/Int // pro.felixo.protobuf.wire/WireValue.Fixed32.value.<get-value>|<get-value>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.wire/WireValue.Fixed32.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.wire/WireValue.Fixed32.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.wire/WireValue.Fixed32.toString|toString(){}[0]
+    }
+
+    final value class Fixed64 : pro.felixo.protobuf.wire/WireValue { // pro.felixo.protobuf.wire/WireValue.Fixed64|null[0]
+        constructor <init>(kotlin/Long) // pro.felixo.protobuf.wire/WireValue.Fixed64.<init>|<init>(kotlin.Long){}[0]
+
+        final val value // pro.felixo.protobuf.wire/WireValue.Fixed64.value|{}value[0]
+            final fun <get-value>(): kotlin/Long // pro.felixo.protobuf.wire/WireValue.Fixed64.value.<get-value>|<get-value>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.wire/WireValue.Fixed64.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.wire/WireValue.Fixed64.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.wire/WireValue.Fixed64.toString|toString(){}[0]
+    }
+
+    final value class Len : pro.felixo.protobuf.wire/WireValue { // pro.felixo.protobuf.wire/WireValue.Len|null[0]
+        constructor <init>(pro.felixo.protobuf.wire/WireBuffer) // pro.felixo.protobuf.wire/WireValue.Len.<init>|<init>(pro.felixo.protobuf.wire.WireBuffer){}[0]
+
+        final val value // pro.felixo.protobuf.wire/WireValue.Len.value|{}value[0]
+            final fun <get-value>(): pro.felixo.protobuf.wire/WireBuffer // pro.felixo.protobuf.wire/WireValue.Len.value.<get-value>|<get-value>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.wire/WireValue.Len.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.wire/WireValue.Len.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.wire/WireValue.Len.toString|toString(){}[0]
+    }
+
+    final value class VarInt : pro.felixo.protobuf.wire/WireValue { // pro.felixo.protobuf.wire/WireValue.VarInt|null[0]
+        constructor <init>(kotlin/Long) // pro.felixo.protobuf.wire/WireValue.VarInt.<init>|<init>(kotlin.Long){}[0]
+
+        final val value // pro.felixo.protobuf.wire/WireValue.VarInt.value|{}value[0]
+            final fun <get-value>(): kotlin/Long // pro.felixo.protobuf.wire/WireValue.VarInt.value.<get-value>|<get-value>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.wire/WireValue.VarInt.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.wire/WireValue.VarInt.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.wire/WireValue.VarInt.toString|toString(){}[0]
+    }
+}
+
+final class pro.felixo.protobuf.wire/WireBuffer { // pro.felixo.protobuf.wire/WireBuffer|null[0]
+    constructor <init>(kotlin/ByteArray? = ..., kotlin/Int = ..., kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.<init>|<init>(kotlin.ByteArray?;kotlin.Int;kotlin.Int){}[0]
+
+    final val length // pro.felixo.protobuf.wire/WireBuffer.length|{}length[0]
+        final fun <get-length>(): kotlin/Int // pro.felixo.protobuf.wire/WireBuffer.length.<get-length>|<get-length>(){}[0]
+    final val remaining // pro.felixo.protobuf.wire/WireBuffer.remaining|{}remaining[0]
+        final fun <get-remaining>(): kotlin/Int // pro.felixo.protobuf.wire/WireBuffer.remaining.<get-remaining>|<get-remaining>(){}[0]
+
+    final fun getBytes(): kotlin/ByteArray // pro.felixo.protobuf.wire/WireBuffer.getBytes|getBytes(){}[0]
+    final fun readBytes(): kotlin/ByteArray // pro.felixo.protobuf.wire/WireBuffer.readBytes|readBytes(){}[0]
+    final fun readFixed32(): kotlin/Int // pro.felixo.protobuf.wire/WireBuffer.readFixed32|readFixed32(){}[0]
+    final fun readFixed64(): kotlin/Long // pro.felixo.protobuf.wire/WireBuffer.readFixed64|readFixed64(){}[0]
+    final fun readLengthDelimited(): pro.felixo.protobuf.wire/WireBuffer // pro.felixo.protobuf.wire/WireBuffer.readLengthDelimited|readLengthDelimited(){}[0]
+    final fun readVarIntAsInt(): kotlin/Int // pro.felixo.protobuf.wire/WireBuffer.readVarIntAsInt|readVarIntAsInt(){}[0]
+    final fun readVarIntAsLong(): kotlin/Long // pro.felixo.protobuf.wire/WireBuffer.readVarIntAsLong|readVarIntAsLong(){}[0]
+    final fun write(kotlin/ByteArray) // pro.felixo.protobuf.wire/WireBuffer.write|write(kotlin.ByteArray){}[0]
+    final fun writeAndConsume(pro.felixo.protobuf.wire/WireBuffer) // pro.felixo.protobuf.wire/WireBuffer.writeAndConsume|writeAndConsume(pro.felixo.protobuf.wire.WireBuffer){}[0]
+    final fun writeByte(kotlin/Byte) // pro.felixo.protobuf.wire/WireBuffer.writeByte|writeByte(kotlin.Byte){}[0]
+    final fun writeFixed32(kotlin/Int) // pro.felixo.protobuf.wire/WireBuffer.writeFixed32|writeFixed32(kotlin.Int){}[0]
+    final fun writeFixed64(kotlin/Long) // pro.felixo.protobuf.wire/WireBuffer.writeFixed64|writeFixed64(kotlin.Long){}[0]
+    final fun writeTag(pro.felixo.protobuf.wire/Tag, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeTag|writeTag(pro.felixo.protobuf.wire.Tag;kotlin.Int){}[0]
+    final fun writeVarInt(kotlin/Int, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeVarInt|writeVarInt(kotlin.Int;kotlin.Int){}[0]
+    final fun writeVarInt(kotlin/Long, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeVarInt|writeVarInt(kotlin.Long;kotlin.Int){}[0]
+
+    final object Companion // pro.felixo.protobuf.wire/WireBuffer.Companion|null[0]
+}
+
+final value class pro.felixo.protobuf.wire/Tag { // pro.felixo.protobuf.wire/Tag|null[0]
+    constructor <init>(kotlin/Int) // pro.felixo.protobuf.wire/Tag.<init>|<init>(kotlin.Int){}[0]
+
+    final val fieldNumber // pro.felixo.protobuf.wire/Tag.fieldNumber|{}fieldNumber[0]
+        final fun <get-fieldNumber>(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.wire/Tag.fieldNumber.<get-fieldNumber>|<get-fieldNumber>(){}[0]
+    final val value // pro.felixo.protobuf.wire/Tag.value|{}value[0]
+        final fun <get-value>(): kotlin/Int // pro.felixo.protobuf.wire/Tag.value.<get-value>|<get-value>(){}[0]
+    final val wireType // pro.felixo.protobuf.wire/Tag.wireType|{}wireType[0]
+        final fun <get-wireType>(): pro.felixo.protobuf.wire/WireType // pro.felixo.protobuf.wire/Tag.wireType.<get-wireType>|<get-wireType>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.wire/Tag.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.wire/Tag.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.wire/Tag.toString|toString(){}[0]
+
+    final object Companion { // pro.felixo.protobuf.wire/Tag.Companion|null[0]
+        final fun of(kotlin/Int, kotlin/Int): pro.felixo.protobuf.wire/Tag // pro.felixo.protobuf.wire/Tag.Companion.of|of(kotlin.Int;kotlin.Int){}[0]
+        final fun of(pro.felixo.protobuf/FieldNumber, pro.felixo.protobuf.wire/WireType): pro.felixo.protobuf.wire/Tag // pro.felixo.protobuf.wire/Tag.Companion.of|of(pro.felixo.protobuf.FieldNumber;pro.felixo.protobuf.wire.WireType){}[0]
+    }
+}
+
+final fun (kotlin/Int).pro.felixo.protobuf.wire/decodeSInt32(): kotlin/Int // pro.felixo.protobuf.wire/decodeSInt32|decodeSInt32@kotlin.Int(){}[0]
+final fun (kotlin/Int).pro.felixo.protobuf.wire/encodeSInt32(): kotlin/Int // pro.felixo.protobuf.wire/encodeSInt32|encodeSInt32@kotlin.Int(){}[0]
+final fun (kotlin/Long).pro.felixo.protobuf.wire/decodeSInt64(): kotlin/Long // pro.felixo.protobuf.wire/decodeSInt64|decodeSInt64@kotlin.Long(){}[0]
+final fun (kotlin/Long).pro.felixo.protobuf.wire/encodeSInt64(): kotlin/Long // pro.felixo.protobuf.wire/encodeSInt64|encodeSInt64@kotlin.Long(){}[0]
+final fun (pro.felixo.protobuf.wire/WireBuffer).pro.felixo.protobuf.wire/decodeMessage(kotlin/Function2<pro.felixo.protobuf/FieldNumber, pro.felixo.protobuf.wire/WireValue, kotlin/Unit>) // pro.felixo.protobuf.wire/decodeMessage|decodeMessage@pro.felixo.protobuf.wire.WireBuffer(kotlin.Function2<pro.felixo.protobuf.FieldNumber,pro.felixo.protobuf.wire.WireValue,kotlin.Unit>){}[0]
+final fun (pro.felixo.protobuf.wire/WireBuffer).pro.felixo.protobuf.wire/decodeValue(pro.felixo.protobuf.wire/WireType): pro.felixo.protobuf.wire/WireValue? // pro.felixo.protobuf.wire/decodeValue|decodeValue@pro.felixo.protobuf.wire.WireBuffer(pro.felixo.protobuf.wire.WireType){}[0]
+final fun (pro.felixo.protobuf.wire/WireBuffer).pro.felixo.protobuf.wire/encodeField(pro.felixo.protobuf.wire/Tag, pro.felixo.protobuf.wire/WireValue) // pro.felixo.protobuf.wire/encodeField|encodeField@pro.felixo.protobuf.wire.WireBuffer(pro.felixo.protobuf.wire.Tag;pro.felixo.protobuf.wire.WireValue){}[0]
+final fun (pro.felixo.protobuf.wire/WireBuffer).pro.felixo.protobuf.wire/encodeValue(pro.felixo.protobuf.wire/WireValue) // pro.felixo.protobuf.wire/encodeValue|encodeValue@pro.felixo.protobuf.wire.WireBuffer(pro.felixo.protobuf.wire.WireValue){}[0]

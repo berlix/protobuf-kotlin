@@ -1,0 +1,140 @@
+public final class pro/felixo/protobuf/wire/Tag {
+	public static final field Companion Lpro/felixo/protobuf/wire/Tag$Companion;
+	public static final synthetic fun box-impl (I)Lpro/felixo/protobuf/wire/Tag;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public static final fun getFieldNumber-KMrIqhA (I)I
+	public final fun getValue ()I
+	public static final fun getWireType-impl (I)Lpro/felixo/protobuf/wire/WireType;
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class pro/felixo/protobuf/wire/Tag$Companion {
+	public final fun of-c1Vkjso (II)I
+	public final fun of-v28MrvU (ILpro/felixo/protobuf/wire/WireType;)I
+}
+
+public final class pro/felixo/protobuf/wire/UtilKt {
+	public static final fun decodeMessage (Lpro/felixo/protobuf/wire/WireBuffer;Lkotlin/jvm/functions/Function2;)V
+	public static final fun decodeSInt32 (I)I
+	public static final fun decodeSInt64 (J)J
+	public static final fun decodeValue (Lpro/felixo/protobuf/wire/WireBuffer;Lpro/felixo/protobuf/wire/WireType;)Lpro/felixo/protobuf/wire/WireValue;
+	public static final fun encodeField-pQ431Yc (Lpro/felixo/protobuf/wire/WireBuffer;ILpro/felixo/protobuf/wire/WireValue;)V
+	public static final fun encodeSInt32 (I)I
+	public static final fun encodeSInt64 (J)J
+	public static final fun encodeValue (Lpro/felixo/protobuf/wire/WireBuffer;Lpro/felixo/protobuf/wire/WireValue;)V
+}
+
+public final class pro/felixo/protobuf/wire/WireBuffer {
+	public static final field Companion Lpro/felixo/protobuf/wire/WireBuffer$Companion;
+	public fun <init> ()V
+	public fun <init> ([BII)V
+	public synthetic fun <init> ([BIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBytes ()[B
+	public final fun getLength ()I
+	public final fun getRemaining ()I
+	public final fun readBytes ()[B
+	public final fun readFixed32 ()I
+	public final fun readFixed64 ()J
+	public final fun readLengthDelimited ()Lpro/felixo/protobuf/wire/WireBuffer;
+	public final fun readVarIntAsInt ()I
+	public final fun readVarIntAsLong ()J
+	public final fun write ([B)V
+	public final fun writeAndConsume (Lpro/felixo/protobuf/wire/WireBuffer;)V
+	public final fun writeByte (B)V
+	public final fun writeFixed32 (I)V
+	public final fun writeFixed64 (J)V
+	public final fun writeTag-UMRgXuA (II)V
+	public static synthetic fun writeTag-UMRgXuA$default (Lpro/felixo/protobuf/wire/WireBuffer;IIILjava/lang/Object;)V
+	public final fun writeVarInt (II)V
+	public final fun writeVarInt (JI)V
+	public static synthetic fun writeVarInt$default (Lpro/felixo/protobuf/wire/WireBuffer;IIILjava/lang/Object;)V
+	public static synthetic fun writeVarInt$default (Lpro/felixo/protobuf/wire/WireBuffer;JIILjava/lang/Object;)V
+}
+
+public final class pro/felixo/protobuf/wire/WireBuffer$Companion {
+}
+
+public final class pro/felixo/protobuf/wire/WireType : java/lang/Enum {
+	public static final field Companion Lpro/felixo/protobuf/wire/WireType$Companion;
+	public static final field EGroup Lpro/felixo/protobuf/wire/WireType;
+	public static final field Fixed32 Lpro/felixo/protobuf/wire/WireType;
+	public static final field Fixed64 Lpro/felixo/protobuf/wire/WireType;
+	public static final field Len Lpro/felixo/protobuf/wire/WireType;
+	public static final field SGroup Lpro/felixo/protobuf/wire/WireType;
+	public static final field VarInt Lpro/felixo/protobuf/wire/WireType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()I
+	public static fun valueOf (Ljava/lang/String;)Lpro/felixo/protobuf/wire/WireType;
+	public static fun values ()[Lpro/felixo/protobuf/wire/WireType;
+}
+
+public final class pro/felixo/protobuf/wire/WireType$Companion {
+	public final fun of (I)Lpro/felixo/protobuf/wire/WireType;
+}
+
+public abstract interface class pro/felixo/protobuf/wire/WireValue {
+}
+
+public final class pro/felixo/protobuf/wire/WireValue$Fixed32 : pro/felixo/protobuf/wire/WireValue {
+	public static final synthetic fun box-impl (I)Lpro/felixo/protobuf/wire/WireValue$Fixed32;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class pro/felixo/protobuf/wire/WireValue$Fixed64 : pro/felixo/protobuf/wire/WireValue {
+	public static final synthetic fun box-impl (J)Lpro/felixo/protobuf/wire/WireValue$Fixed64;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class pro/felixo/protobuf/wire/WireValue$Len : pro/felixo/protobuf/wire/WireValue {
+	public static final synthetic fun box-impl (Lpro/felixo/protobuf/wire/WireBuffer;)Lpro/felixo/protobuf/wire/WireValue$Len;
+	public static fun constructor-impl (Lpro/felixo/protobuf/wire/WireBuffer;)Lpro/felixo/protobuf/wire/WireBuffer;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lpro/felixo/protobuf/wire/WireBuffer;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lpro/felixo/protobuf/wire/WireBuffer;Lpro/felixo/protobuf/wire/WireBuffer;)Z
+	public final fun getValue ()Lpro/felixo/protobuf/wire/WireBuffer;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lpro/felixo/protobuf/wire/WireBuffer;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lpro/felixo/protobuf/wire/WireBuffer;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lpro/felixo/protobuf/wire/WireBuffer;
+}
+
+public final class pro/felixo/protobuf/wire/WireValue$VarInt : pro/felixo/protobuf/wire/WireValue {
+	public static final synthetic fun box-impl (J)Lpro/felixo/protobuf/wire/WireValue$VarInt;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+

@@ -1,0 +1,541 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pro.felixo:protobuf-kotlin-schemadocument>
+abstract interface pro.felixo.protobuf.schemadocument/SchemaElement { // pro.felixo.protobuf.schemadocument/SchemaElement|null[0]
+    abstract val elementName // pro.felixo.protobuf.schemadocument/SchemaElement.elementName|{}elementName[0]
+        abstract fun <get-elementName>(): kotlin/String // pro.felixo.protobuf.schemadocument/SchemaElement.elementName.<get-elementName>|<get-elementName>(){}[0]
+    abstract val elementType // pro.felixo.protobuf.schemadocument/SchemaElement.elementType|{}elementType[0]
+        abstract fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/SchemaElement.elementType.<get-elementType>|<get-elementType>(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument.validation/ValidationResult { // pro.felixo.protobuf.schemadocument.validation/ValidationResult|null[0]
+    constructor <init>(kotlin.collections/List<pro.felixo.protobuf.schemadocument.validation/ValidationError>) // pro.felixo.protobuf.schemadocument.validation/ValidationResult.<init>|<init>(kotlin.collections.List<pro.felixo.protobuf.schemadocument.validation.ValidationError>){}[0]
+
+    final val errors // pro.felixo.protobuf.schemadocument.validation/ValidationResult.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument.validation/ValidationError> // pro.felixo.protobuf.schemadocument.validation/ValidationResult.errors.<get-errors>|<get-errors>(){}[0]
+    final val isValid // pro.felixo.protobuf.schemadocument.validation/ValidationResult.isValid|{}isValid[0]
+        final fun <get-isValid>(): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationResult.isValid.<get-isValid>|<get-isValid>(){}[0]
+
+    final fun component1(): kotlin.collections/List<pro.felixo.protobuf.schemadocument.validation/ValidationError> // pro.felixo.protobuf.schemadocument.validation/ValidationResult.component1|component1(){}[0]
+    final fun copy(kotlin.collections/List<pro.felixo.protobuf.schemadocument.validation/ValidationError> = ...): pro.felixo.protobuf.schemadocument.validation/ValidationResult // pro.felixo.protobuf.schemadocument.validation/ValidationResult.copy|copy(kotlin.collections.List<pro.felixo.protobuf.schemadocument.validation.ValidationError>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationResult.toString|toString(){}[0]
+
+    final object Companion { // pro.felixo.protobuf.schemadocument.validation/ValidationResult.Companion|null[0]
+        final val OK // pro.felixo.protobuf.schemadocument.validation/ValidationResult.Companion.OK|{}OK[0]
+            final fun <get-OK>(): pro.felixo.protobuf.schemadocument.validation/ValidationResult // pro.felixo.protobuf.schemadocument.validation/ValidationResult.Companion.OK.<get-OK>|<get-OK>(){}[0]
+    }
+}
+
+final class pro.felixo.protobuf.schemadocument.validation/ValidationScope { // pro.felixo.protobuf.schemadocument.validation/ValidationScope|null[0]
+    constructor <init>(pro.felixo.protobuf.schemadocument/SchemaElement, pro.felixo.protobuf.schemadocument.validation/ValidationScope?) // pro.felixo.protobuf.schemadocument.validation/ValidationScope.<init>|<init>(pro.felixo.protobuf.schemadocument.SchemaElement;pro.felixo.protobuf.schemadocument.validation.ValidationScope?){}[0]
+
+    final val element // pro.felixo.protobuf.schemadocument.validation/ValidationScope.element|{}element[0]
+        final fun <get-element>(): pro.felixo.protobuf.schemadocument/SchemaElement // pro.felixo.protobuf.schemadocument.validation/ValidationScope.element.<get-element>|<get-element>(){}[0]
+    final val parent // pro.felixo.protobuf.schemadocument.validation/ValidationScope.parent|{}parent[0]
+        final fun <get-parent>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope? // pro.felixo.protobuf.schemadocument.validation/ValidationScope.parent.<get-parent>|<get-parent>(){}[0]
+
+    final fun component1(): pro.felixo.protobuf.schemadocument/SchemaElement // pro.felixo.protobuf.schemadocument.validation/ValidationScope.component1|component1(){}[0]
+    final fun component2(): pro.felixo.protobuf.schemadocument.validation/ValidationScope? // pro.felixo.protobuf.schemadocument.validation/ValidationScope.component2|component2(){}[0]
+    final fun copy(pro.felixo.protobuf.schemadocument/SchemaElement = ..., pro.felixo.protobuf.schemadocument.validation/ValidationScope? = ...): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationScope.copy|copy(pro.felixo.protobuf.schemadocument.SchemaElement;pro.felixo.protobuf.schemadocument.validation.ValidationScope?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationScope.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationScope.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationScope.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/Enum : pro.felixo.protobuf.schemadocument/Type { // pro.felixo.protobuf.schemadocument/Enum|null[0]
+    constructor <init>(pro.felixo.protobuf/Identifier, kotlin.collections/List<pro.felixo.protobuf/EnumValue>, kotlin/Boolean = ..., kotlin.collections/List<pro.felixo.protobuf/Identifier> = ..., kotlin.collections/List<kotlin.ranges/IntRange> = ...) // pro.felixo.protobuf.schemadocument/Enum.<init>|<init>(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.EnumValue>;kotlin.Boolean;kotlin.collections.List<pro.felixo.protobuf.Identifier>;kotlin.collections.List<kotlin.ranges.IntRange>){}[0]
+
+    final val allowAlias // pro.felixo.protobuf.schemadocument/Enum.allowAlias|{}allowAlias[0]
+        final fun <get-allowAlias>(): kotlin/Boolean // pro.felixo.protobuf.schemadocument/Enum.allowAlias.<get-allowAlias>|<get-allowAlias>(){}[0]
+    final val elementType // pro.felixo.protobuf.schemadocument/Enum.elementType|{}elementType[0]
+        final fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/Enum.elementType.<get-elementType>|<get-elementType>(){}[0]
+    final val name // pro.felixo.protobuf.schemadocument/Enum.name|{}name[0]
+        final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Enum.name.<get-name>|<get-name>(){}[0]
+    final val reservedNames // pro.felixo.protobuf.schemadocument/Enum.reservedNames|{}reservedNames[0]
+        final fun <get-reservedNames>(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/Enum.reservedNames.<get-reservedNames>|<get-reservedNames>(){}[0]
+    final val reservedNumbers // pro.felixo.protobuf.schemadocument/Enum.reservedNumbers|{}reservedNumbers[0]
+        final fun <get-reservedNumbers>(): kotlin.collections/List<kotlin.ranges/IntRange> // pro.felixo.protobuf.schemadocument/Enum.reservedNumbers.<get-reservedNumbers>|<get-reservedNumbers>(){}[0]
+    final val values // pro.felixo.protobuf.schemadocument/Enum.values|{}values[0]
+        final fun <get-values>(): kotlin.collections/List<pro.felixo.protobuf/EnumValue> // pro.felixo.protobuf.schemadocument/Enum.values.<get-values>|<get-values>(){}[0]
+
+    final fun component1(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Enum.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<pro.felixo.protobuf/EnumValue> // pro.felixo.protobuf.schemadocument/Enum.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // pro.felixo.protobuf.schemadocument/Enum.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/Enum.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<kotlin.ranges/IntRange> // pro.felixo.protobuf.schemadocument/Enum.component5|component5(){}[0]
+    final fun copy(pro.felixo.protobuf/Identifier = ..., kotlin.collections/List<pro.felixo.protobuf/EnumValue> = ..., kotlin/Boolean = ..., kotlin.collections/List<pro.felixo.protobuf/Identifier> = ..., kotlin.collections/List<kotlin.ranges/IntRange> = ...): pro.felixo.protobuf.schemadocument/Enum // pro.felixo.protobuf.schemadocument/Enum.copy|copy(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.EnumValue>;kotlin.Boolean;kotlin.collections.List<pro.felixo.protobuf.Identifier>;kotlin.collections.List<kotlin.ranges.IntRange>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/Enum.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/Enum.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/Enum.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/Field : pro.felixo.protobuf.schemadocument/Member { // pro.felixo.protobuf.schemadocument/Field|null[0]
+    constructor <init>(pro.felixo.protobuf/Identifier, pro.felixo.protobuf.schemadocument/FieldType, pro.felixo.protobuf/FieldNumber, pro.felixo.protobuf/FieldRule = ...) // pro.felixo.protobuf.schemadocument/Field.<init>|<init>(pro.felixo.protobuf.Identifier;pro.felixo.protobuf.schemadocument.FieldType;pro.felixo.protobuf.FieldNumber;pro.felixo.protobuf.FieldRule){}[0]
+
+    final val elementType // pro.felixo.protobuf.schemadocument/Field.elementType|{}elementType[0]
+        final fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/Field.elementType.<get-elementType>|<get-elementType>(){}[0]
+    final val name // pro.felixo.protobuf.schemadocument/Field.name|{}name[0]
+        final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Field.name.<get-name>|<get-name>(){}[0]
+    final val number // pro.felixo.protobuf.schemadocument/Field.number|{}number[0]
+        final fun <get-number>(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument/Field.number.<get-number>|<get-number>(){}[0]
+    final val rule // pro.felixo.protobuf.schemadocument/Field.rule|{}rule[0]
+        final fun <get-rule>(): pro.felixo.protobuf/FieldRule // pro.felixo.protobuf.schemadocument/Field.rule.<get-rule>|<get-rule>(){}[0]
+    final val type // pro.felixo.protobuf.schemadocument/Field.type|{}type[0]
+        final fun <get-type>(): pro.felixo.protobuf.schemadocument/FieldType // pro.felixo.protobuf.schemadocument/Field.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Field.component1|component1(){}[0]
+    final fun component2(): pro.felixo.protobuf.schemadocument/FieldType // pro.felixo.protobuf.schemadocument/Field.component2|component2(){}[0]
+    final fun component3(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument/Field.component3|component3(){}[0]
+    final fun component4(): pro.felixo.protobuf/FieldRule // pro.felixo.protobuf.schemadocument/Field.component4|component4(){}[0]
+    final fun copy(pro.felixo.protobuf/Identifier = ..., pro.felixo.protobuf.schemadocument/FieldType = ..., pro.felixo.protobuf/FieldNumber = ..., pro.felixo.protobuf/FieldRule = ...): pro.felixo.protobuf.schemadocument/Field // pro.felixo.protobuf.schemadocument/Field.copy|copy(pro.felixo.protobuf.Identifier;pro.felixo.protobuf.schemadocument.FieldType;pro.felixo.protobuf.FieldNumber;pro.felixo.protobuf.FieldRule){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/Field.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/Field.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/Field.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/Message : pro.felixo.protobuf.schemadocument/Type { // pro.felixo.protobuf.schemadocument/Message|null[0]
+    constructor <init>(pro.felixo.protobuf/Identifier, kotlin.collections/List<pro.felixo.protobuf.schemadocument/Member> = ..., kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> = ..., kotlin.collections/List<pro.felixo.protobuf/Identifier> = ..., kotlin.collections/List<kotlin.ranges/IntRange> = ...) // pro.felixo.protobuf.schemadocument/Message.<init>|<init>(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Member>;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Type>;kotlin.collections.List<pro.felixo.protobuf.Identifier>;kotlin.collections.List<kotlin.ranges.IntRange>){}[0]
+
+    final val elementType // pro.felixo.protobuf.schemadocument/Message.elementType|{}elementType[0]
+        final fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/Message.elementType.<get-elementType>|<get-elementType>(){}[0]
+    final val members // pro.felixo.protobuf.schemadocument/Message.members|{}members[0]
+        final fun <get-members>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Member> // pro.felixo.protobuf.schemadocument/Message.members.<get-members>|<get-members>(){}[0]
+    final val name // pro.felixo.protobuf.schemadocument/Message.name|{}name[0]
+        final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Message.name.<get-name>|<get-name>(){}[0]
+    final val nestedTypes // pro.felixo.protobuf.schemadocument/Message.nestedTypes|{}nestedTypes[0]
+        final fun <get-nestedTypes>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> // pro.felixo.protobuf.schemadocument/Message.nestedTypes.<get-nestedTypes>|<get-nestedTypes>(){}[0]
+    final val reservedNames // pro.felixo.protobuf.schemadocument/Message.reservedNames|{}reservedNames[0]
+        final fun <get-reservedNames>(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/Message.reservedNames.<get-reservedNames>|<get-reservedNames>(){}[0]
+    final val reservedNumbers // pro.felixo.protobuf.schemadocument/Message.reservedNumbers|{}reservedNumbers[0]
+        final fun <get-reservedNumbers>(): kotlin.collections/List<kotlin.ranges/IntRange> // pro.felixo.protobuf.schemadocument/Message.reservedNumbers.<get-reservedNumbers>|<get-reservedNumbers>(){}[0]
+
+    final fun component1(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Message.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Member> // pro.felixo.protobuf.schemadocument/Message.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> // pro.felixo.protobuf.schemadocument/Message.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/Message.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<kotlin.ranges/IntRange> // pro.felixo.protobuf.schemadocument/Message.component5|component5(){}[0]
+    final fun copy(pro.felixo.protobuf/Identifier = ..., kotlin.collections/List<pro.felixo.protobuf.schemadocument/Member> = ..., kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> = ..., kotlin.collections/List<pro.felixo.protobuf/Identifier> = ..., kotlin.collections/List<kotlin.ranges/IntRange> = ...): pro.felixo.protobuf.schemadocument/Message // pro.felixo.protobuf.schemadocument/Message.copy|copy(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Member>;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Type>;kotlin.collections.List<pro.felixo.protobuf.Identifier>;kotlin.collections.List<kotlin.ranges.IntRange>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/Message.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/Message.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/Message.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/OneOf : pro.felixo.protobuf.schemadocument/Member { // pro.felixo.protobuf.schemadocument/OneOf|null[0]
+    constructor <init>(pro.felixo.protobuf/Identifier, kotlin.collections/List<pro.felixo.protobuf.schemadocument/Field>) // pro.felixo.protobuf.schemadocument/OneOf.<init>|<init>(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Field>){}[0]
+
+    final val elementType // pro.felixo.protobuf.schemadocument/OneOf.elementType|{}elementType[0]
+        final fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/OneOf.elementType.<get-elementType>|<get-elementType>(){}[0]
+    final val fields // pro.felixo.protobuf.schemadocument/OneOf.fields|{}fields[0]
+        final fun <get-fields>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Field> // pro.felixo.protobuf.schemadocument/OneOf.fields.<get-fields>|<get-fields>(){}[0]
+    final val name // pro.felixo.protobuf.schemadocument/OneOf.name|{}name[0]
+        final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/OneOf.name.<get-name>|<get-name>(){}[0]
+
+    final fun component1(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/OneOf.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Field> // pro.felixo.protobuf.schemadocument/OneOf.component2|component2(){}[0]
+    final fun copy(pro.felixo.protobuf/Identifier = ..., kotlin.collections/List<pro.felixo.protobuf.schemadocument/Field> = ...): pro.felixo.protobuf.schemadocument/OneOf // pro.felixo.protobuf.schemadocument/OneOf.copy|copy(pro.felixo.protobuf.Identifier;kotlin.collections.List<pro.felixo.protobuf.schemadocument.Field>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/OneOf.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/OneOf.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/OneOf.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/SchemaDocument : pro.felixo.protobuf.schemadocument/SchemaElement { // pro.felixo.protobuf.schemadocument/SchemaDocument|null[0]
+    constructor <init>(kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> = ...) // pro.felixo.protobuf.schemadocument/SchemaDocument.<init>|<init>(kotlin.collections.List<pro.felixo.protobuf.schemadocument.Type>){}[0]
+
+    final val elementName // pro.felixo.protobuf.schemadocument/SchemaDocument.elementName|{}elementName[0]
+        final fun <get-elementName>(): kotlin/String // pro.felixo.protobuf.schemadocument/SchemaDocument.elementName.<get-elementName>|<get-elementName>(){}[0]
+    final val elementType // pro.felixo.protobuf.schemadocument/SchemaDocument.elementType|{}elementType[0]
+        final fun <get-elementType>(): kotlin/String // pro.felixo.protobuf.schemadocument/SchemaDocument.elementType.<get-elementType>|<get-elementType>(){}[0]
+    final val types // pro.felixo.protobuf.schemadocument/SchemaDocument.types|{}types[0]
+        final fun <get-types>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> // pro.felixo.protobuf.schemadocument/SchemaDocument.types.<get-types>|<get-types>(){}[0]
+
+    final fun component1(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> // pro.felixo.protobuf.schemadocument/SchemaDocument.component1|component1(){}[0]
+    final fun copy(kotlin.collections/List<pro.felixo.protobuf.schemadocument/Type> = ...): pro.felixo.protobuf.schemadocument/SchemaDocument // pro.felixo.protobuf.schemadocument/SchemaDocument.copy|copy(kotlin.collections.List<pro.felixo.protobuf.schemadocument.Type>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/SchemaDocument.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/SchemaDocument.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/SchemaDocument.toString|toString(){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/SchemaDocumentReader { // pro.felixo.protobuf.schemadocument/SchemaDocumentReader|null[0]
+    constructor <init>() // pro.felixo.protobuf.schemadocument/SchemaDocumentReader.<init>|<init>(){}[0]
+
+    final fun readSchema(kotlin/String): pro.felixo.protobuf.schemadocument/SchemaDocument // pro.felixo.protobuf.schemadocument/SchemaDocumentReader.readSchema|readSchema(kotlin.String){}[0]
+}
+
+final class pro.felixo.protobuf.schemadocument/SchemaDocumentWriter { // pro.felixo.protobuf.schemadocument/SchemaDocumentWriter|null[0]
+    constructor <init>(kotlin.text/StringBuilder, kotlin/Int = ...) // pro.felixo.protobuf.schemadocument/SchemaDocumentWriter.<init>|<init>(kotlin.text.StringBuilder;kotlin.Int){}[0]
+
+    final fun write(pro.felixo.protobuf.schemadocument/SchemaDocument) // pro.felixo.protobuf.schemadocument/SchemaDocumentWriter.write|write(pro.felixo.protobuf.schemadocument.SchemaDocument){}[0]
+    final fun write(pro.felixo.protobuf.schemadocument/Type) // pro.felixo.protobuf.schemadocument/SchemaDocumentWriter.write|write(pro.felixo.protobuf.schemadocument.Type){}[0]
+}
+
+sealed class pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError|null[0]
+    abstract val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.message|{}message[0]
+        abstract fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.message.<get-message>|<get-message>(){}[0]
+    abstract val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.scope|{}scope[0]
+        abstract fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.scope.<get-scope>|<get-scope>(){}[0]
+
+    open fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.toString|toString(){}[0]
+
+    final class DuplicateEnumValueName : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.message.<get-message>|<get-message>(){}[0]
+        final val name // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.name|{}name[0]
+            final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.name.<get-name>|<get-name>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueName.toString|toString(){}[0]
+    }
+
+    final class DuplicateEnumValueNumber : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, kotlin/Int) // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;kotlin.Int){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.message.<get-message>|<get-message>(){}[0]
+        final val number // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.number|{}number[0]
+            final fun <get-number>(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.number.<get-number>|<get-number>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., kotlin/Int = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateEnumValueNumber.toString|toString(){}[0]
+    }
+
+    final class DuplicateFieldName : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.message.<get-message>|<get-message>(){}[0]
+        final val name // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.name|{}name[0]
+            final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.name.<get-name>|<get-name>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldName.toString|toString(){}[0]
+    }
+
+    final class DuplicateFieldNumber : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/FieldNumber) // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.message.<get-message>|<get-message>(){}[0]
+        final val number // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.number|{}number[0]
+            final fun <get-number>(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.number.<get-number>|<get-number>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/FieldNumber = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateFieldNumber.toString|toString(){}[0]
+    }
+
+    final class DuplicateTypeName : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.message.<get-message>|<get-message>(){}[0]
+        final val name // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.name|{}name[0]
+            final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.name.<get-name>|<get-name>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.DuplicateTypeName.toString|toString(){}[0]
+    }
+
+    final class EmptyReference : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope) // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.component1|component1(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.EmptyReference.toString|toString(){}[0]
+    }
+
+    final class EnumContainsNoValues : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope) // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.component1|component1(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.EnumContainsNoValues.toString|toString(){}[0]
+    }
+
+    final class FirstEnumIsNotDefaultValue : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope) // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.component1|component1(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.FirstEnumIsNotDefaultValue.toString|toString(){}[0]
+    }
+
+    final class InvalidFieldNumber : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/FieldNumber) // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.message.<get-message>|<get-message>(){}[0]
+        final val number // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.number|{}number[0]
+            final fun <get-number>(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.number.<get-number>|<get-number>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/FieldNumber = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidFieldNumber.toString|toString(){}[0]
+    }
+
+    final class InvalidIdentifier : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.identifier|{}identifier[0]
+            final fun <get-identifier>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.identifier.<get-identifier>|<get-identifier>(){}[0]
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.InvalidIdentifier.toString|toString(){}[0]
+    }
+
+    final class OneOfWithoutFields : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope) // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.component1|component1(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.OneOfWithoutFields.toString|toString(){}[0]
+    }
+
+    final class RepeatedFieldInOneOf : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val fieldName // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.fieldName|{}fieldName[0]
+            final fun <get-fieldName>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.fieldName.<get-fieldName>|<get-fieldName>(){}[0]
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.message.<get-message>|<get-message>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.RepeatedFieldInOneOf.toString|toString(){}[0]
+    }
+
+    final class ReservedEnumValueName : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.message.<get-message>|<get-message>(){}[0]
+        final val name // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.name|{}name[0]
+            final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.name.<get-name>|<get-name>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueName.toString|toString(){}[0]
+    }
+
+    final class ReservedEnumValueNumber : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, kotlin/Int) // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;kotlin.Int){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.message.<get-message>|<get-message>(){}[0]
+        final val number // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.number|{}number[0]
+            final fun <get-number>(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.number.<get-number>|<get-number>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.component1|component1(){}[0]
+        final fun component2(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., kotlin/Int = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedEnumValueNumber.toString|toString(){}[0]
+    }
+
+    final class ReservedFieldName : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/Identifier) // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.message.<get-message>|<get-message>(){}[0]
+        final val name // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.name|{}name[0]
+            final fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.name.<get-name>|<get-name>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/Identifier = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.Identifier){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldName.toString|toString(){}[0]
+    }
+
+    final class ReservedFieldNumber : pro.felixo.protobuf.schemadocument.validation/ValidationError { // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber|null[0]
+        constructor <init>(pro.felixo.protobuf.schemadocument.validation/ValidationScope, pro.felixo.protobuf/FieldNumber) // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.<init>|<init>(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+
+        final val message // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.message|{}message[0]
+            final fun <get-message>(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.message.<get-message>|<get-message>(){}[0]
+        final val number // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.number|{}number[0]
+            final fun <get-number>(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.number.<get-number>|<get-number>(){}[0]
+        final val scope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.scope|{}scope[0]
+            final fun <get-scope>(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.scope.<get-scope>|<get-scope>(){}[0]
+
+        final fun component1(): pro.felixo.protobuf.schemadocument.validation/ValidationScope // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.component1|component1(){}[0]
+        final fun component2(): pro.felixo.protobuf/FieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.component2|component2(){}[0]
+        final fun copy(pro.felixo.protobuf.schemadocument.validation/ValidationScope = ..., pro.felixo.protobuf/FieldNumber = ...): pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.copy|copy(pro.felixo.protobuf.schemadocument.validation.ValidationScope;pro.felixo.protobuf.FieldNumber){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument.validation/ValidationError.ReservedFieldNumber.toString|toString(){}[0]
+    }
+}
+
+sealed class pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protobuf.schemadocument/FieldType|null[0]
+    final class Reference : pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protobuf.schemadocument/FieldType.Reference|null[0]
+        constructor <init>(kotlin.collections/List<pro.felixo.protobuf/Identifier>) // pro.felixo.protobuf.schemadocument/FieldType.Reference.<init>|<init>(kotlin.collections.List<pro.felixo.protobuf.Identifier>){}[0]
+
+        final val components // pro.felixo.protobuf.schemadocument/FieldType.Reference.components|{}components[0]
+            final fun <get-components>(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/FieldType.Reference.components.<get-components>|<get-components>(){}[0]
+
+        final fun component1(): kotlin.collections/List<pro.felixo.protobuf/Identifier> // pro.felixo.protobuf.schemadocument/FieldType.Reference.component1|component1(){}[0]
+        final fun copy(kotlin.collections/List<pro.felixo.protobuf/Identifier> = ...): pro.felixo.protobuf.schemadocument/FieldType.Reference // pro.felixo.protobuf.schemadocument/FieldType.Reference.copy|copy(kotlin.collections.List<pro.felixo.protobuf.Identifier>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // pro.felixo.protobuf.schemadocument/FieldType.Reference.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // pro.felixo.protobuf.schemadocument/FieldType.Reference.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Reference.toString|toString(){}[0]
+    }
+
+    sealed class <#A1: kotlin/Any> Scalar : pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protobuf.schemadocument/FieldType.Scalar|null[0]
+        final val name // pro.felixo.protobuf.schemadocument/FieldType.Scalar.name|{}name[0]
+            final fun <get-name>(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Scalar.name.<get-name>|<get-name>(){}[0]
+
+        open fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Scalar.toString|toString(){}[0]
+    }
+
+    sealed class Integer32 : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Int> // pro.felixo.protobuf.schemadocument/FieldType.Integer32|null[0]
+
+    sealed class Integer64 : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Long> // pro.felixo.protobuf.schemadocument/FieldType.Integer64|null[0]
+
+    final object Bool : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Boolean> // pro.felixo.protobuf.schemadocument/FieldType.Bool|null[0]
+
+    final object Bytes : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/ByteArray> // pro.felixo.protobuf.schemadocument/FieldType.Bytes|null[0]
+
+    final object Double : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Double> // pro.felixo.protobuf.schemadocument/FieldType.Double|null[0]
+
+    final object Fixed32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.Fixed32|null[0]
+
+    final object Fixed64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.Fixed64|null[0]
+
+    final object Float : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Float> // pro.felixo.protobuf.schemadocument/FieldType.Float|null[0]
+
+    final object Int32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.Int32|null[0]
+
+    final object Int64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.Int64|null[0]
+
+    final object SFixed32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.SFixed32|null[0]
+
+    final object SFixed64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.SFixed64|null[0]
+
+    final object SInt32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.SInt32|null[0]
+
+    final object SInt64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.SInt64|null[0]
+
+    final object String : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/String> // pro.felixo.protobuf.schemadocument/FieldType.String|null[0]
+
+    final object UInt32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.UInt32|null[0]
+
+    final object UInt64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.UInt64|null[0]
+}
+
+sealed class pro.felixo.protobuf.schemadocument/Member : pro.felixo.protobuf.schemadocument/SchemaElement { // pro.felixo.protobuf.schemadocument/Member|null[0]
+    abstract val name // pro.felixo.protobuf.schemadocument/Member.name|{}name[0]
+        abstract fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Member.name.<get-name>|<get-name>(){}[0]
+    open val elementName // pro.felixo.protobuf.schemadocument/Member.elementName|{}elementName[0]
+        open fun <get-elementName>(): kotlin/String // pro.felixo.protobuf.schemadocument/Member.elementName.<get-elementName>|<get-elementName>(){}[0]
+}
+
+sealed class pro.felixo.protobuf.schemadocument/Type : pro.felixo.protobuf.schemadocument/SchemaElement { // pro.felixo.protobuf.schemadocument/Type|null[0]
+    abstract val name // pro.felixo.protobuf.schemadocument/Type.name|{}name[0]
+        abstract fun <get-name>(): pro.felixo.protobuf/Identifier // pro.felixo.protobuf.schemadocument/Type.name.<get-name>|<get-name>(){}[0]
+    open val elementName // pro.felixo.protobuf.schemadocument/Type.elementName|{}elementName[0]
+        open fun <get-elementName>(): kotlin/String // pro.felixo.protobuf.schemadocument/Type.elementName.<get-elementName>|<get-elementName>(){}[0]
+
+    open fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/Type.toString|toString(){}[0]
+}
+
+final val pro.felixo.protobuf.schemadocument/fields // pro.felixo.protobuf.schemadocument/fields|@pro.felixo.protobuf.schemadocument.Message{}fields[0]
+    final fun (pro.felixo.protobuf.schemadocument/Message).<get-fields>(): kotlin.collections/List<pro.felixo.protobuf.schemadocument/Field> // pro.felixo.protobuf.schemadocument/fields.<get-fields>|<get-fields>@pro.felixo.protobuf.schemadocument.Message(){}[0]
+
+final fun pro.felixo.protobuf.schemadocument.validation/validate(pro.felixo.protobuf.schemadocument/SchemaDocument): pro.felixo.protobuf.schemadocument.validation/ValidationResult // pro.felixo.protobuf.schemadocument.validation/validate|validate(pro.felixo.protobuf.schemadocument.SchemaDocument){}[0]
+final fun pro.felixo.protobuf.schemadocument/areEquivalent(pro.felixo.protobuf.schemadocument/Member, pro.felixo.protobuf.schemadocument/Member): kotlin/Boolean // pro.felixo.protobuf.schemadocument/areEquivalent|areEquivalent(pro.felixo.protobuf.schemadocument.Member;pro.felixo.protobuf.schemadocument.Member){}[0]
+final fun pro.felixo.protobuf.schemadocument/areEquivalent(pro.felixo.protobuf.schemadocument/SchemaDocument, pro.felixo.protobuf.schemadocument/SchemaDocument): kotlin/Boolean // pro.felixo.protobuf.schemadocument/areEquivalent|areEquivalent(pro.felixo.protobuf.schemadocument.SchemaDocument;pro.felixo.protobuf.schemadocument.SchemaDocument){}[0]
+final fun pro.felixo.protobuf.schemadocument/areEquivalent(pro.felixo.protobuf.schemadocument/Type, pro.felixo.protobuf.schemadocument/Type): kotlin/Boolean // pro.felixo.protobuf.schemadocument/areEquivalent|areEquivalent(pro.felixo.protobuf.schemadocument.Type;pro.felixo.protobuf.schemadocument.Type){}[0]
