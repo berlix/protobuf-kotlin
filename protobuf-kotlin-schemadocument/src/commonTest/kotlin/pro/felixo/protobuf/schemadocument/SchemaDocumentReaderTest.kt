@@ -3,10 +3,34 @@ package pro.felixo.protobuf.schemadocument
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.kotest.core.spec.style.StringSpec
+import pro.felixo.protobuf.FieldNumber
+import pro.felixo.protobuf.Identifier
 
 class SchemaDocumentReaderTest : StringSpec({
     "reads schema" {
         assertThat(SchemaDocumentReader().readSchema(MAXIMAL_SCHEMA_TEXT)).isEqualTo(MAXIMAL_SCHEMA)
+    }
+
+    "reads identifiers starting with underscore" {
+        assertThat(
+            SchemaDocumentReader().readSchema(
+                """
+                syntax = "proto3";
+                message _Message {
+                  int32 _field = 1;
+                }
+                """.trimIndent()
+            )
+        ).isEqualTo(
+            SchemaDocument(
+                listOf(
+                    Message(
+                        Identifier("_Message"),
+                        listOf(Field(Identifier("_field"), FieldType.Int32, FieldNumber(1)))
+                    )
+                )
+            )
+        )
     }
 
     "reads written schema back" {
