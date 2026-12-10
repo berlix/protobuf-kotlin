@@ -33,6 +33,12 @@ class SchemaDocumentReaderTest : StringSpec({
         )
     }
 
+    "reads single-line comment at end of input without trailing newline" {
+        assertThat(
+            SchemaDocumentReader().readSchema("syntax = \"proto3\";\nmessage A {}\n// comment")
+        ).isEqualTo(SchemaDocument(listOf(Message(Identifier("A")))))
+    }
+
     "reads written schema back" {
         val written = StringBuilder().also { SchemaDocumentWriter(it).write(MAXIMAL_SCHEMA) }.toString()
         assertThat(SchemaDocumentReader().readSchema(written)).isEqualTo(MAXIMAL_SCHEMA)
