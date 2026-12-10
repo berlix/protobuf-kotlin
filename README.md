@@ -120,7 +120,7 @@ data class Person(
 
 @Serializable
 enum class Species {
-    @ProtoDefaultEnumValue
+    @ProtoDefaultEnumValue // every enum needs exactly one default value, which gets the number 0
     Unknown,
 
     @ProtoNumber(1)

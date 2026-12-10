@@ -112,6 +112,21 @@ class EnumIntegrationTest : StringSpec({
             verifyEncode(ClassWithEnumClassWithCustomNumbersMember(EnumClassWithCustomNumbers.C), "")
         }
 
+        "fails for enum without default value" {
+            givenSchema(ClassWithEnumWithoutDefaultMember.serializer().descriptor)
+            verifySchemaGenerationFails()
+        }
+
+        "fails for nullable enum without default value" {
+            givenSchema(ClassWithNullableEnumWithoutDefaultMember.serializer().descriptor)
+            verifySchemaGenerationFails()
+        }
+
+        "fails for enum with multiple default values" {
+            givenSchema(ClassWithEnumWithMultipleDefaultsMember.serializer().descriptor)
+            verifySchemaGenerationFails()
+        }
+
         "creates enum with custom serial name" {
             givenSchema(
                 ClassWithEnumClassWithCustomSerialNameMember.serializer().descriptor,
@@ -176,6 +191,26 @@ class EnumIntegrationTest : StringSpec({
         C,
         D
     }
+
+    @Serializable
+    enum class EnumWithoutDefault { A, B }
+
+    @Serializable
+    data class ClassWithEnumWithoutDefaultMember(val enum: EnumWithoutDefault)
+
+    @Serializable
+    data class ClassWithNullableEnumWithoutDefaultMember(val enum: EnumWithoutDefault?)
+
+    @Serializable
+    enum class EnumWithMultipleDefaults {
+        @ProtoDefaultEnumValue
+        A,
+        @ProtoDefaultEnumValue
+        B
+    }
+
+    @Serializable
+    data class ClassWithEnumWithMultipleDefaultsMember(val enum: EnumWithMultipleDefaults)
 
     @Serializable
     data class ClassWithEnumClassWithCustomNumbersMember(val enum: EnumClassWithCustomNumbers)

@@ -30,6 +30,12 @@ fun TypeContext.enum(descriptor: SerialDescriptor): FieldEncoding.EnumReference 
             EnumValue(Identifier(descriptor.getElementName(index)), number)
         }
 
+        val defaultValueCount = values.count { it.number == 0 }
+        require(defaultValueCount == 1) {
+            "Enum ${descriptor.serialName} must have exactly one value annotated with @ProtoDefaultEnumValue, " +
+                "but has $defaultValueCount."
+        }
+
         Enum(
             Identifier(simpleTypeName(descriptor)),
             values

@@ -32,6 +32,12 @@ annotation class ProtoMapEntry(
     val valueIntegerType: IntegerType = IntegerType.Default
 )
 
+/**
+ * Marks the default value of an enum, which is assigned the number 0. Every enum must have exactly one default value,
+ * as required by proto3. It is used when a field of the enum's type is absent or has a number that is not known.
+ *
+ * Adding a default value to an enum does not change the numbers of its other values.
+ */
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 @OptIn(ExperimentalSerializationApi::class)
