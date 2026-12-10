@@ -25,6 +25,21 @@ class WireBufferTest : StringSpec({
         assertThat(buffer.getBytes()).isEqualTo(bytes(1, 2, 3))
     }
 
+    "wraps given bytes with offset and length" {
+        val buffer = WireBuffer(bytes(1, 2, 3, 4, 5), 1, 3)
+        assertThat(buffer.length).isEqualTo(3)
+        assertThat(buffer.getBytes()).isEqualTo(bytes(2, 3, 4))
+        assertThat(buffer.readBytes()).isEqualTo(bytes(2, 3, 4))
+        assertThat(buffer.remaining).isEqualTo(0)
+    }
+
+    "rejects invalid offset or length" {
+        assertFailure { WireBuffer(bytes(1, 2, 3), 4) }
+        assertFailure { WireBuffer(bytes(1, 2, 3), -1) }
+        assertFailure { WireBuffer(bytes(1, 2, 3), 1, 3) }
+        assertFailure { WireBuffer(bytes(1, 2, 3), 0, -1) }
+    }
+
     "writes fixed32 in little-endian order, including negative numbers" {
         fun encode(value: Int) = WireBuffer().apply { writeFixed32(value) }.hex()
         assertThat(encode(0)).isEqualTo("00 00 00 00")
@@ -102,6 +117,91 @@ class WireBufferTest : StringSpec({
         val malformed = bytes(0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01)
         assertFailure { WireBuffer(malformed).readVarIntAsLong() }
         assertFailure { WireBuffer(malformed).readVarIntAsInt() }
+    }
+
+    "rejects reading past the end of the buffer" {
+        assertFailure { WireBuffer().readFixed32() }
+        assertFailure { WireBuffer(bytes(1, 2, 3)).readFixed32() }
+        assertFailure { WireBuffer(bytes(0x80)).readVarIntAsInt() }
+    }
+
+    "rejects reading past the end of a sub-buffer" {
+        val buffer = WireBuffer(bytes(0x01, 0x80, 0x01))
+        val sub = buffer.readLengthDelimited()
+        assertThat(sub.remaining).isEqualTo(1)
+        // the varint continues into the parent's bytes, which must not be read
+        assertFailure { sub.readVarIntAsInt() }
+    }
+
+    "reads length-delimited sub-buffer" {
+        val buffer = WireBuffer(bytes(0x02, 0x0A, 0x0B, 0x0C))
+        val sub = buffer.readLengthDelimited()
+        assertThat(sub.length).isEqualTo(2)
+        assertThat(sub.getBytes()).isEqualTo(bytes(0x0A, 0x0B))
+        assertThat(buffer.remaining).isEqualTo(1)
+        assertThat(sub.readBytes()).isEqualTo(bytes(0x0A, 0x0B))
+        assertThat(buffer.readBytes()).isEqualTo(bytes(0x0C))
+    }
+
+    "rejects length-delimited value with length exceeding remaining bytes" {
+        assertFailure { WireBuffer(bytes(0x05, 0x01, 0x02)).readLengthDelimited() }
+    }
+
+    "rejects length-delimited value with negative length" {
+        val buffer = WireBuffer()
+        buffer.writeVarInt(-1L)
+        assertFailure { buffer.readLengthDelimited() }
+    }
+
+    "writeAndConsume copies remaining bytes of sub-buffer" {
+        val parent = WireBuffer(bytes(0x00, 0x02, 0x0A, 0x0B, 0x01, 0x0C))
+        parent.readVarIntAsInt()
+        val lenValue = parent.readLengthDelimited()
+
+        val output = WireBuffer()
+        output.writeAndConsume(lenValue)
+        assertThat(output.getBytes()).isEqualTo(bytes(0x0A, 0x0B))
+        assertThat(lenValue.remaining).isEqualTo(0)
+    }
+
+    "writeAndConsume copies only unread bytes" {
+        val partial = WireBuffer(bytes(0x01, 0x02, 0x03, 0x04))
+        partial.readVarIntAsInt()
+        partial.readVarIntAsInt()
+
+        val output = WireBuffer()
+        output.writeAndConsume(partial)
+        assertThat(output.getBytes()).isEqualTo(bytes(0x03, 0x04))
+        assertThat(partial.remaining).isEqualTo(0)
+    }
+
+    "concatenates multiple sub-buffers" {
+        val input = WireBuffer(bytes(0x02, 0x0A, 0x0B, 0x01, 0x0C))
+        val first = input.readLengthDelimited()
+        val second = input.readLengthDelimited()
+        val output = WireBuffer()
+        output.writeAndConsume(first)
+        output.writeAndConsume(second)
+        assertThat(output.getBytes()).isEqualTo(bytes(0x0A, 0x0B, 0x0C))
+    }
+
+    "writing to sub-buffer does not modify parent" {
+        val parentBytes = bytes(0x01, 0x0A, 0x0B, 0x0C)
+        val parent = WireBuffer(parentBytes)
+        val sub = parent.readLengthDelimited()
+        sub.writeByte(0x7F)
+        assertThat(sub.getBytes()).isEqualTo(bytes(0x0A, 0x7F))
+        assertThat(sub.readBytes()).isEqualTo(bytes(0x0A, 0x7F))
+        assertThat(parent.readBytes()).isEqualTo(bytes(0x0B, 0x0C))
+        assertThat(parentBytes).isEqualTo(bytes(0x01, 0x0A, 0x0B, 0x0C))
+    }
+
+    "writing to buffer does not modify wrapped array" {
+        val array = bytes(0x01, 0x02, 0x03, 0x04)
+        val buffer = WireBuffer(array, 0, 2)
+        buffer.writeByte(0x7F)
+        assertThat(buffer.getBytes()).isEqualTo(bytes(0x01, 0x02, 0x7F))
+        assertThat(array).isEqualTo(bytes(0x01, 0x02, 0x03, 0x04))
     }
 
     "grows when writing beyond initial capacity" {
