@@ -119,7 +119,7 @@ message MaximalMessage {
   message NestedMessage {
     float field = 1;
   }
-  reserved 10, 20 to 30, 40 to 2147483647;
+  reserved 10, 20 to 30, 40 to max;
   reserved "x", "y";
   bytes field1 = 1;
   repeated sfixed64 field2 = 2;

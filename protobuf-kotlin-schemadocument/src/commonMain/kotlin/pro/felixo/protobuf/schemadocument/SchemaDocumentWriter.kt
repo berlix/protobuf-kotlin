@@ -1,6 +1,7 @@
 package pro.felixo.protobuf.schemadocument
 
 import pro.felixo.protobuf.EnumValue
+import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.Identifier
 
@@ -100,7 +101,7 @@ class SchemaDocumentWriter(
         if (intRange.first == intRange.last)
             "${intRange.first}"
         else
-            "${intRange.first} to ${intRange.last}"
+            "${intRange.first} to ${if (intRange.last >= FieldNumber.MAX) "max" else intRange.last}"
 
     private fun rulePrefix(rule: FieldRule): String = when(rule) {
         FieldRule.Singular -> ""
