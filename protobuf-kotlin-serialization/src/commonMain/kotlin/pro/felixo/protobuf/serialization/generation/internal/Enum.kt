@@ -12,7 +12,7 @@ import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
-fun TypeContext.enum(descriptor: SerialDescriptor): FieldEncoding.EnumReference =
+internal fun TypeContext.enum(descriptor: SerialDescriptor): FieldEncoding.EnumReference =
     putOrGetEnum(descriptor) {
         val values = (0 until descriptor.elementsCount).map { index ->
             val annotations = descriptor.getElementAnnotations(index)

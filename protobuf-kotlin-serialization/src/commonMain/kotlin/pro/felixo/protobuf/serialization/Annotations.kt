@@ -14,12 +14,12 @@ import kotlinx.serialization.SerialInfo
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS)
 @OptIn(ExperimentalSerializationApi::class)
-annotation class ProtoNumber(val number: Int)
+public annotation class ProtoNumber(val number: Int)
 
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 @OptIn(ExperimentalSerializationApi::class)
-annotation class ProtoListItem(
+public annotation class ProtoListItem(
     val integerType: IntegerType = IntegerType.Default,
     val messageName: String = "",
     val fieldName: String = "value",
@@ -30,7 +30,7 @@ annotation class ProtoListItem(
 @Target(AnnotationTarget.PROPERTY)
 @OptIn(ExperimentalSerializationApi::class)
 @Suppress("LongParameterList")
-annotation class ProtoMapEntry(
+public annotation class ProtoMapEntry(
     val messageName: String = "",
     val keyName: String = "key",
     val keyNumber: Int = 1,
@@ -49,14 +49,14 @@ annotation class ProtoMapEntry(
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 @OptIn(ExperimentalSerializationApi::class)
-annotation class ProtoDefaultEnumValue
+public annotation class ProtoDefaultEnumValue
 
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY)
 @OptIn(ExperimentalSerializationApi::class)
-annotation class ProtoIntegerType(val type: IntegerType)
+public annotation class ProtoIntegerType(val type: IntegerType)
 
-enum class IntegerType {
+public enum class IntegerType {
     /**
      * Uses variable-length encoding. Inefficient for encoding negative numbers – if your field is likely to have
      * negative values, use [Signed] instead.

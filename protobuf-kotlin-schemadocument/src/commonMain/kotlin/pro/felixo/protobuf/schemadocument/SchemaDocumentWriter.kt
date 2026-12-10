@@ -8,13 +8,13 @@ import pro.felixo.protobuf.Identifier
 /**
  * Converts [SchemaDocument]s to .proto syntax, in the "proto3" syntax.
  */
-class SchemaDocumentWriter(
+public class SchemaDocumentWriter(
     private val out: StringBuilder,
     private val indentSpaces: Int = 2
 ) {
     private var currentIndent = 0
 
-    fun write(schema: SchemaDocument) {
+    public fun write(schema: SchemaDocument) {
         line("""syntax = "proto3";""")
         line()
         schema.types.forEach {
@@ -23,7 +23,7 @@ class SchemaDocumentWriter(
         }
     }
 
-    fun write(type: Type) {
+    public fun write(type: Type) {
         when (type) {
             is Message -> writeMessage(type)
             is Enum -> writeEnum(type)

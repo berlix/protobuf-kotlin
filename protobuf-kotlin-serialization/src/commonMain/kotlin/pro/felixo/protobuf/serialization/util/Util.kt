@@ -5,7 +5,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 
 private val polymorphicNamePattern = Regex("""^kotlinx\.serialization\.Polymorphic<(.*)>\??""")
 
-fun simpleTypeName(descriptor: SerialDescriptor): String =
+internal fun simpleTypeName(descriptor: SerialDescriptor): String =
     fullTypeName(descriptor).substringAfterLast('.')
 
 @OptIn(ExperimentalSerializationApi::class)
@@ -14,12 +14,12 @@ private fun fullTypeName(descriptor: SerialDescriptor): String =
         ?: descriptor.serialName).removeSuffix("?")
 
 @Suppress("UNCHECKED_CAST")
-inline fun <reified T : Any> List<*>.castItems(): List<T> {
+internal inline fun <reified T : Any> List<*>.castItems(): List<T> {
     require(all { it is T })
     return this as List<T>
 }
 
-fun <T, C : Iterable<T>> C.requireNoDuplicates(message: (duplicate: T) -> String): C {
+internal fun <T, C : Iterable<T>> C.requireNoDuplicates(message: (duplicate: T) -> String): C {
     val seen = mutableSetOf<T>()
     forEach {
         require(seen.add(it)) { message(it) }
@@ -27,4 +27,4 @@ fun <T, C : Iterable<T>> C.requireNoDuplicates(message: (duplicate: T) -> String
     return this
 }
 
-inline fun <T> Boolean.then(value: () -> T): T? = if (this) value() else null
+internal inline fun <T> Boolean.then(value: () -> T): T? = if (this) value() else null

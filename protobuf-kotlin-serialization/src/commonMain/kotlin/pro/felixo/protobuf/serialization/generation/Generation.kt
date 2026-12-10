@@ -24,12 +24,12 @@ import kotlin.reflect.KType
  *   omitted. This can be useful for compatibility with Protobuf 2 consumers. Note that this only applies to
  *   singular fields: values for optional and repeatable fields are always encoded.
  */
-fun encodingSchema(
+public fun encodingSchema(
     descriptors: List<SerialDescriptor> = emptyList(),
     typesFromSerializersModule: List<KType> = emptyList(),
     serializersModule: SerializersModule = EmptySerializersModule(),
     encodeZeroValues: Boolean = false
-) = with (TypeContext(serializersModule, encodeZeroValues)) {
+): EncodingSchema = with (TypeContext(serializersModule, encodeZeroValues)) {
     descriptors.forEach { namedType(it) }
 
     typesFromSerializersModule.forEach { type ->

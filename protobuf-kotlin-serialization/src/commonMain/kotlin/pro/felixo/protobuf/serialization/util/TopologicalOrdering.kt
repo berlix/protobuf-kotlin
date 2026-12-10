@@ -11,7 +11,7 @@ package pro.felixo.protobuf.serialization.util
  * The generic type T must have correct implementations of [equals] and [hashCode], such that they consider two nodes
  * equal if and only if they represent the same node in the graph.
  */
-fun <T : Any> reverseTopologicalOrdering(startingNodes: List<T>, targets: (T) -> List<T>): List<T> {
+internal fun <T : Any> reverseTopologicalOrdering(startingNodes: List<T>, targets: (T) -> List<T>): List<T> {
     val sorted = mutableListOf<T>()
     val visited = mutableSetOf<T>()
 
@@ -40,7 +40,7 @@ fun <T : Any> reverseTopologicalOrdering(startingNodes: List<T>, targets: (T) ->
  * The generic type T must have correct implementations of [equals] and [hashCode], such that they consider two nodes
  * equal if and only if they represent the same node in the graph.
  */
-fun <T : Any> topologicalIndex(startingNodes: List<T>, targets: (T) -> List<T>): Map<T, Int> {
+internal fun <T : Any> topologicalIndex(startingNodes: List<T>, targets: (T) -> List<T>): Map<T, Int> {
     val reverse = reverseTopologicalOrdering(startingNodes, targets)
     return reverse.mapIndexed { index, node -> node to reverse.size - 1 - index }.toMap()
 }

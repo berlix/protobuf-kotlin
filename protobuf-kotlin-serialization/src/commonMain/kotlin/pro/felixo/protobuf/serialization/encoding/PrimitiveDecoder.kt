@@ -8,7 +8,7 @@ import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.wire.WireValue
 
 @OptIn(ExperimentalSerializationApi::class)
-class PrimitiveDecoder(
+internal class PrimitiveDecoder(
     override val serializersModule: SerializersModule,
     private val values: List<WireValue>,
     private val type: FieldEncoding?

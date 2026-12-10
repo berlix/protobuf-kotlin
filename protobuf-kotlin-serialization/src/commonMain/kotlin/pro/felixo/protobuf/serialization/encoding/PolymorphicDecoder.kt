@@ -11,7 +11,7 @@ import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.decodeMessage
 
-class PolymorphicDecoder(
+internal class PolymorphicDecoder(
     override val serializersModule: SerializersModule,
     fieldByDescriptor: Map<FieldNumber, Pair<SerialDescriptor, Field>>,
     wireValues: List<WireValue>

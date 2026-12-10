@@ -12,7 +12,7 @@ import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeValue
 
 @OptIn(ExperimentalSerializationApi::class)
-class PrimitiveEncoder(
+internal class PrimitiveEncoder(
     override val serializersModule: SerializersModule,
     private val output: WireBuffer,
     private val encoding: FieldEncoding,

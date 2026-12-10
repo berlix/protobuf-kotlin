@@ -8,7 +8,7 @@ import pro.felixo.protobuf.serialization.encoding.MessageDecoder
 import pro.felixo.protobuf.serialization.encoding.MessageEncoder
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
-fun TypeContext.messageOfObject(descriptor: SerialDescriptor): FieldEncoding.MessageReference =
+internal fun TypeContext.messageOfObject(descriptor: SerialDescriptor): FieldEncoding.MessageReference =
     putOrGetMessage(descriptor) {
         Message(
             Identifier(simpleTypeName(descriptor)),

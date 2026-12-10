@@ -4,15 +4,13 @@ package pro.felixo.protobuf.wire
 
 import pro.felixo.protobuf.FieldNumber
 
-val EMPTY_LEN = WireValue.Len(WireBuffer(ByteArray(0)))
+public fun Int.encodeSInt32(): Int = (this shl 1) xor (this shr 31)
+public fun Int.decodeSInt32(): Int = (this ushr 1) xor -(this and 1)
 
-fun Int.encodeSInt32(): Int = (this shl 1) xor (this shr 31)
-fun Int.decodeSInt32(): Int = (this ushr 1) xor -(this and 1)
+public fun Long.encodeSInt64(): Long = (this shl 1) xor (this shr 63)
+public fun Long.decodeSInt64(): Long = (this ushr 1) xor -(this and 1)
 
-fun Long.encodeSInt64(): Long = (this shl 1) xor (this shr 63)
-fun Long.decodeSInt64(): Long = (this ushr 1) xor -(this and 1)
-
-fun WireBuffer.decodeMessage(onValue: (FieldNumber, WireValue) -> Unit) {
+public fun WireBuffer.decodeMessage(onValue: (FieldNumber, WireValue) -> Unit) {
     while (remaining > 0) {
         val tag = Tag(readVarIntAsInt())
         when (tag.wireType) {
@@ -25,7 +23,7 @@ fun WireBuffer.decodeMessage(onValue: (FieldNumber, WireValue) -> Unit) {
     }
 }
 
-fun WireBuffer.decodeValue(wireType: WireType): WireValue? = if (remaining == 0)
+public fun WireBuffer.decodeValue(wireType: WireType): WireValue? = if (remaining == 0)
     null
 else when (wireType) {
     WireType.VarInt -> WireValue.VarInt(readVarIntAsLong())
@@ -35,12 +33,12 @@ else when (wireType) {
     WireType.SGroup, WireType.EGroup -> throw IllegalArgumentException("Cannot decode SGroup or EGroup as a value")
 }
 
-fun WireBuffer.encodeField(tag: Tag, value: WireValue) {
+public fun WireBuffer.encodeField(tag: Tag, value: WireValue) {
     writeTag(tag)
     encodeValue(value)
 }
 
-fun WireBuffer.encodeValue(value: WireValue) {
+public fun WireBuffer.encodeValue(value: WireValue) {
     when (value) {
         is WireValue.VarInt -> writeVarInt(value.value)
         is WireValue.Fixed64 -> writeFixed64(value.value)

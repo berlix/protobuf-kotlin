@@ -9,7 +9,7 @@ import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.decodeMessage
 
-class SyntheticDecoder(
+internal class SyntheticDecoder(
     override val serializersModule: SerializersModule,
     wireValues: List<WireValue>,
     private val field: Field

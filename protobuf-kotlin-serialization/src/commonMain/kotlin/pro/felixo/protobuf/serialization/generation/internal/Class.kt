@@ -13,7 +13,7 @@ import pro.felixo.protobuf.serialization.encoding.MessageEncoder
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
-fun TypeContext.messageOfClass(descriptor: SerialDescriptor): FieldEncoding.MessageReference =
+internal fun TypeContext.messageOfClass(descriptor: SerialDescriptor): FieldEncoding.MessageReference =
     putOrGetMessage(descriptor) {
         typeContext {
             val numbers = (0 until descriptor.elementsCount).map {

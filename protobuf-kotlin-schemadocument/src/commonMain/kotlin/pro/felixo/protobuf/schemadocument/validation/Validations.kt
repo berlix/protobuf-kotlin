@@ -19,12 +19,12 @@ private val IDENTIFIER_REGEX = Regex("""[a-zA-Z_][a-zA-Z\d_]*""")
 /**
  * Validates a [SchemaDocument] and returns the result as a [ValidationResult].
  */
-fun validate(schema: SchemaDocument): ValidationResult = rootValidationScope(schema) {
+public fun validate(schema: SchemaDocument): ValidationResult = rootValidationScope(schema) {
     validateNoDuplicates(schema.types, { it.name }) { ValidationError.DuplicateTypeName(this, it.name) } +
     schema.types.map { validate(it) }
 }
 
-fun ValidationScope.validate(type: Type): ValidationResult = validationScope(type) {
+internal fun ValidationScope.validate(type: Type): ValidationResult = validationScope(type) {
     validate(type.name) + when (type) {
         is Message -> validate(type)
         is Enum -> validate(type)
@@ -64,7 +64,7 @@ private fun ValidationScope.validate(message: Message): ValidationResult {
         validateReservationsRespected()
 }
 
-fun ValidationScope.validate(member: Member): ValidationResult = validationScope(member) {
+internal fun ValidationScope.validate(member: Member): ValidationResult = validationScope(member) {
     validate(member.name) + when (member) {
         is Field -> validate(member)
         is OneOf -> validate(member)
@@ -129,13 +129,13 @@ private fun ValidationScope.validate(enum: Enum) : ValidationResult {
         validateReservationsRespected()
 }
 
-fun ValidationScope.validate(enumValue: EnumValue) = validate(enumValue.name)
+internal fun ValidationScope.validate(enumValue: EnumValue) = validate(enumValue.name)
 
-fun ValidationScope.validate(fieldNumber: FieldNumber) = validate(
+internal fun ValidationScope.validate(fieldNumber: FieldNumber) = validate(
     fieldNumber.value in FieldNumber.MIN until FieldNumber.RESERVED_RANGE_START ||
     fieldNumber.value in FieldNumber.RESERVED_RANGE_END..FieldNumber.MAX
 ) { ValidationError.InvalidFieldNumber(this, fieldNumber) }
 
-fun ValidationScope.validate(identifier: Identifier) = validate(
+internal fun ValidationScope.validate(identifier: Identifier) = validate(
     IDENTIFIER_REGEX.matches(identifier.value)
 ) { ValidationError.InvalidIdentifier(this, identifier) }

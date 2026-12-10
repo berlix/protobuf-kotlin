@@ -5,7 +5,7 @@ package pro.felixo.protobuf.protoscope
  * [Token].
  */
 @Suppress("MagicNumber")
-enum class TokenType(val regex: Regex, val getToken: (groupValues: List<String>) -> Token? = { null }) {
+internal enum class TokenType(val regex: Regex, val getToken: (groupValues: List<String>) -> Token? = { null }) {
     Whitespace(Regex("""\s+""")),
     Comment(Regex("""#.*?(?:\r\n?|\n|$)""")),
     OpenBrace(Regex("""\{"""), { Token.OpenBrace }),

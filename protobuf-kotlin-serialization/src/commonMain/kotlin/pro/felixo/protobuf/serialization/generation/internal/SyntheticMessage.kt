@@ -5,7 +5,7 @@ import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.serialization.Message
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 
-fun TypeContext.syntheticMessage(
+internal fun TypeContext.syntheticMessage(
     syntheticMessageName: Identifier,
     field: TypeContext.() -> Field
 ): FieldEncoding.MessageReference = putOrGetMessage(name = syntheticMessageName.value) {

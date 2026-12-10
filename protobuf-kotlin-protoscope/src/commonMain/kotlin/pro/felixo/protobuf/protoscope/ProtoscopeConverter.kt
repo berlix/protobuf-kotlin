@@ -9,7 +9,9 @@ import pro.felixo.protobuf.wire.encodeSInt64
 /**
  * Converts Protoscope code to its binary representation. Note that the reverse is not currently supported.
  */
-class ProtoscopeConverter(private val tokenizer: ProtoscopeTokenizer = ProtoscopeTokenizer()) {
+public class ProtoscopeConverter internal constructor(private val tokenizer: ProtoscopeTokenizer) {
+    public constructor() : this(ProtoscopeTokenizer())
+
     private var currentLongForm: Token.LongForm? = null
 
     /**
@@ -17,7 +19,7 @@ class ProtoscopeConverter(private val tokenizer: ProtoscopeTokenizer = Protoscop
      *
      * Maintains internal state in this instance of [ProtoscopeConverter] and must therefore not be used concurrently.
      */
-    fun convert(protoscope: String): ByteArray {
+    public fun convert(protoscope: String): ByteArray {
         currentLongForm = null
         val result = convertBlock(PeekableIterator(tokenizer.tokenize(protoscope).iterator()), expectCloseBrace = false)
         check(currentLongForm == null) { "Unmatched long-form token encountered at end of input." }

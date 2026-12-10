@@ -12,7 +12,7 @@ import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.decodeMessage
 
-class MessageDecoder(
+internal class MessageDecoder(
     override val serializersModule: SerializersModule,
     private val fieldByElementIndex: List<Field>,
     wireValues: List<WireValue>

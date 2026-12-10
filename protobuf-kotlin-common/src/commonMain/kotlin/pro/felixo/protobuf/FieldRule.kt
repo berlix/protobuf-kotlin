@@ -10,7 +10,7 @@ package pro.felixo.protobuf
  * Note that the 'map' field rule, which is merely a shorthand for a repeated field whose type is a message representing
  * a key-value pair, is not currently supported.
  */
-enum class FieldRule {
+public enum class FieldRule {
     Singular,
     Optional,
     Repeated

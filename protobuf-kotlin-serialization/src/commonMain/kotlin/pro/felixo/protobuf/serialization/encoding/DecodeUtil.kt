@@ -2,7 +2,7 @@ package pro.felixo.protobuf.serialization.encoding
 
 import pro.felixo.protobuf.wire.WireValue
 
-fun <TField : FieldEncoding.Scalar<TDecoded>, TDecoded: Any> decodeLast(
+internal fun <TField : FieldEncoding.Scalar<TDecoded>, TDecoded: Any> decodeLast(
     wireValues: List<WireValue>?,
     type: TField
 ): TDecoded? {

@@ -12,7 +12,7 @@ import pro.felixo.protobuf.wire.WireType
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeField
 
-class ByteArrayEncoder(
+internal class ByteArrayEncoder(
     override val serializersModule: SerializersModule,
     private val output: WireBuffer,
     private val fieldNumber: FieldNumber,

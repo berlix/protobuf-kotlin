@@ -9,7 +9,7 @@ import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.wire.WireValue
 
-class MapDecoder(
+internal class MapDecoder(
     override val serializersModule: SerializersModule,
     private val keyField: Field,
     private val valueField: Field,

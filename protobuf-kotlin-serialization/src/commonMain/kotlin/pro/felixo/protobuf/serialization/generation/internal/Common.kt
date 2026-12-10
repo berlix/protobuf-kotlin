@@ -15,7 +15,7 @@ import pro.felixo.protobuf.Identifier
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 
-fun TypeContext.namedType(descriptor: SerialDescriptor): FieldEncoding.Reference<*> = when (descriptor.kind) {
+internal fun TypeContext.namedType(descriptor: SerialDescriptor): FieldEncoding.Reference<*> = when (descriptor.kind) {
     PolymorphicKind.OPEN -> messageOfOpenPolymorphicClass(descriptor)
     PolymorphicKind.SEALED -> messageOfSealedPolymorphicClass(descriptor)
     SerialKind.CONTEXTUAL -> namedType(
@@ -30,7 +30,7 @@ fun TypeContext.namedType(descriptor: SerialDescriptor): FieldEncoding.Reference
     is PrimitiveKind -> error("Cannot create named type for PrimitiveKind.* (${descriptor.serialName})")
 }
 
-fun TypeContext.field(
+internal fun TypeContext.field(
     name: Identifier,
     number: FieldNumber,
     annotations: List<Annotation>,

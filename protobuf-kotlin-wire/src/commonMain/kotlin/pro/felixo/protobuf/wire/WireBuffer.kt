@@ -6,7 +6,7 @@ package pro.felixo.protobuf.wire
  * buffer.
  */
 @Suppress("MagicNumber")
-class WireBuffer(
+public class WireBuffer(
     initialBytes: ByteArray? = null,
     offset: Int = 0,
     initialLength: Int = initialBytes?.let { it.size - offset } ?: 0
@@ -37,20 +37,20 @@ class WireBuffer(
         }
     }
 
-    val remaining: Int get() = end - position
+    public val remaining: Int get() = end - position
 
-    val length: Int get() = end - start
+    public val length: Int get() = end - start
 
     /**
      * Returns the raw varint: does not perform zigzag decoding. If the varint is longer than 32 bits (which is the
      * case for negative int32 values, which protobuf sign-extends to 64 bits), only the lower 32 bits are returned.
      */
-    fun readVarIntAsInt(): Int = readVarIntAsLong().toInt()
+    public fun readVarIntAsInt(): Int = readVarIntAsLong().toInt()
 
     /**
      * Returns the raw varint: does not perform zigzag decoding.
      */
-    fun readVarIntAsLong(): Long {
+    public fun readVarIntAsLong(): Long {
         var result = 0L
         var shift = 0
         while (shift < 64) {
@@ -63,10 +63,10 @@ class WireBuffer(
         throw IllegalArgumentException("Malformed varint: longer than $MAX_VARINT_BYTES bytes")
     }
 
-    fun readFixed32(): Int =
+    public fun readFixed32(): Int =
         readByteAsInt() or (readByteAsInt() shl 8) or (readByteAsInt() shl 16) or (readByteAsInt() shl 24)
 
-    fun readFixed64(): Long =
+    public fun readFixed64(): Long =
         readByteAsLong() or (readByteAsLong() shl 8) or (readByteAsLong() shl 16) or
                 (readByteAsLong() shl 24) or (readByteAsLong() shl 32) or (readByteAsLong() shl 40) or
                 (readByteAsLong() shl 48) or (readByteAsLong() shl 56)
@@ -75,7 +75,7 @@ class WireBuffer(
      * Reads a varint length followed by that many bytes, which are returned as a new [WireBuffer]. The returned buffer
      * shares memory with this buffer; writing to it causes it to copy its contents first.
      */
-    fun readLengthDelimited(): WireBuffer {
+    public fun readLengthDelimited(): WireBuffer {
         val length = readVarIntAsLong()
         require(length >= 0) { "Length must be non-negative, but was $length" }
         require(length <= remaining) { "Length ($length) exceeds remaining bytes in buffer ($remaining)" }
@@ -85,7 +85,7 @@ class WireBuffer(
         return ret
     }
 
-    fun readBytes(): ByteArray {
+    public fun readBytes(): ByteArray {
         val ret = bytes.copyOfRange(position, end)
         position = end
         return ret
@@ -114,15 +114,15 @@ class WireBuffer(
         start = 0
     }
 
-    fun getBytes(): ByteArray = bytes.copyOfRange(start, end)
+    public fun getBytes(): ByteArray = bytes.copyOfRange(start, end)
 
-    fun writeFixed32(value: Int) {
+    public fun writeFixed32(value: Int) {
         ensureCapacity(4)
         for (i in 0..3)
             bytes[end++] = (value shr i * 8).toByte()
     }
 
-    fun writeFixed64(value: Long) {
+    public fun writeFixed64(value: Long) {
         ensureCapacity(8)
         for (i in 0..7)
             bytes[end++] = (value shr i * 8).toByte()
@@ -134,7 +134,7 @@ class WireBuffer(
      *
      * [extraBytes] pads the varint with that many additional bytes (non-minimal encoding).
      */
-    fun writeVarInt(value: Int, extraBytes: Int = 0) = writeVarInt(value.toLong(), extraBytes)
+    public fun writeVarInt(value: Int, extraBytes: Int = 0): Unit = writeVarInt(value.toLong(), extraBytes)
 
     /**
      * Writes [tag] as an unsigned 32-bit varint, as tags are always non-negative on the wire, even if [Tag.value] is
@@ -142,9 +142,9 @@ class WireBuffer(
      *
      * [extraBytes] pads the varint with that many additional bytes (non-minimal encoding).
      */
-    fun writeTag(tag: Tag, extraBytes: Int = 0) = writeVarInt(tag.value.toUInt().toLong(), extraBytes)
+    public fun writeTag(tag: Tag, extraBytes: Int = 0): Unit = writeVarInt(tag.value.toUInt().toLong(), extraBytes)
 
-    fun writeVarInt(value: Long, extraBytes: Int = 0) {
+    public fun writeVarInt(value: Long, extraBytes: Int = 0) {
         val varIntLength = (63 - value.countLeadingZeroBits()) / 7 + extraBytes
         ensureCapacity(varIntLength + 1)
         var current: Long = value
@@ -156,12 +156,12 @@ class WireBuffer(
         end += varIntLength + 1
     }
 
-    fun writeByte(value: Byte) {
+    public fun writeByte(value: Byte) {
         ensureCapacity(1)
         bytes[end++] = value
     }
 
-    fun write(value: ByteArray) {
+    public fun write(value: ByteArray) {
         ensureCapacity(value.size)
         value.copyInto(bytes, end)
         end += value.size
@@ -170,7 +170,7 @@ class WireBuffer(
     /**
      * Appends the remaining (unread) bytes of [value] to this buffer and marks them as read in [value].
      */
-    fun writeAndConsume(value: WireBuffer) {
+    public fun writeAndConsume(value: WireBuffer) {
         val inputSize = value.remaining
         ensureCapacity(inputSize)
         value.bytes.copyInto(bytes, end, value.position, value.end)
@@ -178,7 +178,7 @@ class WireBuffer(
         end += inputSize
     }
 
-    companion object {
+    public companion object {
         private const val DEFAULT_INITIAL_BUFFER_SIZE = 32
         private const val MAX_VARINT_BYTES = 10
     }

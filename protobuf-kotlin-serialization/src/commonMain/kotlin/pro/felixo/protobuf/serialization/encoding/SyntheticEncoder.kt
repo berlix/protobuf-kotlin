@@ -14,7 +14,7 @@ import pro.felixo.protobuf.wire.WireType
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeValue
 
-class SyntheticEncoder(
+internal class SyntheticEncoder(
     override val serializersModule: SerializersModule,
     private val output: WireBuffer,
     private val field: Field,

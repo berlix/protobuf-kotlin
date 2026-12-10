@@ -14,7 +14,7 @@ import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.wire.WireBuffer
 import pro.felixo.protobuf.wire.WireValue
 
-fun SerialDescriptor.isCompatibleWith(other: SerialDescriptor): Boolean =
+internal fun SerialDescriptor.isCompatibleWith(other: SerialDescriptor): Boolean =
     other === this || (
         kind == other.kind &&
             elementsCount == other.elementsCount &&
@@ -25,7 +25,7 @@ fun SerialDescriptor.isCompatibleWith(other: SerialDescriptor): Boolean =
             }
         )
 
-val SerialDescriptor.actual: SerialDescriptor
+internal val SerialDescriptor.actual: SerialDescriptor
     get() = actual(false)
 
 private fun SerialDescriptor.actual(parentNullable: Boolean): SerialDescriptor =
@@ -36,7 +36,7 @@ private fun SerialDescriptor.actual(parentNullable: Boolean): SerialDescriptor =
     else
         this
 
-fun TypeContext.fieldEncoder(
+internal fun TypeContext.fieldEncoder(
     type: FieldEncoding,
     number: FieldNumber,
     encodeZeroValue: Boolean
@@ -44,20 +44,20 @@ fun TypeContext.fieldEncoder(
     type.encoder(serializersModule, number, it, encodeZeroValue || encodeZeroValues)
 }
 
-fun TypeContext.fieldDecoder(type: FieldEncoding): (List<WireValue>) -> Decoder = {
+internal fun TypeContext.fieldDecoder(type: FieldEncoding): (List<WireValue>) -> Decoder = {
     type.decoder(serializersModule, it)
 }
 
 /**
  * The number given by a [ProtoNumber] annotation among these annotations, if any.
  */
-fun List<Annotation>.protoNumber(): Int? = filterIsInstance<ProtoNumber>().firstOrNull()?.number
+internal fun List<Annotation>.protoNumber(): Int? = filterIsInstance<ProtoNumber>().firstOrNull()?.number
 
 /**
  * Returns the field number given by a [ProtoNumber] annotation among [annotations], which is required to be present
  * and valid. [element] describes the annotated element in error messages.
  */
-fun requireFieldNumber(annotations: List<Annotation>, element: () -> String): Int {
+internal fun requireFieldNumber(annotations: List<Annotation>, element: () -> String): Int {
     val number = requireNotNull(annotations.protoNumber()) {
         "${element()} has no @ProtoNumber annotation. Proto numbers must be specified explicitly."
     }

@@ -17,13 +17,13 @@ import pro.felixo.protobuf.serialization.encoding.PolymorphicEncoder
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
-fun TypeContext.messageOfOpenPolymorphicClass(descriptor: SerialDescriptor) =
+internal fun TypeContext.messageOfOpenPolymorphicClass(descriptor: SerialDescriptor) =
     messageOfPolymorphicClass(
         descriptor,
         serializersModule.getPolymorphicDescriptors(descriptor).sortedBy { it.serialName }
     )
 
-fun TypeContext.messageOfSealedPolymorphicClass(descriptor: SerialDescriptor) =
+internal fun TypeContext.messageOfSealedPolymorphicClass(descriptor: SerialDescriptor) =
     messageOfPolymorphicClass(descriptor, descriptor.elementDescriptors.drop(1).first().elementDescriptors)
 
 private fun TypeContext.messageOfPolymorphicClass(

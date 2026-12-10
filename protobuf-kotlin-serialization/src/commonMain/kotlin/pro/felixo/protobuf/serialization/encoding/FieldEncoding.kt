@@ -18,7 +18,7 @@ import pro.felixo.protobuf.wire.decodeSInt64
 import pro.felixo.protobuf.wire.encodeSInt32
 import pro.felixo.protobuf.wire.encodeSInt64
 
-sealed class FieldEncoding {
+internal sealed class FieldEncoding {
     abstract val isPackable: Boolean
     abstract val wireType: WireType
 
@@ -336,4 +336,4 @@ sealed class FieldEncoding {
     }
 }
 
-val FieldEncoding.isUnsigned get() = this is FieldEncoding.UInt32 || this is FieldEncoding.UInt64
+internal val FieldEncoding.isUnsigned get() = this is FieldEncoding.UInt32 || this is FieldEncoding.UInt64

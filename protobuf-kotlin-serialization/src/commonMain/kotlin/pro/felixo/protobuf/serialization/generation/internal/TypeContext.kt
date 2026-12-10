@@ -8,7 +8,7 @@ import pro.felixo.protobuf.serialization.Type
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
-class TypeContext(
+internal class TypeContext(
     val serializersModule: SerializersModule,
     val encodeZeroValues: Boolean,
     rootTypeContext: TypeContext? = null
@@ -59,5 +59,5 @@ class TypeContext(
     }
 }
 
-fun <T> TypeContext.typeContext(block: TypeContext.() -> T): T =
+internal fun <T> TypeContext.typeContext(block: TypeContext.() -> T): T =
     TypeContext(serializersModule, encodeZeroValues, root).block()

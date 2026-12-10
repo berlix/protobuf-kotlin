@@ -9,7 +9,7 @@ import kotlin.jvm.JvmInline
  * This class does not perform validation of identifiers.
  */
 @JvmInline
-value class Identifier(val value: String) : Comparable<Identifier> {
+public value class Identifier(public val value: String) : Comparable<Identifier> {
     override fun compareTo(other: Identifier): Int = value.compareTo(other.value)
-    override fun toString() = value
+    override fun toString(): String = value
 }

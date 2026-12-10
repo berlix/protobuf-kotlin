@@ -6,7 +6,7 @@ import pro.felixo.protobuf.schemadocument.SchemaElement
  * The result of validating a [SchemaElement]. An absence of errors indicates that the element is valid, in which
  * case [isValid] will be `true`.
  */
-data class ValidationResult(
+public data class ValidationResult(
     val errors: List<ValidationError>
 ) {
     val isValid: Boolean get() = errors.isEmpty()
@@ -16,10 +16,10 @@ data class ValidationResult(
     else
         errors.joinToString("\n")
 
-    operator fun plus(other: ValidationResult) = ValidationResult(errors + other.errors)
-    operator fun plus(other: List<ValidationResult>) = ValidationResult(errors + other.flatMap { it.errors })
+    internal operator fun plus(other: ValidationResult) = ValidationResult(errors + other.errors)
+    internal operator fun plus(other: List<ValidationResult>) = ValidationResult(errors + other.flatMap { it.errors })
 
-    companion object {
-        val OK = ValidationResult(emptyList())
+    public companion object {
+        public val OK: ValidationResult = ValidationResult(emptyList())
     }
 }

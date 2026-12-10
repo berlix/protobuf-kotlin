@@ -16,7 +16,7 @@ import pro.felixo.protobuf.serialization.encoding.MapEncoder
 import pro.felixo.protobuf.serialization.encoding.SyntheticDecoder
 import pro.felixo.protobuf.serialization.encoding.SyntheticEncoder
 
-fun TypeContext.optionalMapField(
+internal fun TypeContext.optionalMapField(
     name: Identifier,
     annotations: List<Annotation>,
     descriptor: SerialDescriptor,
@@ -36,7 +36,7 @@ fun TypeContext.optionalMapField(
     )
 }
 
-fun TypeContext.mapField(
+internal fun TypeContext.mapField(
     name: Identifier,
     number: FieldNumber,
     annotations: List<Annotation>,

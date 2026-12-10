@@ -23,9 +23,9 @@ import pro.felixo.protobuf.wire.WireValue
  * A [BinaryFormat] for encoding and decoding protobuf messages. Applications should obtain instances of this class
  * using the [encodingSchema] function.
  */
-class EncodingSchema(
+public class EncodingSchema internal constructor(
     override val serializersModule: SerializersModule,
-    val types: Map<String, Type>
+    internal val types: Map<String, Type>
 ) : BinaryFormat {
 
     override fun <T> encodeToByteArray(serializer: SerializationStrategy<T>, value: T): ByteArray {
@@ -45,11 +45,11 @@ class EncodingSchema(
     }
 }
 
-sealed class Type {
+internal sealed class Type {
     abstract val name: Identifier
 }
 
-class Message(
+internal class Message(
     override val name: Identifier,
     val members: List<Member> = emptyList(),
     val nestedTypes: List<Type> = emptyList(),
@@ -60,11 +60,11 @@ class Message(
         members.filterIsInstance<Field>() + members.filterIsInstance<OneOf>().flatMap { it.fields }
 }
 
-sealed interface Member {
+internal sealed interface Member {
     val name: Identifier
 }
 
-class Field(
+internal class Field(
     override val name: Identifier,
     val encoding: FieldEncoding,
     val number: FieldNumber,
@@ -73,12 +73,12 @@ class Field(
     val decoder: ((List<WireValue>) -> Decoder)
 ) : Member
 
-class OneOf(
+internal class OneOf(
     override val name: Identifier,
     val fields: List<Field>
 ) : Member
 
-class Enum(
+internal class Enum(
     override val name: Identifier,
     val values: List<EnumValue>
 ) : Type() {

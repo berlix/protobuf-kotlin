@@ -23,7 +23,7 @@ import pro.felixo.protobuf.serialization.encoding.SyntheticEncoder
 import pro.felixo.protobuf.wire.WireBuffer
 import pro.felixo.protobuf.wire.WireValue
 
-fun TypeContext.optionalListField(
+internal fun TypeContext.optionalListField(
     descriptor: SerialDescriptor,
     name: Identifier,
     number: FieldNumber,
@@ -42,7 +42,7 @@ fun TypeContext.optionalListField(
     )
 }
 
-fun TypeContext.listField(
+internal fun TypeContext.listField(
     name: Identifier,
     number: FieldNumber,
     descriptor: SerialDescriptor,

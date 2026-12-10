@@ -9,7 +9,7 @@ import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.decodeValue
 
-class ListDecoder(
+internal class ListDecoder(
     override val serializersModule: SerializersModule,
     private val elementType: FieldEncoding,
     private val input: List<WireValue>,

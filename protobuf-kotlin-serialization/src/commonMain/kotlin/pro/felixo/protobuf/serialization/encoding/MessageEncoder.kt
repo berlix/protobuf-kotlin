@@ -14,7 +14,7 @@ import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeField
 
 @OptIn(ExperimentalSerializationApi::class)
-class MessageEncoder(
+internal class MessageEncoder(
     override val serializersModule: SerializersModule,
     private val fieldByElementIndex: List<Field>,
     private val fieldNumber: FieldNumber?,

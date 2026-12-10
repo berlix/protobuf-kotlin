@@ -7,7 +7,7 @@ import kotlinx.serialization.encoding.CompositeEncoder
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
-abstract class HybridEncoder : Encoder, CompositeEncoder {
+internal abstract class HybridEncoder : Encoder, CompositeEncoder {
     override fun beginStructure(descriptor: SerialDescriptor): CompositeEncoder = this
     override fun encodeInline(descriptor: SerialDescriptor): Encoder = this
 
@@ -25,7 +25,7 @@ abstract class HybridEncoder : Encoder, CompositeEncoder {
     override fun encodeString(value: String) = error("HybridEncoder does not support encodeString")
 }
 
-abstract class HybridDecoder : Decoder, CompositeDecoder {
+internal abstract class HybridDecoder : Decoder, CompositeDecoder {
     override fun beginStructure(descriptor: SerialDescriptor): CompositeDecoder = this
     override fun decodeInline(descriptor: SerialDescriptor): Decoder = this
 

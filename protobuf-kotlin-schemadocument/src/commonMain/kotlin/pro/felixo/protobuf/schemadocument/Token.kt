@@ -3,7 +3,7 @@ package pro.felixo.protobuf.schemadocument
 /**
  * Represents a token in a .proto file.
  */
-sealed class Token {
+internal sealed class Token {
     data class Identifier(override val text: String) : Token() {
         val components: List<String> = text.split('.')
         override fun toString(): String = text

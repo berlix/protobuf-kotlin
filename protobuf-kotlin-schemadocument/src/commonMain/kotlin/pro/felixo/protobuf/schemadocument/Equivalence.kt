@@ -1,9 +1,9 @@
 package pro.felixo.protobuf.schemadocument
 
-fun areEquivalent(schema1: SchemaDocument, schema2: SchemaDocument): Boolean =
+public fun areEquivalent(schema1: SchemaDocument, schema2: SchemaDocument): Boolean =
     compareUnordered(schema1.types, schema2.types) { type1, type2 -> areEquivalent(type1, type2) }
 
-fun areEquivalent(type1: Type, type2: Type): Boolean =
+public fun areEquivalent(type1: Type, type2: Type): Boolean =
     type1.name == type2.name && when {
         type1 is Message && type2 is Message -> areEquivalent(type1, type2)
         type1 is Enum && type2 is Enum -> areEquivalent(type1, type2)
@@ -22,7 +22,7 @@ private fun areEquivalent(type1: Message, type2: Message): Boolean =
     compareUnordered(type1.reservedNames, type2.reservedNames) &&
     normalize(type1.reservedNumbers) == normalize(type2.reservedNumbers)
 
-fun areEquivalent(member1: Member, member2: Member): Boolean =
+public fun areEquivalent(member1: Member, member2: Member): Boolean =
     member1.name == member2.name && when {
         member1 is Field && member2 is Field -> areEquivalent(member1, member2)
         member1 is OneOf && member2 is OneOf -> areEquivalent(member1, member2)

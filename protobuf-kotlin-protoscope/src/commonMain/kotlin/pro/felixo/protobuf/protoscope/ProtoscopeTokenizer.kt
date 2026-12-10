@@ -5,7 +5,7 @@ import kotlin.math.min
 /**
  * Converts Protoscope code into sequences of tokens.
  */
-class ProtoscopeTokenizer {
+internal class ProtoscopeTokenizer {
     fun tokenize(input: String): Sequence<Token> = sequence {
         var position = 0
 

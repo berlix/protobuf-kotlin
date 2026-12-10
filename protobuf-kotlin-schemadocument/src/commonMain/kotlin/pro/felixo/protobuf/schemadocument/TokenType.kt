@@ -4,7 +4,7 @@ package pro.felixo.protobuf.schemadocument
  * For each .proto token type, the regex that matches it and a function that converts the regex match into a
  * [Token].
  */
-enum class TokenType(val regex: Regex, val getToken: (text: String) -> Token? = { null }) {
+internal enum class TokenType(val regex: Regex, val getToken: (text: String) -> Token? = { null }) {
     Whitespace(Regex("""\s+""")),
     SingleLineComment(Regex("""//.*?(?:\r\n?|\n|$)""")),
     MultiLineComment(Regex("""/\*(?:.|\r\n?|\n)*?\*/""")),

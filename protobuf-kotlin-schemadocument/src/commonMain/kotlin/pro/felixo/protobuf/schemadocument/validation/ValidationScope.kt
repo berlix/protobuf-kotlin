@@ -2,7 +2,7 @@ package pro.felixo.protobuf.schemadocument.validation
 
 import pro.felixo.protobuf.schemadocument.SchemaElement
 
-data class ValidationScope(
+public data class ValidationScope(
     val element: SchemaElement,
     val parent: ValidationScope?
 ) {
@@ -10,14 +10,14 @@ data class ValidationScope(
         (parent?.toString()?.let { "$it -> " } ?: "") + element.elementType + " " + element.elementName
 }
 
-fun ValidationScope.sub(element: SchemaElement) = ValidationScope(element, this)
+internal fun ValidationScope.sub(element: SchemaElement) = ValidationScope(element, this)
 
-fun <T> rootValidationScope(
+internal fun <T> rootValidationScope(
     element: SchemaElement,
     block: ValidationScope.() -> T
 ): T = ValidationScope(element, null).block()
 
-fun <T> ValidationScope.validationScope(
+internal fun <T> ValidationScope.validationScope(
     element: SchemaElement,
     block: ValidationScope.() -> T
 ): T = sub(element).block()

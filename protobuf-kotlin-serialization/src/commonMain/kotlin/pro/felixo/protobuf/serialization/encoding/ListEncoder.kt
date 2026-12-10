@@ -12,7 +12,7 @@ import pro.felixo.protobuf.wire.WireType
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeField
 
-class ListEncoder(
+internal class ListEncoder(
     override val serializersModule: SerializersModule,
     private val fieldNumber: FieldNumber,
     private val packed: Boolean,

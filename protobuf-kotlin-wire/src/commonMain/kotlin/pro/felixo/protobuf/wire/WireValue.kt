@@ -2,13 +2,13 @@ package pro.felixo.protobuf.wire
 
 import kotlin.jvm.JvmInline
 
-sealed interface WireValue {
+public sealed interface WireValue {
     @JvmInline
-    value class VarInt(val value: Long) : WireValue
+    public value class VarInt(public val value: Long) : WireValue
     @JvmInline
-    value class Fixed64(val value: Long) : WireValue
+    public value class Fixed64(public val value: Long) : WireValue
     @JvmInline
-    value class Len(val value: WireBuffer) : WireValue
+    public value class Len(public val value: WireBuffer) : WireValue
     @JvmInline
-    value class Fixed32(val value: Int) : WireValue
+    public value class Fixed32(public val value: Int) : WireValue
 }

@@ -8,7 +8,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.modules.SerializersModule
 import pro.felixo.protobuf.wire.WireValue
 
-class ByteArrayDecoder(
+internal class ByteArrayDecoder(
     override val serializersModule: SerializersModule,
     values: List<WireValue>
 ) : HybridDecoder() {

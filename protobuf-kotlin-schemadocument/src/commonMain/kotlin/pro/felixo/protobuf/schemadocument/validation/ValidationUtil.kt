@@ -1,9 +1,9 @@
 package pro.felixo.protobuf.schemadocument.validation
 
-fun <T> Iterable<T>.validateAll(validate: (T) -> ValidationResult): ValidationResult =
+internal fun <T> Iterable<T>.validateAll(validate: (T) -> ValidationResult): ValidationResult =
     ValidationResult(map(validate).flatMap { it.errors })
 
-fun <T, U> ValidationScope.validateNoDuplicates(
+internal fun <T, U> ValidationScope.validateNoDuplicates(
     items: Iterable<T>,
     transform: (T) -> U,
     error: ValidationScope.(duplicate: T) -> ValidationError
@@ -19,7 +19,10 @@ fun <T, U> ValidationScope.validateNoDuplicates(
     )
 }
 
-fun ValidationScope.validate(condition: Boolean, error: ValidationScope.() -> ValidationError): ValidationResult =
+internal fun ValidationScope.validate(
+    condition: Boolean,
+    error: ValidationScope.() -> ValidationError
+): ValidationResult =
     if (condition)
         ValidationResult.OK
     else

@@ -12,7 +12,7 @@ import pro.felixo.protobuf.serialization.util.topologicalIndex
  * Converts an [EncodingSchema] to a [SchemaDocument], which may be serialized using [SchemaDocumentWriter], validated
  * using [validate], and compared with other [SchemaDocument]s.
  */
-fun EncodingSchema.toSchemaDocument(): SchemaDocument {
+public fun EncodingSchema.toSchemaDocument(): SchemaDocument {
     val typeOrdering = topologicalIndex(types.values.sortedBy { it.name }) { typeDependencies(it) }
     return SchemaDocument(
         types.values.sortedBy { typeOrdering[it] }.map { it.toDocumentType(typeOrdering) }

@@ -13,7 +13,7 @@ import pro.felixo.protobuf.wire.WireType
 import pro.felixo.protobuf.wire.WireValue
 import pro.felixo.protobuf.wire.encodeField
 
-class MapEncoder(
+internal class MapEncoder(
     override val serializersModule: SerializersModule,
     private val fieldNumber: FieldNumber,
     private val keyField: Field,
