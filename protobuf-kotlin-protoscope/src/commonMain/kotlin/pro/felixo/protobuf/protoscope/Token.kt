@@ -32,20 +32,43 @@ sealed class Token {
         }
     }
 
-    data class StringLiteral(val text: String) : Token() {
+    /**
+     * A string literal. [bytes] holds the bytes it represents: literal characters are encoded as UTF-8, while hex
+     * (`\xNN`) and octal (`\NNN`) escape sequences each represent a single byte.
+     */
+    class StringLiteral(val bytes: ByteArray) : Token() {
+        /**
+         * The literal's [bytes] decoded as UTF-8.
+         */
+        val text: String get() = bytes.decodeToString()
+
+        override fun equals(other: Any?): Boolean = bytes.contentEquals((other as? StringLiteral)?.bytes)
+        override fun hashCode() = bytes.contentHashCode()
+        override fun toString() = "StringLiteral($text)"
+
         companion object {
-            fun of(text: String) = StringLiteral(
-                text.replace(Regex("""\\(\\|"|n|x(\d\d)|(\d{1,3}))""")) {
-                    if (it.groupValues[2].isNotEmpty())
-                        it.groupValues[2].toInt(radix = 16).toChar().toString()
-                    else if (it.groupValues[3].isNotEmpty())
-                        it.groupValues[3].toInt(radix = 8).toChar().toString()
-                    else if (it.groupValues[1] == "n")
-                        "\n"
-                    else
-                        it.groupValues[1]
+            private val escapeRegex = Regex("""\\(?:(\\)|(")|(n)|x([\da-fA-F]{2})|([0-7]{1,3}))""")
+
+            fun of(text: String): StringLiteral {
+                val out = mutableListOf<Byte>()
+                var position = 0
+                for (match in escapeRegex.findAll(text)) {
+                    out += text.substring(position, match.range.first).encodeToByteArray().asList()
+                    val (backslash, quote, newline, hex, octal) = match.destructured
+                    out += when {
+                        backslash.isNotEmpty() -> '\\'.code.toByte()
+                        quote.isNotEmpty() -> '"'.code.toByte()
+                        newline.isNotEmpty() -> '\n'.code.toByte()
+                        hex.isNotEmpty() -> hex.toInt(radix = 16).toByte()
+                        else -> octal.toInt(radix = 8).also {
+                            require(it <= UByte.MAX_VALUE.toInt()) { "Octal escape \\$octal does not fit in a byte" }
+                        }.toByte()
+                    }
+                    position = match.range.last + 1
                 }
-            )
+                out += text.substring(position).encodeToByteArray().asList()
+                return StringLiteral(out.toByteArray())
+            }
         }
     }
 

@@ -55,7 +55,7 @@ class ProtoscopeConverter(private val tokenizer: ProtoscopeTokenizer = Protoscop
                     check(currentLongForm == null) {
                         "Long-form cannot be applied to string literals - missing an open brace?"
                     }
-                    out.write(token.text.encodeToByteArray())
+                    out.write(token.bytes)
                 }
                 is Token.FloatLiteral -> {
                     check(currentLongForm == null) { "Long-form cannot be applied to floating-point numbers." }

@@ -19,7 +19,7 @@ enum class TokenType(val regex: Regex, val getToken: (groupValues: List<String>)
         { Token.Tag.of(it[2], it[4], it[5]) }
     ),
     StringLiteral(
-        Regex(""""((?:[^"\\]|\\\\|\\"|\\x\d\d|\\\d\d\d|\\n|\r\n?|\n)*)""""),
+        Regex(""""((?:[^"\\]|\\\\|\\"|\\x[\da-fA-F]{2}|\\[0-7]{1,3}|\\n|\r\n?|\n)*)""""),
         { Token.StringLiteral.of(it[1]) }
     ),
     BytesLiteral(Regex("""`(([\da-fA-F]{2})*?)`"""), { Token.BytesLiteral.of(it[1]) }),
