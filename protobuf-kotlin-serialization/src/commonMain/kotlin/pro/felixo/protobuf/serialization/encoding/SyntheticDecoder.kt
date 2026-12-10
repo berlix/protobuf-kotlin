@@ -35,7 +35,7 @@ class SyntheticDecoder(
     override fun decodeDouble(): Double = fieldDecoder.decodeDouble()
     override fun decodeEnum(enumDescriptor: SerialDescriptor): Int = fieldDecoder.decodeEnum(enumDescriptor)
     override fun decodeFloat(): Float = fieldDecoder.decodeFloat()
-    override fun decodeInline(descriptor: SerialDescriptor): Decoder = fieldDecoder.decodeInline(descriptor)
+    override fun decodeInline(descriptor: SerialDescriptor): Decoder = this
     override fun decodeInt(): Int = fieldDecoder.decodeInt()
     override fun decodeLong(): Long = fieldDecoder.decodeLong()
     override fun decodeShort(): Short = fieldDecoder.decodeShort()

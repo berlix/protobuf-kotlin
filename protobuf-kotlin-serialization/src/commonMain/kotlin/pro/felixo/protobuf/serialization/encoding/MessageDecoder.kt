@@ -69,7 +69,7 @@ class MessageDecoder(
     override fun decodeInlineElement(descriptor: SerialDescriptor, index: Int): Decoder {
         val field = fieldByElementIndex[index]
         val values = values[field.number] ?: emptyList()
-        return field.decoder(values)
+        return field.decoder(values).decodeInline(descriptor.getElementDescriptor(index))
     }
 
     override fun decodeIntElement(descriptor: SerialDescriptor, index: Int): Int {

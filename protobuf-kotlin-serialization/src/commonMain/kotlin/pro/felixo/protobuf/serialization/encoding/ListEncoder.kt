@@ -81,5 +81,6 @@ class ListEncoder(
         value: T
     ) = serializer.serialize(getElementEncoder(), value)
 
-    override fun encodeInlineElement(descriptor: SerialDescriptor, index: Int): Encoder = getElementEncoder()
+    override fun encodeInlineElement(descriptor: SerialDescriptor, index: Int): Encoder =
+        getElementEncoder().encodeInline(descriptor.getElementDescriptor(index))
 }

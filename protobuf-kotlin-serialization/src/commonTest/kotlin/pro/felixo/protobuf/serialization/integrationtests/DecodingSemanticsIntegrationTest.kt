@@ -1,5 +1,9 @@
+@file:OptIn(ExperimentalUnsignedTypes::class)
+
 package pro.felixo.protobuf.serialization.integrationtests
 
+import assertk.assertThat
+import assertk.assertions.isEqualTo
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.StringSpec
 import kotlinx.serialization.Serializable
@@ -63,6 +67,44 @@ class DecodingSemanticsIntegrationTest : StringSpec({
             verifyDecode(ClassWithListOfInt(listOf(1, 2, 3, 4)), "1: 1 1: { 2 3 } 1: 4")
             verifyDecode(ClassWithListOfInt(listOf(1, 2, 3, 4, 5)), "1: { 1 } 1: {} 1: 2 1: 3 1: { 4 5 }")
         }
+
+        "round-trips UIntArray" {
+            givenSchema(ClassWithUIntArray.serializer().descriptor)
+            val value = ClassWithUIntArray(uintArrayOf(0u, 1u, UInt.MAX_VALUE, 1234567u))
+            val decoded = schema.decodeFromByteArray(
+                ClassWithUIntArray.serializer(),
+                schema.encodeToByteArray(ClassWithUIntArray.serializer(), value)
+            )
+            assertThat(decoded.array.toList()).isEqualTo(value.array.toList())
+        }
+
+        "round-trips ULongArray" {
+            givenSchema(ClassWithULongArray.serializer().descriptor)
+            val value = ClassWithULongArray(ulongArrayOf(0u, 1u, ULong.MAX_VALUE, 1234567890123u))
+            val decoded = schema.decodeFromByteArray(
+                ClassWithULongArray.serializer(),
+                schema.encodeToByteArray(ClassWithULongArray.serializer(), value)
+            )
+            assertThat(decoded.array.toList()).isEqualTo(value.array.toList())
+        }
+
+        "round-trips UShortArray" {
+            givenSchema(ClassWithUShortArray.serializer().descriptor)
+            val value = ClassWithUShortArray(ushortArrayOf(0u, 1u, UShort.MAX_VALUE, 1234u))
+            val decoded = schema.decodeFromByteArray(
+                ClassWithUShortArray.serializer(),
+                schema.encodeToByteArray(ClassWithUShortArray.serializer(), value)
+            )
+            assertThat(decoded.array.toList()).isEqualTo(value.array.toList())
+        }
+
+        "round-trips map with value class values" {
+            givenSchema(ClassWithMapOfValueClass.serializer().descriptor)
+            verifyConversion(
+                ClassWithMapOfValueClass(mapOf(1 to UIntWrapper(2u), 3 to UIntWrapper(4u))),
+                "1: { 1: 1 2: 2 } 1: { 1: 3 2: 4 }"
+            )
+        }
     }
 }) {
     @Serializable
@@ -89,4 +131,20 @@ class DecodingSemanticsIntegrationTest : StringSpec({
         override fun hashCode() = bytes.contentHashCode()
         override fun toString() = "ClassWithBytes(${bytes.contentToString()})"
     }
+
+    @Serializable
+    class ClassWithUIntArray(val array: UIntArray)
+
+    @Serializable
+    class ClassWithULongArray(val array: ULongArray)
+
+    @Serializable
+    class ClassWithUShortArray(val array: UShortArray)
+
+    @Serializable
+    @kotlin.jvm.JvmInline
+    value class UIntWrapper(val value: UInt)
+
+    @Serializable
+    data class ClassWithMapOfValueClass(val map: Map<Int, UIntWrapper>)
 }

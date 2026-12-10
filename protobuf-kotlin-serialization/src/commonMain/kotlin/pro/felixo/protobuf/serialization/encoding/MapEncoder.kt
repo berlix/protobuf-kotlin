@@ -102,5 +102,6 @@ class MapEncoder(
         value: T
     ) = encoder(index).encodeSerializableValue(serializer, value)
 
-    override fun encodeInlineElement(descriptor: SerialDescriptor, index: Int): Encoder = encoder(index)
+    override fun encodeInlineElement(descriptor: SerialDescriptor, index: Int): Encoder =
+        encoder(index).encodeInline(descriptor.getElementDescriptor(index))
 }

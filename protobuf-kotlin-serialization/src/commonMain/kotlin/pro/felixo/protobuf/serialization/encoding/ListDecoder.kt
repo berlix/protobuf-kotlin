@@ -130,7 +130,7 @@ class ListDecoder(
 
     override fun decodeInlineElement(descriptor: SerialDescriptor, index: Int): Decoder =
         requireNotNull(currentElement?.let {
-            elementDecoder(listOf(it))
+            elementDecoder(listOf(it)).decodeInline(descriptor.getElementDescriptor(index))
         }) {
             "Extraneous call of decodeInlineElement($index)"
         }
