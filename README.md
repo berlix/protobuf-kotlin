@@ -53,13 +53,34 @@ it to support, and use it to encode/decode messages:
 import pro.felixo.protobuf.serialization.generation.encodingSchema
 
 @Serializable
-data class Person(val name: String, val age: Int)
+data class Person(
+    @ProtoNumber(1) val name: String,
+    @ProtoNumber(2) val age: Int
+)
 
 val schema = encodingSchema(listOf(Person.serializer().descriptor))
 
 val bytes = schema.encodeToByteArray(Person("Catalina", 2))
 val person = schema.decodeFromByteArray<Person>(bytes)
 ```
+
+#### Proto numbers
+
+Proto numbers are never assigned automatically, since that would make it far too easy to change them inadvertently
+(e.g. by reordering or removing a property), which breaks compatibility with previously encoded data. They must be
+specified explicitly using `@ProtoNumber`:
+
+- for every property of a serializable class (field numbers),
+- for every value of an enum, except the one annotated with `@ProtoDefaultEnumValue`, which has the number 0,
+- for every sub-type of a polymorphic type (on the sub-type's class), as these are encoded as a `oneof`.
+
+Field numbers must be in the ranges [1, 19000) and [20000, 536870911], and unique within their message. Schema
+generation fails if any number is missing or invalid. As a consequence, serializable classes from other libraries
+that do not carry `@ProtoNumber` annotations (e.g. `kotlin.Pair`) cannot be encoded as messages; use your own classes,
+or a custom or contextual serializer, instead.
+
+The fields of the synthetic messages that this library generates for nullable list items, maps and nullable lists or
+maps are not affected: they have fixed numbers, which can be customized using `@ProtoListItem` and `@ProtoMapEntry`.
 
 #### Encoding parameters
 
@@ -101,7 +122,8 @@ data class Person(
         fieldName = "number",
         fieldNumber = 5
     )
-    val favoriteNumbers: List<Long?>, // will be auto-assigned the field number: 2
+    @ProtoNumber(2)
+    val favoriteNumbers: List<Long?>,
 
     // For maps, the schema of the synthetic message that represents the map entries can be customized as follows.
     @ProtoMapEntry(
@@ -113,9 +135,14 @@ data class Person(
       valueNumber = 4,
       valueIntegerType = IntegerType.Signed // map value is not an integer, so this is ignored
     )
-    val pets: Map<String, Pet>, // will be auto-assigned the field number: 4
+    @ProtoNumber(4)
+    val pets: Map<String, Pet>,
 
-    val species: Species // will be auto-assigned the field number: 5
+    @ProtoNumber(5)
+    val species: Species,
+
+    @ProtoNumber(6)
+    val favoriteShape: Shape
 )
 
 @Serializable
@@ -129,6 +156,18 @@ enum class Species {
     @ProtoNumber(2)
     Gorn
 }
+
+// Polymorphic types are encoded as a message with a oneof of all sub-types.
+@Serializable
+sealed interface Shape
+
+@Serializable
+@ProtoNumber(1) // field number of this sub-type in the oneof
+data class Circle(@ProtoNumber(1) val radius: Double) : Shape
+
+@Serializable
+@ProtoNumber(2)
+data class Square(@ProtoNumber(1) val sideLength: Double) : Shape
 ```
 
 For more usage examples, see the
@@ -155,7 +194,10 @@ import pro.felixo.protobuf.serialization.generation.encodingSchema
 import pro.felixo.protobuf.serialization.toSchemaDocument
 
 @Serializable
-data class Person(val name: String, val age: Int)
+data class Person(
+    @ProtoNumber(1) val name: String,
+    @ProtoNumber(2) val age: Int
+)
 
 val schema = encodingSchema(listOf(Person.serializer().descriptor))
 val schemaDocumentForEncodingSchema = encodingSchema.toSchemaDocument()

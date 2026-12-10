@@ -11,11 +11,9 @@ import pro.felixo.protobuf.Identifier
 import pro.felixo.protobuf.serialization.Field
 import pro.felixo.protobuf.serialization.Message
 import pro.felixo.protobuf.serialization.OneOf
-import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.encoding.PolymorphicDecoder
 import pro.felixo.protobuf.serialization.encoding.PolymorphicEncoder
-import pro.felixo.protobuf.serialization.util.FieldNumberIterator
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
@@ -33,9 +31,14 @@ private fun TypeContext.messageOfPolymorphicClass(
     subTypes: Iterable<SerialDescriptor>
 ): FieldEncoding.MessageReference = putOrGetMessage(descriptor) {
     typeContext {
-        val numberIterator = fieldNumberIteratorFromSubTypes(subTypes)
+        val numbers = subTypes.map { subType ->
+            requireFieldNumber(subType.annotations) { "Sub-type ${subType.serialName} of ${descriptor.serialName}" }
+        }.requireNoDuplicates { duplicatedNumber ->
+            "Duplicate field number $duplicatedNumber in sub-types of ${descriptor.serialName}: " +
+                subTypes.map { it.serialName }
+        }
 
-        val fields = subTypes.map { it to fieldForSubType(it, numberIterator) }
+        val fields = subTypes.zip(numbers) { subType, number -> subType to fieldForSubType(subType, number) }
 
         Message(
             Identifier(simpleTypeName(descriptor)),
@@ -60,24 +63,11 @@ private fun TypeContext.messageOfPolymorphicClass(
     }
 }
 
-private fun TypeContext.fieldForSubType(subDescriptor: SerialDescriptor, numberIterator: FieldNumberIterator): Field =
+private fun TypeContext.fieldForSubType(subDescriptor: SerialDescriptor, number: Int): Field =
     field(
         Identifier(simpleTypeName(subDescriptor).replaceFirstChar { it.lowercaseChar() }),
-        FieldNumber(
-            subDescriptor.annotations.filterIsInstance<ProtoNumber>()
-                .firstOrNull()?.number
-                ?: numberIterator.next()
-        ),
+        FieldNumber(number),
         emptyList(),
         subDescriptor,
         forceEncodeZeroValue = true
-    )
-
-private fun fieldNumberIteratorFromSubTypes(descriptors: Iterable<SerialDescriptor>): FieldNumberIterator =
-    FieldNumberIterator(
-        descriptors.mapNotNull {
-            it.annotations.filterIsInstance<ProtoNumber>().firstOrNull()?.number
-        }.requireNoDuplicates { duplicatedNumber ->
-            "Duplicate field number $duplicatedNumber in sub-types: ${descriptors.map { it.serialName }}"
-        }
     )

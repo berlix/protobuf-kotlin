@@ -8,27 +8,33 @@ import pro.felixo.protobuf.EnumValue
 import pro.felixo.protobuf.Identifier
 import pro.felixo.protobuf.serialization.Enum
 import pro.felixo.protobuf.serialization.ProtoDefaultEnumValue
-import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
-import pro.felixo.protobuf.serialization.util.NumberIterator
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
 fun TypeContext.enum(descriptor: SerialDescriptor): FieldEncoding.EnumReference =
     putOrGetEnum(descriptor) {
-        val numberIterator = numberIteratorFromEnumElements(descriptor)
-
         val values = (0 until descriptor.elementsCount).map { index ->
             val annotations = descriptor.getElementAnnotations(index)
+            val name = descriptor.getElementName(index)
             val number =
                 if (annotations.filterIsInstance<ProtoDefaultEnumValue>().any())
                     0
                 else
-                    annotations.filterIsInstance<ProtoNumber>().firstOrNull()?.number
-                        ?.also { require(it > 0) { "Number of non-default enum value must be > 0." } }
-                        ?: numberIterator.next()
-            EnumValue(Identifier(descriptor.getElementName(index)), number)
+                    requireNotNull(annotations.protoNumber()) {
+                        "Enum value '$name' of ${descriptor.serialName} has no @ProtoNumber annotation. Proto " +
+                            "numbers must be specified explicitly, except for the @ProtoDefaultEnumValue."
+                    }.also {
+                        require(it > 0) {
+                            "Enum value '$name' of ${descriptor.serialName} has number $it, but numbers of " +
+                                "non-default enum values must be > 0."
+                        }
+                    }
+            EnumValue(Identifier(name), number)
         }
+
+        values.filter { it.number != 0 }.map { it.number }
+            .requireNoDuplicates { "Duplicate enum value number in ${descriptor.serialName}: $it" }
 
         val defaultValueCount = values.count { it.number == 0 }
         require(defaultValueCount == 1) {
@@ -42,10 +48,3 @@ fun TypeContext.enum(descriptor: SerialDescriptor): FieldEncoding.EnumReference 
         )
     }
 
-private fun numberIteratorFromEnumElements(descriptor: SerialDescriptor) = NumberIterator(
-    1,
-    reserved = (0 until descriptor.elementsCount).mapNotNull {
-        descriptor.getElementAnnotations(it).filterIsInstance<ProtoNumber>().firstOrNull()?.number
-    }.requireNoDuplicates { "Duplicate field number in descriptor ${descriptor.serialName}: $it" }
-        .map { it..it }
-)

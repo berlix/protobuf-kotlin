@@ -3,6 +3,14 @@ package pro.felixo.protobuf.serialization
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialInfo
 
+/**
+ * Specifies a proto number, which is required (proto numbers are never assigned automatically):
+ *
+ * - on every property of a serializable class: the field number, which must be in [1, 19000) or [20000, 536870911],
+ * - on every enum value except the [ProtoDefaultEnumValue]: the enum value's number, which must be > 0,
+ * - on every sub-type of a polymorphic type (on the class): the field number of the sub-type in the `oneof` that
+ *   represents the polymorphic type.
+ */
 @SerialInfo
 @Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS)
 @OptIn(ExperimentalSerializationApi::class)

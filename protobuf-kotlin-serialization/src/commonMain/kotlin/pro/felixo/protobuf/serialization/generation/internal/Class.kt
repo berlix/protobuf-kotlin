@@ -7,27 +7,26 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.Identifier
 import pro.felixo.protobuf.serialization.Message
-import pro.felixo.protobuf.serialization.ProtoNumber
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.encoding.MessageDecoder
 import pro.felixo.protobuf.serialization.encoding.MessageEncoder
-import pro.felixo.protobuf.serialization.util.FieldNumberIterator
 import pro.felixo.protobuf.serialization.util.requireNoDuplicates
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 
 fun TypeContext.messageOfClass(descriptor: SerialDescriptor): FieldEncoding.MessageReference =
     putOrGetMessage(descriptor) {
         typeContext {
-            val numberIterator = fieldNumberIteratorFromClassElements(descriptor)
+            val numbers = (0 until descriptor.elementsCount).map {
+                requireFieldNumber(descriptor.getElementAnnotations(it)) {
+                    "Property '${descriptor.getElementName(it)}' of ${descriptor.serialName}"
+                }
+            }.requireNoDuplicates { "Duplicate field number in ${descriptor.serialName}: $it" }
 
             val fields = (0 until descriptor.elementsCount).map {
-                val number =
-                    descriptor.getElementAnnotations(it).filterIsInstance<ProtoNumber>().firstOrNull()?.number
-                        ?: numberIterator.next()
                 val fieldName = descriptor.getElementName(it)
                 field(
                     Identifier(fieldName),
-                    FieldNumber(number),
+                    FieldNumber(numbers[it]),
                     descriptor.getElementAnnotations(it),
                     descriptor.getElementDescriptor(it)
                 )
@@ -52,9 +51,3 @@ fun TypeContext.messageOfClass(descriptor: SerialDescriptor): FieldEncoding.Mess
         }
     }
 
-private fun fieldNumberIteratorFromClassElements(descriptor: SerialDescriptor) =
-    FieldNumberIterator(
-        (0 until descriptor.elementsCount).mapNotNull {
-            descriptor.getElementAnnotations(it).filterIsInstance<ProtoNumber>().firstOrNull()?.number
-        }.requireNoDuplicates { "Duplicate field number in descriptor ${descriptor.serialName}: $it" }
-    )
