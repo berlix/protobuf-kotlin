@@ -3,6 +3,7 @@ package pro.felixo.protobuf.schemadocument
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.kotest.core.spec.style.StringSpec
+import pro.felixo.protobuf.EnumValue
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.Identifier
 
@@ -37,6 +38,26 @@ class SchemaDocumentReaderTest : StringSpec({
         assertThat(
             SchemaDocumentReader().readSchema("syntax = \"proto3\";\nmessage A {}\n// comment")
         ).isEqualTo(SchemaDocument(listOf(Message(Identifier("A")))))
+    }
+
+    "reads negative enum values" {
+        assertThat(
+            SchemaDocumentReader().readSchema(
+                """
+                syntax = "proto3";
+                enum E {
+                  A = 0;
+                  B = -1;
+                }
+                """.trimIndent()
+            )
+        ).isEqualTo(
+            SchemaDocument(
+                listOf(
+                    Enum(Identifier("E"), listOf(EnumValue(Identifier("A"), 0), EnumValue(Identifier("B"), -1)))
+                )
+            )
+        )
     }
 
     "reads written schema back" {

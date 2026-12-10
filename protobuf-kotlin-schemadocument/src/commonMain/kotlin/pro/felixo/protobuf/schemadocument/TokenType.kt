@@ -9,7 +9,7 @@ enum class TokenType(val regex: Regex, val getToken: (text: String) -> Token? = 
     SingleLineComment(Regex("""//.*?(?:\r\n?|\n|$)""")),
     MultiLineComment(Regex("""/\*(?:.|\r\n?|\n)*?\*/""")),
     Identifier(Regex("""[a-zA-Z_.][a-zA-Z0-9_.]*"""), { Token.Identifier(it) }),
-    NumberLiteral(Regex("[0-9]+"), { Token.NumberLiteral(it) }),
+    NumberLiteral(Regex("-?[0-9]+"), { Token.NumberLiteral(it) }),
     StringLiteral(Regex(""""(?:[^"\\]|\\.)*""""), { Token.StringLiteral(it) }),
     OpenBrace(Regex("""\{"""), { Token.OpenBrace }),
 
