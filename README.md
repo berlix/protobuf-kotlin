@@ -50,7 +50,7 @@ To serialize and deserialize Protobuf, create an `EncodingSchema` with the `Seri
 it to support, and use it to encode/decode messages:
 
 ```kotlin
-import pro.felixo.protobuf.serialization.generation.encodingSchema
+import pro.felixo.protobuf.serialization.encodingSchema
 
 @Serializable
 data class Person(
@@ -190,7 +190,7 @@ val schemaDocument = SchemaDocumentReader().readSchema("...schema text...")
 To generate a document from an encoding schema, use the `toSchemaDocument` extension function:
 
 ```kotlin
-import pro.felixo.protobuf.serialization.generation.encodingSchema
+import pro.felixo.protobuf.serialization.encodingSchema
 import pro.felixo.protobuf.serialization.toSchemaDocument
 
 @Serializable
@@ -200,7 +200,7 @@ data class Person(
 )
 
 val schema = encodingSchema(listOf(Person.serializer().descriptor))
-val schemaDocumentForEncodingSchema = encodingSchema.toSchemaDocument()
+val schemaDocumentForEncodingSchema = schema.toSchemaDocument()
 ```
 
 To compare two schema documents for equality, use the `==` operator. Note that
@@ -224,7 +224,7 @@ val equivalent = areEquivalent(schemaDocument, schemaDocumentForEncodingSchema)
 To validate a document against the Protobuf schema validation rules, use the `validate` function:
 
 ```kotlin
-import pro.felixo.protobuf.schemadocument.validatation.validate
+import pro.felixo.protobuf.schemadocument.validation.validate
 
 val validationResult: ValidationResult = validate(schemaDocument)
 ```
