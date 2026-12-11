@@ -32,7 +32,6 @@ public final class pro/felixo/protobuf/wire/UtilKt {
 }
 
 public final class pro/felixo/protobuf/wire/WireBuffer {
-	public static final field Companion Lpro/felixo/protobuf/wire/WireBuffer$Companion;
 	public fun <init> ()V
 	public fun <init> ([BII)V
 	public synthetic fun <init> ([BIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -56,9 +55,6 @@ public final class pro/felixo/protobuf/wire/WireBuffer {
 	public final fun writeVarInt (JI)V
 	public static synthetic fun writeVarInt$default (Lpro/felixo/protobuf/wire/WireBuffer;IIILjava/lang/Object;)V
 	public static synthetic fun writeVarInt$default (Lpro/felixo/protobuf/wire/WireBuffer;JIILjava/lang/Object;)V
-}
-
-public final class pro/felixo/protobuf/wire/WireBuffer$Companion {
 }
 
 public final class pro/felixo/protobuf/wire/WireType : java/lang/Enum {

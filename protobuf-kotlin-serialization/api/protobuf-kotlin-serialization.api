@@ -4,6 +4,11 @@ public final class pro/felixo/protobuf/serialization/EncodingSchema : kotlinx/se
 	public fun getSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
 }
 
+public final class pro/felixo/protobuf/serialization/GenerationKt {
+	public static final fun encodingSchema (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;Z)Lpro/felixo/protobuf/serialization/EncodingSchema;
+	public static synthetic fun encodingSchema$default (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;ZILjava/lang/Object;)Lpro/felixo/protobuf/serialization/EncodingSchema;
+}
+
 public final class pro/felixo/protobuf/serialization/IntegerType : java/lang/Enum {
 	public static final field Default Lpro/felixo/protobuf/serialization/IntegerType;
 	public static final field Fixed Lpro/felixo/protobuf/serialization/IntegerType;
@@ -80,10 +85,5 @@ public final synthetic class pro/felixo/protobuf/serialization/ProtoNumber$Impl 
 
 public final class pro/felixo/protobuf/serialization/ToSchemaDocumentKt {
 	public static final fun toSchemaDocument (Lpro/felixo/protobuf/serialization/EncodingSchema;)Lpro/felixo/protobuf/schemadocument/SchemaDocument;
-}
-
-public final class pro/felixo/protobuf/serialization/generation/GenerationKt {
-	public static final fun encodingSchema (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;Z)Lpro/felixo/protobuf/serialization/EncodingSchema;
-	public static synthetic fun encodingSchema$default (Ljava/util/List;Ljava/util/List;Lkotlinx/serialization/modules/SerializersModule;ZILjava/lang/Object;)Lpro/felixo/protobuf/serialization/EncodingSchema;
 }
 

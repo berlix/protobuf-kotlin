@@ -112,15 +112,15 @@ public data class Enum(
  * The declared type of a [Field].
  */
 public sealed class FieldType {
-    public sealed class Scalar<DecodedType: Any>(public val name: kotlin.String) : FieldType() {
+    public sealed class Scalar(public val name: kotlin.String) : FieldType() {
         override fun toString(): kotlin.String = name
     }
 
-    public sealed class Integer32(name: kotlin.String) : Scalar<Int>(name)
-    public sealed class Integer64(name: kotlin.String) : Scalar<Long>(name)
+    public sealed class Integer32(name: kotlin.String) : Scalar(name)
+    public sealed class Integer64(name: kotlin.String) : Scalar(name)
 
-    public object Double : Scalar<kotlin.Double>("double")
-    public object Float : Scalar<kotlin.Float>("float")
+    public object Double : Scalar("double")
+    public object Float : Scalar("float")
     public object Int32 : Integer32("int32")
     public object Int64 : Integer64("int64")
     public object UInt32 : Integer32("uint32")
@@ -131,9 +131,9 @@ public sealed class FieldType {
     public object Fixed64 : Integer64("fixed64")
     public object SFixed32 : Integer32("sfixed32")
     public object SFixed64 : Integer64("sfixed64")
-    public object Bool : Scalar<Boolean>("bool")
-    public object String : Scalar<kotlin.String>("string")
-    public object Bytes : Scalar<ByteArray>("bytes")
+    public object Bool : Scalar("bool")
+    public object String : Scalar("string")
+    public object Bytes : Scalar("bytes")
 
     /**
      * A reference to a message or enum type.
@@ -146,7 +146,7 @@ public sealed class FieldType {
 /**
  * All [FieldType]s that are [FieldType.Scalar]s.
  */
-internal val SCALARS: List<FieldType.Scalar<*>> = listOf(
+internal val SCALARS: List<FieldType.Scalar> = listOf(
     FieldType.Double,
     FieldType.Float,
     FieldType.Int32,

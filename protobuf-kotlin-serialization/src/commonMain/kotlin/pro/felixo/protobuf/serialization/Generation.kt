@@ -1,13 +1,12 @@
 @file:OptIn(ExperimentalSerializationApi::class)
 
-package pro.felixo.protobuf.serialization.generation
+package pro.felixo.protobuf.serialization
 
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.modules.EmptySerializersModule
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.serializerOrNull
-import pro.felixo.protobuf.serialization.EncodingSchema
 import pro.felixo.protobuf.serialization.generation.internal.TypeContext
 import pro.felixo.protobuf.serialization.generation.internal.namedType
 import kotlin.reflect.KType

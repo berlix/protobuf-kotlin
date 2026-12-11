@@ -15,7 +15,7 @@ import pro.felixo.protobuf.schemadocument.areEquivalent
 import pro.felixo.protobuf.schemadocument.validation.ValidationResult
 import pro.felixo.protobuf.schemadocument.validation.validate
 import pro.felixo.protobuf.serialization.EncodingSchema
-import pro.felixo.protobuf.serialization.generation.encodingSchema
+import pro.felixo.protobuf.serialization.encodingSchema
 import pro.felixo.protobuf.serialization.toSchemaDocument
 import kotlin.reflect.KType
 

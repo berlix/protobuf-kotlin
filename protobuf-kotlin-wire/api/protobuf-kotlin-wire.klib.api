@@ -96,8 +96,6 @@ final class pro.felixo.protobuf.wire/WireBuffer { // pro.felixo.protobuf.wire/Wi
     final fun writeTag(pro.felixo.protobuf.wire/Tag, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeTag|writeTag(pro.felixo.protobuf.wire.Tag;kotlin.Int){}[0]
     final fun writeVarInt(kotlin/Int, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeVarInt|writeVarInt(kotlin.Int;kotlin.Int){}[0]
     final fun writeVarInt(kotlin/Long, kotlin/Int = ...) // pro.felixo.protobuf.wire/WireBuffer.writeVarInt|writeVarInt(kotlin.Long;kotlin.Int){}[0]
-
-    final object Companion // pro.felixo.protobuf.wire/WireBuffer.Companion|null[0]
 }
 
 final value class pro.felixo.protobuf.wire/Tag { // pro.felixo.protobuf.wire/Tag|null[0]

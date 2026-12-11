@@ -84,7 +84,7 @@ private fun ValidationScope.validate(field: Field): ValidationResult {
             validate(type.components.isNotEmpty()) { ValidationError.EmptyReference(this) } +
             type.components.validateAll { validate(it) }
         }
-        is FieldType.Scalar<*> -> ValidationResult.OK
+        is FieldType.Scalar -> ValidationResult.OK
     }
 
     return validate(field.type) + validate(field.number)

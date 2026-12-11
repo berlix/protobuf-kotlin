@@ -474,28 +474,28 @@ sealed class pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protob
         final fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Reference.toString|toString(){}[0]
     }
 
-    sealed class <#A1: kotlin/Any> Scalar : pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protobuf.schemadocument/FieldType.Scalar|null[0]
+    sealed class Integer32 : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Integer32|null[0]
+
+    sealed class Integer64 : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Integer64|null[0]
+
+    sealed class Scalar : pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protobuf.schemadocument/FieldType.Scalar|null[0]
         final val name // pro.felixo.protobuf.schemadocument/FieldType.Scalar.name|{}name[0]
             final fun <get-name>(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Scalar.name.<get-name>|<get-name>(){}[0]
 
         open fun toString(): kotlin/String // pro.felixo.protobuf.schemadocument/FieldType.Scalar.toString|toString(){}[0]
     }
 
-    sealed class Integer32 : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Int> // pro.felixo.protobuf.schemadocument/FieldType.Integer32|null[0]
+    final object Bool : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Bool|null[0]
 
-    sealed class Integer64 : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Long> // pro.felixo.protobuf.schemadocument/FieldType.Integer64|null[0]
+    final object Bytes : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Bytes|null[0]
 
-    final object Bool : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Boolean> // pro.felixo.protobuf.schemadocument/FieldType.Bool|null[0]
-
-    final object Bytes : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/ByteArray> // pro.felixo.protobuf.schemadocument/FieldType.Bytes|null[0]
-
-    final object Double : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Double> // pro.felixo.protobuf.schemadocument/FieldType.Double|null[0]
+    final object Double : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Double|null[0]
 
     final object Fixed32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.Fixed32|null[0]
 
     final object Fixed64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.Fixed64|null[0]
 
-    final object Float : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/Float> // pro.felixo.protobuf.schemadocument/FieldType.Float|null[0]
+    final object Float : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.Float|null[0]
 
     final object Int32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.Int32|null[0]
 
@@ -509,7 +509,7 @@ sealed class pro.felixo.protobuf.schemadocument/FieldType { // pro.felixo.protob
 
     final object SInt64 : pro.felixo.protobuf.schemadocument/FieldType.Integer64 // pro.felixo.protobuf.schemadocument/FieldType.SInt64|null[0]
 
-    final object String : pro.felixo.protobuf.schemadocument/FieldType.Scalar<kotlin/String> // pro.felixo.protobuf.schemadocument/FieldType.String|null[0]
+    final object String : pro.felixo.protobuf.schemadocument/FieldType.Scalar // pro.felixo.protobuf.schemadocument/FieldType.String|null[0]
 
     final object UInt32 : pro.felixo.protobuf.schemadocument/FieldType.Integer32 // pro.felixo.protobuf.schemadocument/FieldType.UInt32|null[0]
 

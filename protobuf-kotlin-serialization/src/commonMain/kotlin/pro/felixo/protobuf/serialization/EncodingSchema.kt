@@ -15,7 +15,6 @@ import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.encoding.HybridDecoder
 import pro.felixo.protobuf.serialization.encoding.HybridEncoder
 import pro.felixo.protobuf.serialization.encoding.varInt
-import pro.felixo.protobuf.serialization.generation.encodingSchema
 import pro.felixo.protobuf.serialization.util.simpleTypeName
 import pro.felixo.protobuf.wire.WireBuffer
 import pro.felixo.protobuf.wire.WireValue

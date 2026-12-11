@@ -17,7 +17,7 @@ import pro.felixo.protobuf.serialization.IntegerType
 import pro.felixo.protobuf.serialization.ProtoDefaultEnumValue
 import pro.felixo.protobuf.serialization.ProtoIntegerType
 import pro.felixo.protobuf.serialization.ProtoNumber
-import pro.felixo.protobuf.serialization.generation.encodingSchema
+import pro.felixo.protobuf.serialization.encodingSchema
 import pro.felixo.protobuf.serialization.testutil.SimpleClass
 import kotlin.random.Random
 

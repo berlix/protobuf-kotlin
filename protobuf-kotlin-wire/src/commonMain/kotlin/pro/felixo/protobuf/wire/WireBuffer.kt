@@ -178,7 +178,7 @@ public class WireBuffer(
         end += inputSize
     }
 
-    public companion object {
+    private companion object {
         private const val DEFAULT_INITIAL_BUFFER_SIZE = 32
         private const val MAX_VARINT_BYTES = 10
     }
