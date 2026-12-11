@@ -1,4 +1,4 @@
-public final class pro/felixo/protobuf/schemadocument/Enum : pro/felixo/protobuf/schemadocument/Type {
+public final class pro/felixo/protobuf/schemadocument/EnumDeclaration : pro/felixo/protobuf/schemadocument/TypeDeclaration {
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-BAfpDiQ ()Ljava/lang/String;
@@ -6,11 +6,10 @@ public final class pro/felixo/protobuf/schemadocument/Enum : pro/felixo/protobuf
 	public final fun component3 ()Z
 	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Ljava/util/List;
-	public final fun copy-7uMEgr0 (Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/Enum;
-	public static synthetic fun copy-7uMEgr0$default (Lpro/felixo/protobuf/schemadocument/Enum;Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/Enum;
+	public final fun copy-7uMEgr0 (Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/EnumDeclaration;
+	public static synthetic fun copy-7uMEgr0$default (Lpro/felixo/protobuf/schemadocument/EnumDeclaration;Ljava/lang/String;Ljava/util/List;ZLjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/EnumDeclaration;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAllowAlias ()Z
-	public fun getElementType ()Ljava/lang/String;
 	public fun getName-BAfpDiQ ()Ljava/lang/String;
 	public final fun getReservedNames ()Ljava/util/List;
 	public final fun getReservedNumbers ()Ljava/util/List;
@@ -20,22 +19,21 @@ public final class pro/felixo/protobuf/schemadocument/Enum : pro/felixo/protobuf
 }
 
 public final class pro/felixo/protobuf/schemadocument/EquivalenceKt {
-	public static final fun areEquivalent (Lpro/felixo/protobuf/schemadocument/Member;Lpro/felixo/protobuf/schemadocument/Member;)Z
+	public static final fun areEquivalent (Lpro/felixo/protobuf/schemadocument/MemberDeclaration;Lpro/felixo/protobuf/schemadocument/MemberDeclaration;)Z
 	public static final fun areEquivalent (Lpro/felixo/protobuf/schemadocument/SchemaDocument;Lpro/felixo/protobuf/schemadocument/SchemaDocument;)Z
-	public static final fun areEquivalent (Lpro/felixo/protobuf/schemadocument/Type;Lpro/felixo/protobuf/schemadocument/Type;)Z
+	public static final fun areEquivalent (Lpro/felixo/protobuf/schemadocument/TypeDeclaration;Lpro/felixo/protobuf/schemadocument/TypeDeclaration;)Z
 }
 
-public final class pro/felixo/protobuf/schemadocument/Field : pro/felixo/protobuf/schemadocument/Member {
+public final class pro/felixo/protobuf/schemadocument/FieldDeclaration : pro/felixo/protobuf/schemadocument/MemberDeclaration {
 	public synthetic fun <init> (Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-BAfpDiQ ()Ljava/lang/String;
 	public final fun component2 ()Lpro/felixo/protobuf/schemadocument/FieldType;
 	public final fun component3-KMrIqhA ()I
 	public final fun component4 ()Lpro/felixo/protobuf/FieldRule;
-	public final fun copy-yK_BGcY (Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;)Lpro/felixo/protobuf/schemadocument/Field;
-	public static synthetic fun copy-yK_BGcY$default (Lpro/felixo/protobuf/schemadocument/Field;Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/Field;
+	public final fun copy-yK_BGcY (Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;)Lpro/felixo/protobuf/schemadocument/FieldDeclaration;
+	public static synthetic fun copy-yK_BGcY$default (Lpro/felixo/protobuf/schemadocument/FieldDeclaration;Ljava/lang/String;Lpro/felixo/protobuf/schemadocument/FieldType;ILpro/felixo/protobuf/FieldRule;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/FieldDeclaration;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getElementType ()Ljava/lang/String;
 	public fun getName-BAfpDiQ ()Ljava/lang/String;
 	public final fun getNumber-KMrIqhA ()I
 	public final fun getRule ()Lpro/felixo/protobuf/FieldRule;
@@ -132,12 +130,11 @@ public final class pro/felixo/protobuf/schemadocument/FieldType$UInt64 : pro/fel
 	public static final field INSTANCE Lpro/felixo/protobuf/schemadocument/FieldType$UInt64;
 }
 
-public abstract class pro/felixo/protobuf/schemadocument/Member : pro/felixo/protobuf/schemadocument/SchemaElement {
-	public fun getElementName ()Ljava/lang/String;
+public abstract class pro/felixo/protobuf/schemadocument/MemberDeclaration : pro/felixo/protobuf/schemadocument/SchemaElement {
 	public abstract fun getName-BAfpDiQ ()Ljava/lang/String;
 }
 
-public final class pro/felixo/protobuf/schemadocument/Message : pro/felixo/protobuf/schemadocument/Type {
+public final class pro/felixo/protobuf/schemadocument/MessageDeclaration : pro/felixo/protobuf/schemadocument/TypeDeclaration {
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-BAfpDiQ ()Ljava/lang/String;
@@ -145,10 +142,9 @@ public final class pro/felixo/protobuf/schemadocument/Message : pro/felixo/proto
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Ljava/util/List;
-	public final fun copy-7uMEgr0 (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/Message;
-	public static synthetic fun copy-7uMEgr0$default (Lpro/felixo/protobuf/schemadocument/Message;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/Message;
+	public final fun copy-7uMEgr0 (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/MessageDeclaration;
+	public static synthetic fun copy-7uMEgr0$default (Lpro/felixo/protobuf/schemadocument/MessageDeclaration;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/MessageDeclaration;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getElementType ()Ljava/lang/String;
 	public final fun getMembers ()Ljava/util/List;
 	public fun getName-BAfpDiQ ()Ljava/lang/String;
 	public final fun getNestedTypes ()Ljava/util/List;
@@ -158,14 +154,13 @@ public final class pro/felixo/protobuf/schemadocument/Message : pro/felixo/proto
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class pro/felixo/protobuf/schemadocument/OneOf : pro/felixo/protobuf/schemadocument/Member {
+public final class pro/felixo/protobuf/schemadocument/OneOfDeclaration : pro/felixo/protobuf/schemadocument/MemberDeclaration {
 	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-BAfpDiQ ()Ljava/lang/String;
 	public final fun component2 ()Ljava/util/List;
-	public final fun copy-TAX-nrU (Ljava/lang/String;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/OneOf;
-	public static synthetic fun copy-TAX-nrU$default (Lpro/felixo/protobuf/schemadocument/OneOf;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/OneOf;
+	public final fun copy-TAX-nrU (Ljava/lang/String;Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/OneOfDeclaration;
+	public static synthetic fun copy-TAX-nrU$default (Lpro/felixo/protobuf/schemadocument/OneOfDeclaration;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/OneOfDeclaration;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getElementType ()Ljava/lang/String;
 	public final fun getFields ()Ljava/util/List;
 	public fun getName-BAfpDiQ ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -180,15 +175,13 @@ public final class pro/felixo/protobuf/schemadocument/SchemaDocument : pro/felix
 	public final fun copy (Ljava/util/List;)Lpro/felixo/protobuf/schemadocument/SchemaDocument;
 	public static synthetic fun copy$default (Lpro/felixo/protobuf/schemadocument/SchemaDocument;Ljava/util/List;ILjava/lang/Object;)Lpro/felixo/protobuf/schemadocument/SchemaDocument;
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getElementName ()Ljava/lang/String;
-	public fun getElementType ()Ljava/lang/String;
 	public final fun getTypes ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class pro/felixo/protobuf/schemadocument/SchemaDocumentKt {
-	public static final fun getFields (Lpro/felixo/protobuf/schemadocument/Message;)Ljava/util/List;
+	public static final fun getFields (Lpro/felixo/protobuf/schemadocument/MessageDeclaration;)Ljava/util/List;
 }
 
 public final class pro/felixo/protobuf/schemadocument/SchemaDocumentReader {
@@ -199,16 +192,13 @@ public final class pro/felixo/protobuf/schemadocument/SchemaDocumentWriter {
 	public fun <init> (Ljava/lang/StringBuilder;I)V
 	public synthetic fun <init> (Ljava/lang/StringBuilder;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun write (Lpro/felixo/protobuf/schemadocument/SchemaDocument;)V
-	public final fun write (Lpro/felixo/protobuf/schemadocument/Type;)V
+	public final fun write (Lpro/felixo/protobuf/schemadocument/TypeDeclaration;)V
 }
 
 public abstract interface class pro/felixo/protobuf/schemadocument/SchemaElement {
-	public abstract fun getElementName ()Ljava/lang/String;
-	public abstract fun getElementType ()Ljava/lang/String;
 }
 
-public abstract class pro/felixo/protobuf/schemadocument/Type : pro/felixo/protobuf/schemadocument/SchemaElement {
-	public fun getElementName ()Ljava/lang/String;
+public abstract class pro/felixo/protobuf/schemadocument/TypeDeclaration : pro/felixo/protobuf/schemadocument/SchemaElement {
 	public abstract fun getName-BAfpDiQ ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }

@@ -7,10 +7,10 @@ import pro.felixo.protobuf.Identifier
 
 val MAXIMAL_SCHEMA = SchemaDocument(
     listOf(
-        Message(
+        MessageDeclaration(
             Identifier("EmptyMessage")
         ),
-        Enum(
+        EnumDeclaration(
             Identifier("MaximalEnum"),
             listOf(
                 EnumValue(Identifier("A"), 1),
@@ -21,54 +21,54 @@ val MAXIMAL_SCHEMA = SchemaDocument(
             listOf(Identifier("x"), Identifier("y")),
             listOf(10..10, 20..30, 40..Int.MAX_VALUE)
         ),
-        Message(
+        MessageDeclaration(
             Identifier("MaximalMessage"),
             listOf(
-                Field(
+                FieldDeclaration(
                     Identifier("field1"),
                     FieldType.Bytes,
                     FieldNumber(1)
                 ),
-                Field(
+                FieldDeclaration(
                     Identifier("field2"),
                     FieldType.SFixed64,
                     FieldNumber(2),
                     FieldRule.Repeated
                 ),
-                Field(
+                FieldDeclaration(
                     Identifier("field3"),
                     FieldType.Double,
                     FieldNumber(3),
                     FieldRule.Optional
                 ),
-                Field(
+                FieldDeclaration(
                     Identifier("empty"),
                     FieldType.Reference(listOf(Identifier("EmptyMessage"))),
                     FieldNumber(4)
                 ),
-                Field(
+                FieldDeclaration(
                     Identifier("nested"),
                     FieldType.Reference(listOf(Identifier("NestedMessage"))),
                     FieldNumber(5),
                     FieldRule.Repeated
                 ),
-                Field(
+                FieldDeclaration(
                     Identifier("enum"),
                     FieldType.Reference(listOf(Identifier("NestedEnum"))),
                     FieldNumber(6)
                 ),
             ),
             listOf(
-                Enum(
+                EnumDeclaration(
                     Identifier("NestedEnum"),
                     listOf(
                         EnumValue(Identifier("X"), 0)
                     )
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("NestedMessage"),
                     listOf(
-                        Field(
+                        FieldDeclaration(
                             Identifier("field"),
                             FieldType.Float,
                             FieldNumber(1)
@@ -79,14 +79,14 @@ val MAXIMAL_SCHEMA = SchemaDocument(
             listOf(Identifier("x"), Identifier("y")),
             listOf(10..10, 20..30, 40..Int.MAX_VALUE)
         ),
-        Enum(
+        EnumDeclaration(
             Identifier("MinimalEnum"),
             listOf(EnumValue(Identifier("Value"), 0))
         ),
-        Message(
+        MessageDeclaration(
             Identifier("SmallMessage"),
             listOf(
-                Field(
+                FieldDeclaration(
                     Identifier("field"),
                     FieldType.Int32,
                     FieldNumber(1)

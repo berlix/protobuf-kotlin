@@ -3,15 +3,9 @@ package pro.felixo.protobuf.schemadocument.validation
 import assertk.Assert
 import assertk.assertions.containsExactlyInAnyOrder
 import pro.felixo.protobuf.Identifier
-import pro.felixo.protobuf.schemadocument.SchemaElement
+import pro.felixo.protobuf.schemadocument.SchemaDocument
 
-val testScope = ValidationScope(
-    object : SchemaElement {
-        override val elementType: String = "root"
-        override val elementName: String = "root"
-    },
-    null
-)
+val testScope = ValidationScope(SchemaDocument(), null)
 
 fun resultOf(vararg errors: ValidationError) = ValidationResult(errors.toList())
 fun resultOf(error: ValidationError?) = ValidationResult(listOfNotNull(error))

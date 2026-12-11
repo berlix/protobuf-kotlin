@@ -4,14 +4,14 @@ import pro.felixo.protobuf.EnumValue
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.Identifier
-import pro.felixo.protobuf.schemadocument.Enum
-import pro.felixo.protobuf.schemadocument.Field
+import pro.felixo.protobuf.schemadocument.EnumDeclaration
+import pro.felixo.protobuf.schemadocument.FieldDeclaration
 import pro.felixo.protobuf.schemadocument.FieldType
-import pro.felixo.protobuf.schemadocument.Member
-import pro.felixo.protobuf.schemadocument.Message
-import pro.felixo.protobuf.schemadocument.OneOf
+import pro.felixo.protobuf.schemadocument.MemberDeclaration
+import pro.felixo.protobuf.schemadocument.MessageDeclaration
+import pro.felixo.protobuf.schemadocument.OneOfDeclaration
 import pro.felixo.protobuf.schemadocument.SchemaDocument
-import pro.felixo.protobuf.schemadocument.Type
+import pro.felixo.protobuf.schemadocument.TypeDeclaration
 import pro.felixo.protobuf.schemadocument.fields
 
 private val IDENTIFIER_REGEX = Regex("""[a-zA-Z_][a-zA-Z\d_]*""")
@@ -24,14 +24,14 @@ public fun validate(schema: SchemaDocument): ValidationResult = rootValidationSc
     schema.types.map { validate(it) }
 }
 
-internal fun ValidationScope.validate(type: Type): ValidationResult = validationScope(type) {
+internal fun ValidationScope.validate(type: TypeDeclaration): ValidationResult = validationScope(type) {
     validate(type.name) + when (type) {
-        is Message -> validate(type)
-        is Enum -> validate(type)
+        is MessageDeclaration -> validate(type)
+        is EnumDeclaration -> validate(type)
     }
 }
 
-private fun ValidationScope.validate(message: Message): ValidationResult {
+private fun ValidationScope.validate(message: MessageDeclaration): ValidationResult {
     fun validateMembers() = message.members.validateAll { validate(it) }
     fun validateNestedTypes() = message.nestedTypes.validateAll { validate(it) }
     fun validateReservedNames() = message.reservedNames.validateAll { validate(it) }
@@ -64,21 +64,21 @@ private fun ValidationScope.validate(message: Message): ValidationResult {
         validateReservationsRespected()
 }
 
-internal fun ValidationScope.validate(member: Member): ValidationResult = validationScope(member) {
+internal fun ValidationScope.validate(member: MemberDeclaration): ValidationResult = validationScope(member) {
     validate(member.name) + when (member) {
-        is Field -> validate(member)
-        is OneOf -> validate(member)
+        is FieldDeclaration -> validate(member)
+        is OneOfDeclaration -> validate(member)
     }
 }
 
-private fun ValidationScope.validate(oneOf: OneOf): ValidationResult =
+private fun ValidationScope.validate(oneOf: OneOfDeclaration): ValidationResult =
     validate(oneOf.fields.isNotEmpty()) { ValidationError.OneOfWithoutFields(this) } +
-    oneOf.fields.validateAll { validate(it as Member) } +
+    oneOf.fields.validateAll { validate(it as MemberDeclaration) } +
     oneOf.fields.validateAll {
         validate(it.rule != FieldRule.Repeated) { ValidationError.RepeatedFieldInOneOf(this, it.name) }
     }
 
-private fun ValidationScope.validate(field: Field): ValidationResult {
+private fun ValidationScope.validate(field: FieldDeclaration): ValidationResult {
     fun ValidationScope.validate(type: FieldType) = when (type) {
         is FieldType.Reference -> {
             validate(type.components.isNotEmpty()) { ValidationError.EmptyReference(this) } +
@@ -90,7 +90,7 @@ private fun ValidationScope.validate(field: Field): ValidationResult {
     return validate(field.type) + validate(field.number)
 }
 
-private fun ValidationScope.validate(enum: Enum) : ValidationResult {
+private fun ValidationScope.validate(enum: EnumDeclaration) : ValidationResult {
     fun validateValuesPresent() = validate(enum.values.isNotEmpty()) {
         ValidationError.EnumContainsNoValues(this)
     }

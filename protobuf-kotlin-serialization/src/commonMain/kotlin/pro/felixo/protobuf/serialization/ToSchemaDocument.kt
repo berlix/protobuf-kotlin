@@ -1,9 +1,15 @@
 package pro.felixo.protobuf.serialization
 
 import pro.felixo.protobuf.EnumValue
+import pro.felixo.protobuf.schemadocument.EnumDeclaration
+import pro.felixo.protobuf.schemadocument.FieldDeclaration
 import pro.felixo.protobuf.schemadocument.FieldType
+import pro.felixo.protobuf.schemadocument.MemberDeclaration
+import pro.felixo.protobuf.schemadocument.MessageDeclaration
+import pro.felixo.protobuf.schemadocument.OneOfDeclaration
 import pro.felixo.protobuf.schemadocument.SchemaDocument
 import pro.felixo.protobuf.schemadocument.SchemaDocumentWriter
+import pro.felixo.protobuf.schemadocument.TypeDeclaration
 import pro.felixo.protobuf.schemadocument.validation.validate
 import pro.felixo.protobuf.serialization.encoding.FieldEncoding
 import pro.felixo.protobuf.serialization.util.topologicalIndex
@@ -32,12 +38,12 @@ private fun fieldDependency(field: Field): Type? = when (field.encoding) {
     else -> null
 }
 
-private fun Type.toDocumentType(typeOrdering: Map<Type, Int>): pro.felixo.protobuf.schemadocument.Type = when (this) {
+private fun Type.toDocumentType(typeOrdering: Map<Type, Int>): TypeDeclaration = when (this) {
     is Message -> toDocumentMessage(typeOrdering)
     is Enum -> toDocumentEnum()
 }
 
-private fun Message.toDocumentMessage(typeOrdering: Map<Type, Int>) = pro.felixo.protobuf.schemadocument.Message(
+private fun Message.toDocumentMessage(typeOrdering: Map<Type, Int>) = MessageDeclaration(
     name,
     members.sortedBy { member ->
         when (member) {
@@ -48,7 +54,7 @@ private fun Message.toDocumentMessage(typeOrdering: Map<Type, Int>) = pro.felixo
     nestedTypes.sortedBy { typeOrdering[it] }.map { it.toDocumentType(typeOrdering) }
 )
 
-private fun Enum.toDocumentEnum() = pro.felixo.protobuf.schemadocument.Enum(
+private fun Enum.toDocumentEnum() = EnumDeclaration(
     name,
     values.sortedWith { a: EnumValue, b: EnumValue ->
         if (a.number == 0 && b.number != 0) -1
@@ -57,17 +63,17 @@ private fun Enum.toDocumentEnum() = pro.felixo.protobuf.schemadocument.Enum(
     }
 )
 
-private fun Member.toDocumentMember(): pro.felixo.protobuf.schemadocument.Member = when (this) {
+private fun Member.toDocumentMember(): MemberDeclaration = when (this) {
     is OneOf -> toDocumentOneOf()
     is Field -> toDocumentField()
 }
 
-private fun OneOf.toDocumentOneOf() = pro.felixo.protobuf.schemadocument.OneOf(
+private fun OneOf.toDocumentOneOf() = OneOfDeclaration(
     name,
     fields.sortedBy { it.number }.map { it.toDocumentField() }
 )
 
-private fun Field.toDocumentField() = pro.felixo.protobuf.schemadocument.Field(
+private fun Field.toDocumentField() = FieldDeclaration(
     name,
     encoding.toDocumentFieldType(),
     number,

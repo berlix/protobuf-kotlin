@@ -6,11 +6,11 @@ import pro.felixo.protobuf.EnumValue
 import pro.felixo.protobuf.FieldNumber
 import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.Identifier
-import pro.felixo.protobuf.schemadocument.Enum
-import pro.felixo.protobuf.schemadocument.Field
+import pro.felixo.protobuf.schemadocument.EnumDeclaration
+import pro.felixo.protobuf.schemadocument.FieldDeclaration
 import pro.felixo.protobuf.schemadocument.FieldType
-import pro.felixo.protobuf.schemadocument.Message
-import pro.felixo.protobuf.schemadocument.OneOf
+import pro.felixo.protobuf.schemadocument.MessageDeclaration
+import pro.felixo.protobuf.schemadocument.OneOfDeclaration
 import pro.felixo.protobuf.schemadocument.SchemaDocument
 
 class ValidationsTest : StringSpec({
@@ -21,17 +21,17 @@ class ValidationsTest : StringSpec({
     ) = assertThat(validate(schema)).isEquivalentTo(resultOf(*errors(ValidationScope(schema, null))))
 
     fun assertValidation(
-        message: Message,
+        message: MessageDeclaration,
         errors: (ValidationScope) -> Array<ValidationError>
     ) = assertThat(testScope.validate(message)).isEquivalentTo(resultOf(*errors(testScope.sub(message))))
 
     fun assertValidation(
-        oneOf: OneOf,
+        oneOf: OneOfDeclaration,
         errors: (ValidationScope) -> Array<ValidationError>
     ) = assertThat(testScope.validate(oneOf)).isEquivalentTo(resultOf(*errors(testScope.sub(oneOf))))
 
     fun assertValidation(
-        field: Field,
+        field: FieldDeclaration,
         errors: (ValidationScope) -> Array<ValidationError>
     ) {
         val scope = testScope.sub(field)
@@ -39,7 +39,7 @@ class ValidationsTest : StringSpec({
     }
 
     fun assertValidation(
-        enum: Enum,
+        enum: EnumDeclaration,
         errors: (ValidationScope) -> Array<ValidationError>
     ) = assertThat(testScope.validate(enum)).isEquivalentTo(resultOf(*errors(testScope.sub(enum))))
 
@@ -125,7 +125,7 @@ class ValidationsTest : StringSpec({
 
     "validates enums" {
         assertValidation(
-            Enum(
+            EnumDeclaration(
                 invalidIdentifier,
                 emptyList(),
                 reservedNames = listOf(invalidIdentifier2)
@@ -139,7 +139,7 @@ class ValidationsTest : StringSpec({
         }
 
         assertValidation(
-            Enum(
+            EnumDeclaration(
                 validIdentifier,
                 listOf(
                     EnumValue(invalidIdentifier, 1),
@@ -170,7 +170,7 @@ class ValidationsTest : StringSpec({
         }
 
         assertValidation(
-            Enum(
+            EnumDeclaration(
                 validIdentifier,
                 listOf(
                     EnumValue(validIdentifier, 0),
@@ -184,7 +184,7 @@ class ValidationsTest : StringSpec({
         ) { emptyArray() }
 
         assertValidation(
-            Enum(
+            EnumDeclaration(
                 validIdentifier,
                 listOf(EnumValue(validIdentifier, 0))
             )
@@ -193,7 +193,7 @@ class ValidationsTest : StringSpec({
 
     "validates fields" {
         assertValidation(
-            Field(
+            FieldDeclaration(
                 validIdentifier,
                 FieldType.Int32,
                 FieldNumber(1),
@@ -202,7 +202,7 @@ class ValidationsTest : StringSpec({
         ) { emptyArray() }
 
         assertValidation(
-            Field(
+            FieldDeclaration(
                 invalidIdentifier,
                 FieldType.Reference(listOf(invalidIdentifier2)),
                 FieldNumber(0),
@@ -217,7 +217,7 @@ class ValidationsTest : StringSpec({
         }
 
         assertValidation(
-            Field(
+            FieldDeclaration(
                 validIdentifier,
                 FieldType.Reference(emptyList()),
                 FieldNumber(1),
@@ -232,20 +232,20 @@ class ValidationsTest : StringSpec({
 
     "validates oneofs" {
         assertValidation(
-            OneOf(
+            OneOfDeclaration(
                 validIdentifier,
                 listOf(
-                    Field(
+                    FieldDeclaration(
                         validIdentifier2,
                         FieldType.Int32,
                         FieldNumber(1),
                         FieldRule.Singular
                     ),
-                    Field(
+                    FieldDeclaration(
                         validIdentifier3,
                         FieldType.UInt64,
-                        // Note it is not the responsibility of the OneOf validation to prevent duplicate field numbers,
-                        // since this is covered by the validation of Message.
+                        // Note it is not the responsibility of the oneof validation to prevent duplicate field numbers,
+                        // since this is covered by the message validation.
                         FieldNumber(1),
                         FieldRule.Singular
                     ),
@@ -254,22 +254,22 @@ class ValidationsTest : StringSpec({
         ) { emptyArray() }
 
         assertValidation(
-            OneOf(validIdentifier, emptyList())
+            OneOfDeclaration(validIdentifier, emptyList())
         ) { scope ->
             arrayOf(ValidationError.OneOfWithoutFields(scope))
         }
 
-        val invalidField = Field(
+        val invalidField = FieldDeclaration(
             invalidIdentifier2,
             FieldType.Int32,
             FieldNumber(2),
             FieldRule.Singular
         )
         assertValidation(
-            OneOf(
+            OneOfDeclaration(
                 invalidIdentifier,
                 listOf(
-                    Field(
+                    FieldDeclaration(
                         validIdentifier,
                         FieldType.Int32,
                         FieldNumber(1),
@@ -289,23 +289,23 @@ class ValidationsTest : StringSpec({
 
     "validates messages" {
         assertValidation(
-            Message(validIdentifier)
+            MessageDeclaration(validIdentifier)
         ) { emptyArray() }
 
         assertValidation(
-            Message(
+            MessageDeclaration(
                 validIdentifier,
                 listOf(
-                    Field(
+                    FieldDeclaration(
                         validIdentifier2,
                         FieldType.Int32,
                         FieldNumber(1),
                         FieldRule.Singular
                     ),
-                    OneOf(
+                    OneOfDeclaration(
                         validIdentifier3,
                         listOf(
-                            Field(
+                            FieldDeclaration(
                                 validIdentifier3,
                                 FieldType.Int32,
                                 FieldNumber(2),
@@ -315,10 +315,10 @@ class ValidationsTest : StringSpec({
                     ),
                 ),
                 listOf(
-                    Message(
+                    MessageDeclaration(
                         validIdentifier4,
                         listOf(
-                            Field(
+                            FieldDeclaration(
                                 validIdentifier4,
                                 FieldType.Int32,
                                 FieldNumber(1),
@@ -334,29 +334,29 @@ class ValidationsTest : StringSpec({
             )
         ) { emptyArray() }
 
-        val invalidField1 = Field(
+        val invalidField1 = FieldDeclaration(
             invalidIdentifier2,
             FieldType.Int32,
             FieldNumber(2),
             FieldRule.Singular
         )
-        val invalidField2 = Field(
+        val invalidField2 = FieldDeclaration(
             invalidIdentifier4,
             FieldType.Int32,
             FieldNumber(1),
             FieldRule.Singular
         )
-        val invalidOneOf = OneOf(
+        val invalidOneOf = OneOfDeclaration(
             invalidIdentifier3,
             listOf(invalidField2)
         )
-        val invalidSubType = Message(invalidIdentifier5, emptyList())
+        val invalidSubType = MessageDeclaration(invalidIdentifier5, emptyList())
 
         assertValidation(
-            Message(
+            MessageDeclaration(
                 invalidIdentifier,
                 listOf(
-                    Field(
+                    FieldDeclaration(
                         validIdentifier,
                         FieldType.Int32,
                         FieldNumber(1),
@@ -392,13 +392,13 @@ class ValidationsTest : StringSpec({
         assertValidation(
             SchemaDocument(
                 listOf(
-                    Message(validIdentifier)
+                    MessageDeclaration(validIdentifier)
                 )
             )
         ) { emptyArray() }
 
-        val invalidMessage1 = Message(invalidIdentifier)
-        val invalidMessage2 = Message(invalidIdentifier2)
+        val invalidMessage1 = MessageDeclaration(invalidIdentifier)
+        val invalidMessage2 = MessageDeclaration(invalidIdentifier2)
         assertValidation(
             SchemaDocument(
                 listOf(

@@ -43,14 +43,14 @@ class EquivalenceTest : StringSpec({
     "compares enums" {
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("A"), 1), EnumValue(Identifier("B"), 2)),
                     allowAlias = true,
                     reservedNames = listOf(Identifier("C"), Identifier("D")),
                     reservedNumbers = listOf(0..2, 3..5)
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("B"), 2), EnumValue(Identifier("A"), 1)),
                     allowAlias = true,
@@ -62,11 +62,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("EnumA"),
                     emptyList()
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("EnumB"),
                     emptyList()
                 )
@@ -75,11 +75,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("A"), 1))
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("A"), 2))
                 )
@@ -88,11 +88,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("A"), 1))
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     listOf(EnumValue(Identifier("B"), 1))
                 )
@@ -101,12 +101,12 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     allowAlias = false
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     allowAlias = true
@@ -116,12 +116,12 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     reservedNames = listOf(Identifier("A"))
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     reservedNames = listOf(Identifier("B"))
@@ -131,12 +131,12 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     reservedNumbers = listOf(0..1)
                 ),
-                Enum(
+                EnumDeclaration(
                     Identifier("Enum"),
                     emptyList(),
                     reservedNumbers = listOf(0..2)
@@ -148,26 +148,26 @@ class EquivalenceTest : StringSpec({
     "compares messages" {
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     members = listOf(
-                        Field(
+                        FieldDeclaration(
                             Identifier("field1"),
                             FieldType.Int32,
                             FieldNumber(1)
                         ),
-                        Field(
+                        FieldDeclaration(
                             Identifier("field2"),
                             FieldType.Int64,
                             FieldNumber(2)
                         )
                     ),
                     nestedTypes = listOf(
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage1"),
                             emptyList()
                         ),
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage2"),
                             emptyList()
                         )
@@ -176,26 +176,26 @@ class EquivalenceTest : StringSpec({
                     reservedNames = listOf(Identifier("C"), Identifier("D")),
                     reservedNumbers = listOf(0..2, 3..5)
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     members = listOf(
-                        Field(
+                        FieldDeclaration(
                             Identifier("field2"),
                             FieldType.Int64,
                             FieldNumber(2)
                         ),
-                        Field(
+                        FieldDeclaration(
                             Identifier("field1"),
                             FieldType.Int32,
                             FieldNumber(1)
                         )
                     ),
                     nestedTypes = listOf(
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage2"),
                             emptyList()
                         ),
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage1"),
                             emptyList()
                         )
@@ -208,11 +208,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("MessageA"),
                     emptyList()
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("MessageB"),
                     emptyList()
                 )
@@ -221,20 +221,20 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     members = listOf(
-                        Field(
+                        FieldDeclaration(
                             Identifier("field1"),
                             FieldType.Int32,
                             FieldNumber(1)
                         )
                     )
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     members = listOf(
-                        Field(
+                        FieldDeclaration(
                             Identifier("field2"),
                             FieldType.Int64,
                             FieldNumber(2)
@@ -246,19 +246,19 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     nestedTypes = listOf(
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage1"),
                             emptyList()
                         )
                     )
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     nestedTypes = listOf(
-                        Message(
+                        MessageDeclaration(
                             Identifier("NestedMessage2"),
                             emptyList()
                         )
@@ -269,11 +269,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     reservedNames = listOf(Identifier("A"))
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     reservedNames = listOf(Identifier("B"))
                 )
@@ -282,11 +282,11 @@ class EquivalenceTest : StringSpec({
 
         assertThat(
             areEquivalent(
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     reservedNumbers = listOf(0..1)
                 ),
-                Message(
+                MessageDeclaration(
                     Identifier("Message"),
                     reservedNumbers = listOf(0..2)
                 )
@@ -299,14 +299,14 @@ class EquivalenceTest : StringSpec({
             areEquivalent(
                 SchemaDocument(
                     listOf(
-                        Message(Identifier("MessageA")),
-                        Message(Identifier("MessageB")),
+                        MessageDeclaration(Identifier("MessageA")),
+                        MessageDeclaration(Identifier("MessageB")),
                     )
                 ),
                 SchemaDocument(
                     listOf(
-                        Message(Identifier("MessageB")),
-                        Message(Identifier("MessageA")),
+                        MessageDeclaration(Identifier("MessageB")),
+                        MessageDeclaration(Identifier("MessageA")),
                     )
                 )
             )
@@ -316,12 +316,12 @@ class EquivalenceTest : StringSpec({
             areEquivalent(
                 SchemaDocument(
                     listOf(
-                        Message(Identifier("MessageA"))
+                        MessageDeclaration(Identifier("MessageA"))
                     )
                 ),
                 SchemaDocument(
                     listOf(
-                        Message(Identifier("MessageB"))
+                        MessageDeclaration(Identifier("MessageB"))
                     )
                 )
             )

@@ -18,7 +18,7 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
         expectSyntaxDeclaration(tokens)
 
         var packageName: Token.Identifier? = null
-        val types = mutableListOf<Type>()
+        val types = mutableListOf<TypeDeclaration>()
 
         while (tokens.hasNext())
             when (val token = tokens.expectToken()) {
@@ -56,12 +56,12 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
         else -> error("Expected identifier, but got: $token")
     }
 
-    private fun readMessage(tokens: Iterator<Token>): Message {
+    private fun readMessage(tokens: Iterator<Token>): MessageDeclaration {
         val name = Identifier(tokens.expect<Token.Identifier>().text)
         tokens.expect<Token.OpenBrace>()
 
-        val members = mutableListOf<Member>()
-        val types = mutableListOf<Type>()
+        val members = mutableListOf<MemberDeclaration>()
+        val types = mutableListOf<TypeDeclaration>()
         val reservedNames = mutableListOf<Identifier>()
         val reservedNumbers = mutableListOf<IntRange>()
         while (true) {
@@ -74,7 +74,7 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
                 else -> error("Unexpected token in message $name: $token")
             }
         }
-        return Message(
+        return MessageDeclaration(
             name,
             members,
             types,
@@ -83,7 +83,7 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
         )
     }
 
-    private fun readEnum(tokens: Iterator<Token>): Enum {
+    private fun readEnum(tokens: Iterator<Token>): EnumDeclaration {
         val name = Identifier(tokens.expect<Token.Identifier>().text)
         tokens.expect<Token.OpenBrace>()
 
@@ -100,7 +100,7 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
                 else -> error("Unexpected token in enum $name: $token")
             }
         }
-        return Enum(
+        return EnumDeclaration(
             name,
             values,
             allowAlias,
@@ -132,27 +132,27 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
         add(EnumValue(Identifier(name.text), number.value))
     }
 
-    private fun MutableList<Member>.putMember(firstToken: Token.Identifier, tokens: Iterator<Token>) {
+    private fun MutableList<MemberDeclaration>.putMember(firstToken: Token.Identifier, tokens: Iterator<Token>) {
         when (firstToken) {
             Token.Identifier("oneof") -> add(readOneOf(tokens))
             else -> add(readField(firstToken, tokens))
         }
     }
 
-    private fun readOneOf(tokens: Iterator<Token>): OneOf {
+    private fun readOneOf(tokens: Iterator<Token>): OneOfDeclaration {
         val name = tokens.expect<Token.Identifier>()
         tokens.expect<Token.OpenBrace>()
-        val fields = mutableListOf<Field>()
+        val fields = mutableListOf<FieldDeclaration>()
         while (true)
             when (val token = tokens.expectToken()) {
                 is Token.CloseBrace -> break
                 is Token.Identifier -> fields.add(readField(token, tokens))
                 else -> error("Unexpected token in oneof $name: $token")
             }
-        return OneOf(Identifier(name.text), fields)
+        return OneOfDeclaration(Identifier(name.text), fields)
     }
 
-    private fun readField(firstToken: Token.Identifier, tokens: Iterator<Token>): Field {
+    private fun readField(firstToken: Token.Identifier, tokens: Iterator<Token>): FieldDeclaration {
         val rule = when (firstToken) {
             Token.Identifier("optional") -> FieldRule.Optional
             Token.Identifier("repeated") -> FieldRule.Repeated
@@ -165,7 +165,7 @@ public class SchemaDocumentReader internal constructor(private val tokenizer: Sc
         tokens.expect<Token.Equals>()
         val number = tokens.expect<Token.NumberLiteral>()
         tokens.expect<Token.Semicolon>()
-        return Field(
+        return FieldDeclaration(
             Identifier(name.text),
             type,
             FieldNumber(number.value),

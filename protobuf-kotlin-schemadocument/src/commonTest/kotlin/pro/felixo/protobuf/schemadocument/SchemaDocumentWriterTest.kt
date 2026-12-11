@@ -17,7 +17,7 @@ class SchemaDocumentWriterTest : StringSpec({
     "writes open-ended message reserved range up to the maximum field number as max" {
         val written = StringBuilder().also {
             SchemaDocumentWriter(it).write(
-                Message(Identifier("A"), reservedNumbers = listOf(5..FieldNumber.MAX, 1..1))
+                MessageDeclaration(Identifier("A"), reservedNumbers = listOf(5..FieldNumber.MAX, 1..1))
             )
         }.toString()
         assertThat(written.trim()).isEqualTo("message A {\n  reserved 5 to max, 1;\n}")

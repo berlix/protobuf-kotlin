@@ -6,12 +6,25 @@ import pro.felixo.protobuf.FieldRule
 import pro.felixo.protobuf.Identifier
 
 /**
- * Common interface implemented by all the elements of a [SchemaDocument]. It serves to facilitate the
- * generation of useful validation error messages.
+ * Common supertype of all the elements of a [SchemaDocument] that can be the subject of a validation error, see
+ * [pro.felixo.protobuf.schemadocument.validation.ValidationScope].
  */
-public interface SchemaElement {
-    public val elementType: String
-    public val elementName: String
+public sealed interface SchemaElement
+
+/** The kind of this element, as it is written in a .proto file (e.g. `message`), for use in error messages. */
+internal val SchemaElement.elementType: String get() = when (this) {
+    is SchemaDocument -> "schema"
+    is MessageDeclaration -> "message"
+    is EnumDeclaration -> "enum"
+    is FieldDeclaration -> "field"
+    is OneOfDeclaration -> "oneof"
+}
+
+/** The name of this element, for use in error messages. */
+internal val SchemaElement.elementName: String get() = when (this) {
+    is SchemaDocument -> "root"
+    is TypeDeclaration -> name.value
+    is MemberDeclaration -> name.value
 }
 
 /**
@@ -19,11 +32,8 @@ public interface SchemaElement {
  * supported.
  */
 public data class SchemaDocument(
-    val types: List<Type> = emptyList()
+    val types: List<TypeDeclaration> = emptyList()
 ) : SchemaElement {
-    override val elementType: String = "schema"
-    override val elementName: String = "root"
-
     override fun toString(): String {
         val out = StringBuilder()
         SchemaDocumentWriter(out).write(this)
@@ -32,12 +42,10 @@ public data class SchemaDocument(
 }
 
 /**
- * Represents a type declaration, which may be a [Message] or an [Enum].
+ * Represents a type declaration, which may be a [MessageDeclaration] or an [EnumDeclaration].
  */
-public sealed class Type : SchemaElement {
+public sealed class TypeDeclaration : SchemaElement {
     public abstract val name: Identifier
-
-    override val elementName: String get() = name.toString()
 
     override fun toString(): String {
         val out = StringBuilder()
@@ -49,67 +57,58 @@ public sealed class Type : SchemaElement {
 /**
  * Represents a message declaration.
  */
-public data class Message(
+public data class MessageDeclaration(
     override val name: Identifier,
-    val members: List<Member> = emptyList(),
-    val nestedTypes: List<Type> = emptyList(),
+    val members: List<MemberDeclaration> = emptyList(),
+    val nestedTypes: List<TypeDeclaration> = emptyList(),
     val reservedNames: List<Identifier> = emptyList(),
     val reservedNumbers: List<IntRange> = emptyList()
-) : Type() {
-    override val elementType: String = "message"
-}
+) : TypeDeclaration()
 
 /**
  * Returns all the fields of this message, including those inside oneof declarations.
  */
-public val Message.fields: List<Field> get() =
-    (members.filterIsInstance<Field>() + members.filterIsInstance<OneOf>().flatMap { it.fields })
+public val MessageDeclaration.fields: List<FieldDeclaration> get() =
+    (members.filterIsInstance<FieldDeclaration>() + members.filterIsInstance<OneOfDeclaration>().flatMap { it.fields })
 
 /**
- * Represents a member of a [Message], which may be a [Field] or a [OneOf].
+ * Represents a member of a [MessageDeclaration], which may be a [FieldDeclaration] or a [OneOfDeclaration].
  */
-public sealed class Member : SchemaElement {
+public sealed class MemberDeclaration : SchemaElement {
     public abstract val name: Identifier
-    override val elementName: String get() = name.toString()
 }
 
 /**
- * Represents a field declaration inside a [Message] or a [OneOf].
+ * Represents a field declaration inside a [MessageDeclaration] or a [OneOfDeclaration].
  */
-public data class Field(
+public data class FieldDeclaration(
     override val name: Identifier,
     val type: FieldType,
     val number: FieldNumber,
     val rule: FieldRule = FieldRule.Singular
-) : Member() {
-    override val elementType: String = "field"
-}
+) : MemberDeclaration()
 
 /**
  * Represents a oneof declaration.
  */
-public data class OneOf(
+public data class OneOfDeclaration(
     override val name: Identifier,
-    val fields: List<Field>
-) : Member() {
-    override val elementType: String = "oneof"
-}
+    val fields: List<FieldDeclaration>
+) : MemberDeclaration()
 
 /**
  * Represents an enum declaration.
  */
-public data class Enum(
+public data class EnumDeclaration(
     override val name: Identifier,
     val values: List<EnumValue>,
     val allowAlias: Boolean = false,
     val reservedNames: List<Identifier> = emptyList(),
     val reservedNumbers: List<IntRange> = emptyList()
-) : Type() {
-    override val elementType: String = "enum"
-}
+) : TypeDeclaration()
 
 /**
- * The declared type of a [Field].
+ * The declared type of a [FieldDeclaration].
  */
 public sealed class FieldType {
     public sealed class Scalar(public val name: kotlin.String) : FieldType() {

@@ -25,9 +25,9 @@ class SchemaDocumentReaderTest : StringSpec({
         ).isEqualTo(
             SchemaDocument(
                 listOf(
-                    Message(
+                    MessageDeclaration(
                         Identifier("_Message"),
-                        listOf(Field(Identifier("_field"), FieldType.Int32, FieldNumber(1)))
+                        listOf(FieldDeclaration(Identifier("_field"), FieldType.Int32, FieldNumber(1)))
                     )
                 )
             )
@@ -37,7 +37,7 @@ class SchemaDocumentReaderTest : StringSpec({
     "reads single-line comment at end of input without trailing newline" {
         assertThat(
             SchemaDocumentReader().readSchema("syntax = \"proto3\";\nmessage A {}\n// comment")
-        ).isEqualTo(SchemaDocument(listOf(Message(Identifier("A")))))
+        ).isEqualTo(SchemaDocument(listOf(MessageDeclaration(Identifier("A")))))
     }
 
     "reads negative enum values" {
@@ -54,7 +54,10 @@ class SchemaDocumentReaderTest : StringSpec({
         ).isEqualTo(
             SchemaDocument(
                 listOf(
-                    Enum(Identifier("E"), listOf(EnumValue(Identifier("A"), 0), EnumValue(Identifier("B"), -1)))
+                    EnumDeclaration(
+                        Identifier("E"),
+                        listOf(EnumValue(Identifier("A"), 0), EnumValue(Identifier("B"), -1))
+                    )
                 )
             )
         )

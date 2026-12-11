@@ -1,6 +1,8 @@
 package pro.felixo.protobuf.schemadocument.validation
 
 import pro.felixo.protobuf.schemadocument.SchemaElement
+import pro.felixo.protobuf.schemadocument.elementName
+import pro.felixo.protobuf.schemadocument.elementType
 
 public data class ValidationScope(
     val element: SchemaElement,

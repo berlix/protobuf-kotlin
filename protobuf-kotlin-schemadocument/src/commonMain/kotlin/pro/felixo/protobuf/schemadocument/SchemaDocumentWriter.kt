@@ -23,14 +23,14 @@ public class SchemaDocumentWriter(
         }
     }
 
-    public fun write(type: Type) {
+    public fun write(type: TypeDeclaration) {
         when (type) {
-            is Message -> writeMessage(type)
-            is Enum -> writeEnum(type)
+            is MessageDeclaration -> writeMessage(type)
+            is EnumDeclaration -> writeEnum(type)
         }
     }
 
-    private fun writeMessage(message: Message) {
+    private fun writeMessage(message: MessageDeclaration) {
         line("message ${message.name} {")
         indent {
             message.nestedTypes.forEach { write(it) }
@@ -46,14 +46,14 @@ public class SchemaDocumentWriter(
             line("reserved ${numbers.joinToString(", ", transform = ::fieldRangeToString)};")
     }
 
-    private fun writeMember(member: Member) {
+    private fun writeMember(member: MemberDeclaration) {
         when (member) {
-            is Field -> writeField(member)
-            is OneOf -> writeOneOf(member)
+            is FieldDeclaration -> writeField(member)
+            is OneOfDeclaration -> writeOneOf(member)
         }
     }
 
-    private fun writeOneOf(oneOf: OneOf) {
+    private fun writeOneOf(oneOf: OneOfDeclaration) {
         line("oneof ${oneOf.name} {")
         indent {
             oneOf.fields.forEach { writeField(it) }
@@ -61,11 +61,11 @@ public class SchemaDocumentWriter(
         line("}")
     }
 
-    private fun writeField(field: Field) {
+    private fun writeField(field: FieldDeclaration) {
         line("${rulePrefix(field.rule)}${field.type} ${field.name} = ${field.number};")
     }
 
-    private fun writeEnum(enum: Enum) {
+    private fun writeEnum(enum: EnumDeclaration) {
         line("enum ${enum.name} {")
         indent {
             if (enum.allowAlias)
